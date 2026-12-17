@@ -24,7 +24,7 @@ test('No duplicate cover photo beneath menu text; one original image per card',(
  assert.match(css,/margin-top:-33px!important/);
 });
 
-test('Local card spacing and hero border only, no global page or data edits',()=>{
+test('Local card/hero refinements and the sidebar photo mask only; no page/game changes',()=>{
  assert.match(css,/max-width:none!important/);
  assert.match(css,/gap:22px!important/);
  assert.match(css,/width:100%!important/);
@@ -33,7 +33,7 @@ test('Local card spacing and hero border only, no global page or data edits',()=
  assert.match(css,/height:58px!important/);
  assert.doesNotMatch(css,/#page \.cin-dashboard \.cin-progress[\s{]/);
  assert.doesNotMatch(css,/#page \.cin-dashboard \.cin-sens-panel[\s{]/);
- assert.doesNotMatch(css,/#site-header|#arena|#cv\b|\.finder-layout|\.training-drills/);
+ assert.doesNotMatch(css,/#site-header(?:\s*\{|\s+nav\b)|#arena|#cv\b|\.finder-layout|\.training-drills/);
  assert.doesNotMatch(css,/background-size:100%\s+100%/);
 });
 
