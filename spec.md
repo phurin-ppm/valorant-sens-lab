@@ -246,3 +246,10 @@ All finder modes use Flick, Micro, Tracking, Switching. Quick 3 candidates x 4 x
 - At 1920×1080 / 103° FOV, Gridshot target circle diameter is ~61px (roughly twice the earlier ~31px) and adjacent grid centers are ~91px horizontal and ~78px vertical. Scale sphere size relative to viewport, capped by viewport height on ultrawide, and scale vertical cell spacing to fit all 25 positions without overlap across 60–130° FOV, 16:9, ultrawide and portrait.
 - Design research: published Aim Lab Gridshot task uses three same-size targets, replaced one after each hit, spawned from 25 positions arranged in 5×5 grid; see https://pmc.ncbi.nlm.nih.gov/articles/PMC9744923/. The research reports target visual angle around 1.3–1.7° under study conditions; this browser implementation intentionally calibrates for comfortable on-screen pixel size, not an exact reproduction of Aimlabs or a hardware-independent visual-angle guarantee.
 - Regression tests must verify that target diameter, each 25-cell position, spacing, constant depth, HP time, target persistence and sensitivity score gates hold. Verify visual appearance and real-mouse handling in the user's browser.
+
+
+## Build 01.31 — Rapid Switching 100ms trial
+- Use a single global Switching HP hold duration of **0.10 seconds**, down from 0.25 seconds in Build 01.30. Applies equally to standalone Aim Training, Sens Finder candidates and two-value comparisons.
+- Hold left mouse and aim at the same target to drain HP; partial damage is retained. Releasing mouse or moving off target stops damage. Only a depleted target is replaced, and any untouched targets retain their positions and HP.
+- Valid Switching Sens comparison rounds require three completed HP targets, at least three engagements, and at least 0.30 seconds accumulated on-target holding. Round snapshots store `switchHoldSeconds: 0.1` for data provenance. Earlier records remain readable but are not directly comparable on speed.
+- This is a trial gameplay tuning setting; validate on a real mouse in the browser for perceived switching speed and 100ms hit timing.
