@@ -136,3 +136,52 @@ test('Warm-up has a dedicated navigation entry and keeps Aim Training card',()=>
  assert.match(script,/onclick="startGridshot\(\)"/);
  assert.match(script,/go\('Aim Training'\)/);
 });
+
+
+test('Gridshot uses all 25 fixed 5x5 slots, with legible ~61px diameter on 1920px canvas',()=>{
+ const s=makeGame();s.yaw=0;s.pitch=0;
+ for(const [w,h] of [[1920,1080],[3440,1440],[1080,1920],[1280,800]])
+ for(const fov of [60,103,120,130]){
+  s.cv.width=w;s.cv.height=h;s.settings.fov=fov;
+  const slots=[];
+  for(let i=0;i<25;i++){
+   const t=s.gridshotTarget(()=> (i+.01)/25);
+   assert.ok(t,'each 5x5 cell must fit in training range');
+   assert.ok(s.inFrontStage(t,t.r),'grid target entirely outside the front bay');
+   assert.equal(t.gridCell,i,'all 25 grid cells should be reachable');
+   assert.equal(t.z,14,'all targets share same distance and apparent size');
+   const projected=s.project(t);
+   assert.ok(projected);
+   assert.ok(Math.abs(projected.r*2-w*.032)<.0001,
+    'equal-size target diameter should scale with viewport width');
+   slots.push(t);
+  }
+  const a=s.project(slots[0]),b=s.project(slots[1]),below=s.project(slots[5]);
+  const diameter=2*a.r;
+  assert.ok(b.x-a.x>diameter+3,'adjacent columns must not overlap');
+  assert.ok(below.y-a.y>diameter+3,'adjacent rows must not overlap');
+ }
+});
+test('At VALORANT-style 103 FOV, new Gridshot targets are about twice as wide as old 0.28-radius spheres',()=>{
+ const s=makeGame();s.cv.width=1920;s.cv.height=1080;s.settings.fov=103;
+ const next=s.spawn('Gridshot',()=>.5);
+ const oldWorld={x:0,y:0,z:14,d:14,r:.28};
+ const newDiameter=2*s.project(next).r;
+ const oldDiameter=2*s.project(oldWorld).r;
+ assert.ok(newDiameter>oldDiameter*1.9);
+ assert.ok(newDiameter<oldDiameter*2.2);
+ assert.ok(newDiameter>=60&&newDiameter<=64);
+});
+test('Repeated Gridshot respawns keep three unique stationary grid cells',()=>{
+ const s=makeGame();s.cv.width=1920;s.cv.height=1080;
+ for(let attempt=0;attempt<80;attempt++){
+  const chosen=attempt%3,old=s.targets.slice();
+  s.aimAt(old[chosen]);
+  s.hit();
+  assert.equal(s.run.hits,attempt+1);
+  assert.equal(s.targets.length,3);
+  assert.equal(new Set(s.targets.map(t=>t.gridCell)).size,3);
+  assert.equal(s.targets[(chosen+1)%3],old[(chosen+1)%3]);
+  assert.equal(s.targets[(chosen+2)%3],old[(chosen+2)%3]);
+ }
+});
