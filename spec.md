@@ -146,3 +146,8 @@ All finder modes use Flick, Micro, Tracking, Switching. Quick 3 candidates x 4 x
 - Heuristic coaching cues suggest limited drills, not proven causes. Incomplete sessions must not be used to select sensitivity, and multi-sensitivity results must not be conflated with a single-sensitivity baseline.
 - All subsequent sessions save per-round mode, sensitivity, hits/shots, active seconds, Tracking on-target duration and squared-error accumulators, mean target-to-hit delay and longest miss streak. Browser localStorage remains the storage mechanism.
 - Legacy records lack per-skill details and remain visible without fabricated statistics. Overshoot/undershoot, true reaction time, horizontal/vertical bias, stability and statistically valid confidence are still not implemented or validated.
+
+
+## Build 01.14 — Dashboard hero visual
+- The large Dashboard hero art is an original lightweight inline SVG tactical training-range scene (target dummies, cover, angular architecture) to evoke VALORANT training without using Riot copyrighted game artwork or declaring affiliation.
+- Secondary module cards retain distinct mouse, aim targets, and crosshair images; no functional changes.
