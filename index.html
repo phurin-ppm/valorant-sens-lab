@@ -522,7 +522,140 @@ function applyPreset(k){if(!presets[k])return;Object.assign(settings,presets[k])
 function toggleCross(k,on){settings[k]=on?(k==='dot'?3:1):0;if(!settings.lines&&!settings.dot)settings[k==='dot'?'lines':'dot']=k==='dot'?1:3;save('vsl-settings',settings);render()}
 function setCrossColor(c){settings.cross=c;save('vsl-settings',settings);render()}
 function resetCross(){Object.assign(settings,presets.Classic,{cross:'#63ffb0',outline:1,opacity:1});save('vsl-settings',settings);render()}
-function crossSVG(s,size=96){let g=s.gap,l=s.length,t=s.thickness,o=s.outline;let shapes=s.lines?[[40-g-l,40-t/2,l,t],[40+g,40-t/2,l,t],[40-t/2,40-g-l,t,l],[40-t/2,40+g,t,l]]:[];if(s.dot>0)shapes.push([40-s.dot/2,40-s.dot/2,s.dot,s.dot]);let rect=(a,extra,color)=>`<rect x="${a[0]-extra}" y="${a[1]-extra}" width="${a[2]+2*extra}" height="${a[3]+2*extra}" fill="${color}"/>`;return `<svg width="${size}" height="${size}" viewBox="-8 -8 96 96" style="display:block" shape-rendering="crispEdges"><g opacity="${s.opacity}">${o?shapes.map(a=>rect(a,o,'#000')).join(''):''}${shapes.map(a=>rect(a,0,s.cross)).join('')}</g></svg>`}function cross(){for(let id of ['cross','crossPreview'])if($(id))$(id).innerHTML=crossSVG(settings)}function start(mode,values=null){hitBursts=[];run={mode,duel:!!values,values,round:0,shots:0,hits:0,active:0,last:0,locked:false,results:[],times:[],trackSum:0,trackN:0,onTarget:0,started:false,wall:0,restUntil:0,phase:"ready",countdownUntil:0,calibClicks:0,calibSigned:0,calibAbs:0,calibHint:"",missStreak:0,longestMissStreak:0,roundRestarts:0,frameStalls:0,stallMs:0,repositions:0,offscreenSeconds:0,score:0,combo:0,bestCombo:0,holding:false,switchKills:0,switchEngagements:0,switchHoldTime:0};resize();resetTargets();cross();$('arena').style.display='block';overlay('พร้อมฝึก '+mode);cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}function startAimTraining(mode){if(!['Flick','Micro','Tracking','Switching','MovingSwitch'].includes(mode))return;start(mode);run.source='aim';run.duration=60;run.limit=90}
+function crossSVG(s,size=96){let g=s.gap,l=s.length,t=s.thickness,o=s.outline;let shapes=s.lines?[[40-g-l,40-t/2,l,t],[40+g,40-t/2,l,t],[40-t/2,40-g-l,t,l],[40-t/2,40+g,t,l]]:[];if(s.dot>0)shapes.push([40-s.dot/2,40-s.dot/2,s.dot,s.dot]);let rect=(a,extra,color)=>`<rect x="${a[0]-extra}" y="${a[1]-extra}" width="${a[2]+2*extra}" height="${a[3]+2*extra}" fill="${color}"/>`;return `<svg width="${size}" height="${size}" viewBox="-8 -8 96 96" style="display:block" shape-rendering="crispEdges"><g opacity="${s.opacity}">${o?shapes.map(a=>rect(a,o,'#000')).join(''):''}${shapes.map(a=>rect(a,0,s.cross)).join('')}</g></svg>`}function cross(){for(let id of ['cross','crossPreview'])if($(id))$(id).innerHTML=crossSVG(settings)}
+/* Aim Coach beta: on-device, explainable mouse-motion analysis.
+   No model download, external AI calls, telemetry or gameplay recording.
+   Uses actual Pointer Lock yaw/pitch and world-space target positions.
+   Rules are preliminary practice feedback, NOT validated sensitivity diagnosis.
+   Only short, capped cursor-to-target traces are persisted for replay. */
+const COACH_SAMPLE_SECONDS=.04,COACH_MAX_TRACE=90;
+function coachFresh(){return {next:0,lastAt:0,seen:0,samples:0,sumSq:0,on:0,
+ near:0,biasX:0,biasY:0,jitter:0,jitterTime:0,overshoots:0,corrections:0,
+ attempts:0,rawMoves:0,travelX:0,travelY:0,
+ current:null,segment:[],lastX:null,lastY:null,deltaX:0,startedFar:false,
+ segmentOver:false,segmentCorrections:0,clip:null,clipRank:-1};}
+function coachTarget(){
+ if(!run||!targets.length||run.mode==='Calibration')return null;
+ if(run.mode==='Flick')return targets.find(t=>t.flickRole===run.flickStage)||null;
+ if(run.mode==='Tracking'||run.mode==='Micro')return targets[0];
+ let chosen=null,best=Infinity;
+ for(const t of targets){
+  const q=camera(pos(t));if(q.z<=0)continue;
+  const dist=Math.hypot(q.x,q.y)/q.z;
+  if(dist<best){best=dist;chosen=t}
+ }
+ return chosen;
+}
+function coachChooseClip(c,event,rank){
+ if(c.segment.length<5||rank<=c.clipRank)return;
+ const samples=c.segment.slice(-COACH_MAX_TRACE);
+ c.clip={mode:run.mode,event,points:samples.map(s=>[
+  Math.round((s.t-samples[0].t)*1000),s.x,s.y,s.r
+ ])};
+ c.clipRank=rank;
+}
+function coachEvent(kind){
+ if(!run?.coach)return;
+ const c=run.coach;
+ const rank=(c.segmentOver?5:0)+Math.min(4,c.segmentCorrections)*.7+
+  (kind==='miss'?1.5:0)+Math.min(2,c.segment.length/40);
+ coachChooseClip(c,kind,rank);
+}
+function coachSample(dt){
+ const r=run,c=r?.coach;
+ if(!c||!r.locked||r.phase!=='playing'||!(dt>0))return;
+ if(r.active<c.next)return;
+ const interval=c.lastAt?Math.min(.1,r.active-c.lastAt):Math.min(.04,dt);
+ c.next=r.active+COACH_SAMPLE_SECONDS;c.lastAt=r.active;
+ const target=coachTarget();if(!target)return;
+ const q=camera(pos(target));if(q.z<=0)return;
+ const ex=Math.atan2(q.x,q.z)*180/Math.PI,ey=Math.atan2(q.y,q.z)*180/Math.PI;
+ const dist=Math.hypot(ex,ey),radius=Math.atan2(target.r,q.z)*180/Math.PI;
+ if(!Number.isFinite(dist)||dist>30)return;
+ if(c.current!==target){
+  if(c.current&&c.segment.length>=5){
+   c.attempts++;coachChooseClip(c,'transition',c.segmentOver?4:1);
+  }
+  c.current=target;c.segment=[];c.lastX=null;c.lastY=null;c.deltaX=0;
+  c.startedFar=Math.abs(ex)>Math.max(2.5,2*radius);
+  c.segmentOver=false;c.segmentCorrections=0;
+ }
+ const sx=Number(ex.toFixed(2)),sy=Number(ey.toFixed(2)),sr=Number(radius.toFixed(2));
+ c.segment.push({t:Number(r.active.toFixed(3)),x:sx,y:sy,r:sr});
+ if(c.segment.length>COACH_MAX_TRACE)c.segment.shift();
+ c.samples++;c.seen+=interval;c.sumSq+=dist*dist*interval;
+ if(dist<=radius)c.on+=interval;
+ if(dist<Math.max(4,3*radius)){
+  c.near+=interval;c.biasX+=ex*interval;c.biasY+=ey*interval;
+  if(c.lastX!==null&&(r.mode==='Flick'||r.mode==='Micro')){
+   c.jitter+=Math.hypot(ex-c.lastX,ey-c.lastY);
+   c.jitterTime+=interval;
+  }
+ }
+ if(c.lastX!==null&&(r.mode==='Flick'||r.mode==='Micro')){
+  const dx=ex-c.lastX;
+  if(c.startedFar&&!c.segmentOver&&c.lastX*ex<0&&
+     Math.abs(ex)>Math.max(.4,radius*1.25)&&
+     Math.abs(c.lastX)>Math.max(.4,radius*.7)){
+   c.segmentOver=true;c.overshoots++;
+  }
+  if(dist<Math.max(4,3*radius)&&c.deltaX*dx<0&&
+     Math.abs(c.deltaX)>.2&&Math.abs(dx)>.2){
+   c.corrections++;c.segmentCorrections++;
+  }
+  c.deltaX=dx;
+ }
+ c.lastX=ex;c.lastY=ey;
+ if((r.mode==='Tracking'||r.mode==='MovingSwitch'||r.mode==='Switching')&&
+    c.samples%75===0)coachChooseClip(c,'tracking',1+Math.min(2,dist/6));
+}
+function coachRound(r){
+ const c=r.coach;if(!c||c.samples<8)return null;
+ if(c.segment.length>=5){c.attempts++;coachChooseClip(c,'end',c.segmentOver?4:1)}
+ const meanX=c.near?c.biasX/c.near:0,meanY=c.near?c.biasY/c.near:0;
+ return {version:1,samples:c.samples,seconds:Number(c.seen.toFixed(1)),
+  rmsDeg:Number(Math.sqrt(c.sumSq/Math.max(.001,c.seen)).toFixed(2)),
+  onTargetPct:Number((100*c.on/Math.max(.001,c.seen)).toFixed(1)),
+  overshoots:c.overshoots,corrections:c.corrections,attempts:c.attempts,
+  biasX:Number(meanX.toFixed(2)),biasY:Number(meanY.toFixed(2)),
+  jitterDegPerSec:c.jitterTime?Number((c.jitter/c.jitterTime).toFixed(1)):null,
+  mouseMoves:c.rawMoves,travelX:Number(c.travelX.toFixed(1)),
+  travelY:Number(c.travelY.toFixed(1)),clip:c.clip};
+}
+function coachDiagnosis(row){
+ const d=row?.coach;if(!d)return null;
+ const mode=row.mode;
+ if(d.samples<30||d.seconds<1.2)return {key:'limited',priority:0,
+  title:'ข้อมูลการเคลื่อนเมาส์ยังไม่พอ',
+  advice:'ทดสอบให้จบอย่างน้อยหนึ่งรอบ และให้เมาส์อยู่ในหน้าต่างฝึกตลอดเวลา'};
+ if(mode==='Flick'&&d.overshoots>=2)return {key:'overshoot',priority:8+d.overshoots,
+  title:'Flick เลยเป้าบ่อย',
+  advice:'ฝึกหยุดเมาส์ที่กลางเป้าโดยลดความเร็วช่วงท้าย Flick ก่อนเพิ่มความเร็วอีกครั้ง'};
+ if((mode==='Flick'||mode==='Micro')&&d.corrections>=4)return {key:'correction',priority:6+d.corrections/4,
+  title:'มีการแก้เมาส์ย้อนกลับหลายครั้ง',
+  advice:'ลองเคลื่อนเข้าหาเป้าเป็นจังหวะเดียว แล้วค่อยเพิ่มความเร็วเมื่อหยุดได้แม่น'};
+ if(mode==='Tracking'&&d.onTargetPct<50)return {key:'tracking',priority:7,
+  title:'ครอสแฮร์หลุดเป้าระหว่าง Tracking',
+  advice:'ตามแนวการเคลื่อนที่ด้วยความเร็วสม่ำเสมอ อย่าพยายามสะบัดกลับทุกครั้งที่หลุด'};
+ if((mode==='Flick'||mode==='Micro')&&d.jitterDegPerSec!==null&&d.jitterDegPerSec>30)
+  return {key:'stability',priority:5,title:'มีการขยับแก้ถี่ขณะอยู่ใกล้เป้า',
+   advice:'ลองผ่อนแรงจับเมาส์ และหยุดให้นิ่งชั่วครู่ก่อนยิง'};
+ if((mode==='Flick'||mode==='Micro'||mode==='Tracking')&&
+    d.seconds>3&&Math.abs(d.biasY)>1.2)
+  return {key:'vertical',priority:4,title:'ตำแหน่งเล็งมีแนวโน้มคลาดแนวตั้ง',
+   advice:'ลองฝึกเป้าสูง–ต่ำทั้งสองฝั่ง แล้วเปรียบเทียบว่าเล็งต่ำหรือสูงบ่อยกว่า'};
+ return {key:'baseline',priority:2,title:'ยังไม่พบข้อผิดพลาดเด่นจากเกณฑ์เบื้องต้น',
+  advice:'รักษาจังหวะที่ทำได้ และทดสอบซ้ำเพื่อดูความสม่ำเสมอ ไม่สรุป Sens จากรอบเดียว'};
+}
+function coachSession(rows){
+ const ranked=rows.map((row,index)=>({index,row,diagnosis:coachDiagnosis(row)}))
+  .filter(x=>x.diagnosis).sort((a,b)=>b.diagnosis.priority-a.diagnosis.priority);
+ if(!ranked.length)return null;
+ const selected=ranked.find(x=>x.row.coach?.clip)||ranked[0];
+ return {issue:ranked[0].diagnosis,example:selected,covered:ranked.length,
+  frames:ranked.reduce((n,x)=>n+(x.row.coach?.samples||0),0)};
+}
+function start(mode,values=null){hitBursts=[];run={mode,duel:!!values,values,round:0,shots:0,hits:0,active:0,last:0,locked:false,results:[],times:[],trackSum:0,trackN:0,onTarget:0,started:false,wall:0,restUntil:0,phase:"ready",countdownUntil:0,calibClicks:0,calibSigned:0,calibAbs:0,calibHint:"",missStreak:0,longestMissStreak:0,roundRestarts:0,frameStalls:0,stallMs:0,repositions:0,offscreenSeconds:0,score:0,combo:0,bestCombo:0,holding:false,switchKills:0,switchEngagements:0,switchHoldTime:0,coach:coachFresh()};resize();resetTargets();cross();$('arena').style.display='block';overlay('พร้อมฝึก '+mode);cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}function startAimTraining(mode){if(!['Flick','Micro','Tracking','Switching','MovingSwitch'].includes(mode))return;start(mode);run.source='aim';run.duration=60;run.limit=90}
 function startGridshot(){start('Gridshot');run.source='warmup';run.duration=60;run.limit=90}
 function findSens(kind){const base=settings.sens;const factors=kind==='Quick'?[.85,1,1.15]:kind==='Beginner'?[.65,.8,1,1.2,1.4]:[.85,.925,1,1.075,1.15];const vals=[...new Set(factors.map(f=>Math.max(.001,Math.min(10,Math.round(base*f*1000)/1000))))];if(vals.length<2){alert('Sensitivity range too narrow');return}const plan=[];const modes=['Flick','Micro','Tracking','Switching'];const repeats=kind==='Quick'?1:2;for(let rep=0;rep<repeats;rep++)for(const mode of modes){const order=[...vals];for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}for(const sens of order)plan.push({sens,mode,rep,seed:12345+rep*100+modes.indexOf(mode)})}start(plan[0].mode,plan.map(p=>p.sens));run.plan=plan;run.kind=kind;run.duration=kind==='Quick'?25:kind==='Beginner'?22:34;run.limit=kind==='Quick'?480:kind==='Beginner'?1200:1800;resetTargets()}
 function duel(){let b=Number($('candidate').value);if(!Number.isFinite(b)||b<.001||b>10||b===settings.sens){alert('Choose a different valid sensitivity');return}let a=settings.sens;let plan=['Flick','Micro','Tracking','Switching'].flatMap((mode,i)=>(Math.random()<.5?[a,b]:[b,a]).map(sens=>({mode,sens,seed:12345+i})));start(plan[0].mode,plan.map(p=>p.sens));run.plan=plan;run.duration=20;run.limit=360;resetTargets()}function overlay(t){$('overlay').style.display='grid';$('overlay').innerHTML=`<div><h2>${t}</h2><p>${run?.mode==='Calibration'?'กด READY → รอนับถอยหลัง 5 วิ → คลิกหนึ่งครั้งเริ่มวัด → ลากเมาส์ระยะ 360° ในเกม → คลิกอีกครั้งบันทึกผล':run?.mode==='Flick'?'กด READY แล้วรอนับถอยหลัง · เป้ากลางจะปรากฏพร้อมป้าย CENTER · HIT · ยิงกลางให้โดนก่อนจึงเริ่ม Flick ด้านข้าง':run?.mode==='Gridshot'?'Gridshot Warm-up: เป้า 3 ลูก · ยิงโดน +100 · ยิงพลาด -25 · 60 วินาที':run?.mode==='MovingSwitch'?'Moving Switching (X): เป้า 3 ลูกเคลื่อนซ้าย–ขวาเท่านั้น · เล็งและกดเมาส์ซ้ายค้าง 0.10 วินาที ลด HP แล้วไปเป้าถัดไป':run?.mode==='Switching'?'Hold Switching: กดเมาส์ซ้ายค้างบนเป้าประมาณ 0.10 วินาที ลด HP แล้วเปลี่ยนไปเป้าถัดไป':'คลิกเพื่อจับเมาส์ · ESC เพื่อพัก · ใช้เมาส์เล็งและคลิกซ้าย'}</p><button class="primary" onclick="lock()">${run?.phase==='ready'?(run.round?'NEXT ROUND':'READY / START'):'RESUME'}</button><button onclick="finish(true)">END SESSION</button></div>`}let lockPending=false,inputMode='standard';async function lock(){if(!run||lockPending)return;if(!cv.requestPointerLock){overlay('Pointer Lock not supported. Open in desktop Chrome or Edge.');return}lockPending=true;try{try{await cv.requestPointerLock({unadjustedMovement:true});inputMode='raw requested'}catch(rawError){await cv.requestPointerLock();inputMode='standard fallback'}}catch(e){overlay('Pointer Lock blocked: '+(e.name||'Error')+' — open downloaded HTML directly in Chrome or use localhost.')}finally{lockPending=false}}document.addEventListener('pointerlockerror',()=>{lockPending=false;if(run&&!run.locked)overlay('Pointer Lock blocked — open downloaded HTML directly in desktop Chrome or Edge, not an embedded preview. Try localhost if needed.')});document.addEventListener('pointerlockchange',()=>{if(!run)return;run.locked=document.pointerLockElement===cv;run.last=0;run.holding=false;if(run.locked){if(!run.started){run.started=true;run.wall=performance.now()}if(run.phase!=='playing'){run.phase='countdown';run.countdownUntil=performance.now()+5000;showCountdown(5)}else $('overlay').style.display='none'}else{if(run.phase==='playing'){clearRoundData(run);run.roundRestarts++;run.phase='ready';overlay('การจับเมาส์หยุด · รอบนี้เริ่มใหม่เพื่อให้ข้อมูลเที่ยงตรง')}else{if(run.phase==='countdown')run.phase='ready';overlay(run.phase==='ready'?'พร้อมสำหรับรอบ '+(run.round+1):'PAUSED')}}});document.addEventListener('visibilitychange',()=>{if(document.hidden&&run?.locked&&document.pointerLockElement===cv)document.exitPointerLock()});document.addEventListener('mousemove',e=>{if(!run?.locked||run.phase!=="playing")return;let s=activeSens();let deltaX=e.movementX*s*.07*rad*settings.calibration;yaw+=deltaX;if(run.mode==='Calibration'&&run.calibClicks===1){run.calibSigned+=deltaX;run.calibAbs+=Math.abs(deltaX)}pitch=Math.max(-1.5,Math.min(1.5,pitch-e.movementY*s*.07*rad*settings.calibration))});function compareSens(){let a=settings.sens,b=Math.max(.001,Math.round(a*.85*1000)/1000);start('Flick',[a,b]);run.plan=[{sens:a,mode:'Flick',rep:0,seed:12345},{sens:b,mode:'Flick',rep:0,seed:12345}];run.kind='Sensitivity Check';run.diagnostic=true;run.duration=20;run.limit=180;resetTargets()}function activeSens(){return run?.duel?run.values[run.round]:settings.sens}function showCountdown(n){$('overlay').style.display='grid';$('overlay').innerHTML=`<div><h2>GET READY</h2><h1 style="font-size:96px;margin:0">${n}</h1><p>Round ${run.round+1}${run.duel?' / '+run.values.length:''} · ${run.mode}</p>${run.mode==='Calibration'?'<p>คลิกครั้งแรกเพื่อเริ่มจับระยะ หลังนับถอยหลัง</p>':''}</div>`}function camera(p){let x=p.x*Math.cos(yaw)-p.z*Math.sin(yaw),z=p.x*Math.sin(yaw)+p.z*Math.cos(yaw);return {x,y:p.y*Math.cos(pitch)-z*Math.sin(pitch),z:p.y*Math.sin(pitch)+z*Math.cos(pitch)}}/* Smooth two-axis Tracking: horizontal sweeps plus pronounced upward
@@ -618,7 +751,7 @@ function updateHoldSwitching(dt){
  target.hp=Math.max(0,(target.hp??1)-damage/SWITCH_HOLD_SECONDS);
  run.switchHoldTime+=damage;
  if(target.hp>1e-5)return;
- addHitEffect(target);shotAudio(true);run.hits++;run.switchKills++;
+ coachEvent('clear');addHitEffect(target);shotAudio(true);run.hits++;run.switchKills++;
  run.missStreak=0;run.times.push(performance.now()-run.spawn);
  const replacement=spawn(run.mode,run.random,targets.filter((_,i)=>i!==best));
  replacement.hp=1;targets[best]=replacement;
@@ -638,7 +771,7 @@ function hit(){
   if((!isFlick||t.flickRole===(atCenter?'center':'side'))&&q.z>0&&q.x*q.x+q.y*q.y<=t.r*t.r&&q.z<depth){best=i;depth=q.z}
  });
  if(best>=0){
-  run.missStreak=0;addHitEffect(targets[best]);run.hits++;
+  coachEvent('hit');run.missStreak=0;addHitEffect(targets[best]);run.hits++;
   if(isGridshot){run.combo++;run.bestCombo=Math.max(run.bestCombo,run.combo);run.score+=100}
   if(isFlick){
    if(atCenter){
@@ -661,7 +794,7 @@ function hit(){
   }
   run.spawn=performance.now();
  }else{
-  run.missStreak++;
+  coachEvent('miss');run.missStreak++;
   run.longestMissStreak=Math.max(run.longestMissStreak,run.missStreak);
   if(isGridshot){run.combo=0;run.score=Math.max(0,run.score-25)}
  }
@@ -687,12 +820,12 @@ function recoverOffscreenTargets(now,dt){
  if(outside)run.offscreenSeconds+=Math.max(0,dt||0);
  return outside;
 }
-function clearRoundData(r){r.hits=r.shots=r.trackSum=r.trackN=r.onTarget=0;r.times=[];r.missStreak=r.longestMissStreak=0;r.active=0;r.frameStalls=r.stallMs=r.repositions=r.offscreenSeconds=0;r.score=r.combo=r.bestCombo=r.switchKills=r.switchEngagements=r.switchHoldTime=0;r.holding=false;resetFlickDrill(r);r.last=0}
+function clearRoundData(r){r.hits=r.shots=r.trackSum=r.trackN=r.onTarget=0;r.times=[];r.missStreak=r.longestMissStreak=0;r.active=0;r.frameStalls=r.stallMs=r.repositions=r.offscreenSeconds=0;r.score=r.combo=r.bestCombo=r.switchKills=r.switchEngagements=r.switchHoldTime=0;r.holding=false;r.coach=coachFresh();resetFlickDrill(r);r.last=0}
 function snapshotRound(r,complete=true){
  const times=Array.isArray(r.times)?r.times.filter(v=>Number.isFinite(v)&&v>=0):[];
  return {
   mode:r.mode,sens:r.duel?r.values[r.round]:settings.sens,rep:r.plan?.[r.round]?.rep||0,seed:r.plan?.[r.round]?.seed??null,hits:r.hits,shots:r.shots,seconds:Number(r.active.toFixed(2)),complete,
-  trackSum:r.trackSum,trackN:Number(r.trackN.toFixed(3)),onTarget:Number(r.onTarget.toFixed(3)),score:r.mode==='Gridshot'?r.score:null,bestCombo:r.mode==='Gridshot'?r.bestCombo:null,switchHoldMode:r.mode==='Switching'||r.mode==='MovingSwitch',switchKills:(r.mode==='Switching'||r.mode==='MovingSwitch')?r.switchKills:null,switchEngagements:(r.mode==='Switching'||r.mode==='MovingSwitch')?r.switchEngagements:null,switchHoldTime:(r.mode==='Switching'||r.mode==='MovingSwitch')?Number(r.switchHoldTime.toFixed(2)):null,switchHoldSeconds:(r.mode==='Switching'||r.mode==='MovingSwitch')?SWITCH_HOLD_SECONDS:null,movingAxis:r.mode==='MovingSwitch'?'x':null,
+  trackSum:r.trackSum,trackN:Number(r.trackN.toFixed(3)),onTarget:Number(r.onTarget.toFixed(3)),score:r.mode==='Gridshot'?r.score:null,bestCombo:r.mode==='Gridshot'?r.bestCombo:null,switchHoldMode:r.mode==='Switching'||r.mode==='MovingSwitch',switchKills:(r.mode==='Switching'||r.mode==='MovingSwitch')?r.switchKills:null,switchEngagements:(r.mode==='Switching'||r.mode==='MovingSwitch')?r.switchEngagements:null,switchHoldTime:(r.mode==='Switching'||r.mode==='MovingSwitch')?Number(r.switchHoldTime.toFixed(2)):null,switchHoldSeconds:(r.mode==='Switching'||r.mode==='MovingSwitch')?SWITCH_HOLD_SECONDS:null,movingAxis:r.mode==='MovingSwitch'?'x':null,coach:coachRound(r),
   avgAcquireMs:times.length?Math.round(times.reduce((a,b)=>a+b,0)/times.length):null,
   longestMissStreak:r.longestMissStreak,frameStalls:r.frameStalls,stallMs:Math.round(r.stallMs),roundRestarts:r.roundRestarts,repositions:r.repositions,offscreenSeconds:Number((r.offscreenSeconds||0).toFixed(2)),flickCenterShots:r.mode==='Flick'?r.flickCenterShots:null,flickCenterHits:r.mode==='Flick'?r.flickCenterHits:null,flickSideShots:r.mode==='Flick'?r.flickSideShots:null,flickSideHits:r.mode==='Flick'?r.flickSideHits:null,flickCycles:r.mode==='Flick'?r.flickCycles:null
  };
@@ -804,7 +937,7 @@ function drawArenaTargets(){
   ctx.restore();
  }
 }
-function frame(now){if(!run)return;const elapsed=run.last?Math.max(0,(now-run.last)/1000):0;let dt=Math.min(.1,elapsed);run.last=now;if(run.locked&&run.phase==='playing'&&elapsed>.25){run.frameStalls++;run.stallMs+=Math.max(0,(elapsed-.1)*1000)}if(run.started&&now-run.wall>=(run.limit||180)*1000){finish(true);return}if(run.locked){if(run.phase==="countdown"){if(now>=run.countdownUntil){run.phase="playing";if(run.active===0)resetTargets();if(run.mode==='Flick')run.flickArmedAt=now+700;$("overlay").style.display="none";dt=0}else showCountdown(Math.ceil((run.countdownUntil-now)/1000))}else if(run.phase==="playing"){run.active+=dt;updateHoldSwitching(dt);const targetOutside=recoverOffscreenTargets(now,dt);if(run.mode==='Tracking'&&!targetOutside){let q=camera(pos(targets[0]));run.trackSum+=Math.atan2(Math.hypot(q.x,q.y),q.z)**2*dt;run.trackN+=dt;if(trackingContact(targets[0],q))run.onTarget+=dt}if(run.mode!=='Calibration'&&run.active>=(run.duration||(run.duel?25:60))){if(run.duel){run.results.push(snapshotRound(run));if(++run.round===run.values.length){finish(false);return}if(run.plan)run.mode=run.plan[run.round].mode;clearRoundData(run);run.phase="ready";run.locked=false;overlay("จบรอบแล้ว · พร้อมเมื่อไหร่กด NEXT ROUND");if(document.pointerLockElement===cv)document.exitPointerLock()}else{finish(false);return}}}}drawArenaBackground();if(run.phase==="playing")drawArenaTargets();drawHitEffects(now);$('hud').textContent=run.mode==='Calibration'?`CALIBRATION | ${run.calibClicks===0?"CLICK TO MARK START": "ROTATION "+Math.abs(run.calibSigned/rad).toFixed(1)+"° · CLICK TO SAVE"} | ${run.calibHint||inputMode} | ESC to pause`: `${run.duel?(run.diagnostic?'SENS '+activeSens().toFixed(3)+' · ':'BLIND ' )+'ROUND '+(run.round+1)+'/'+run.values.length+' · '+run.mode:run.mode}   |   ${run.phase!=='playing'?run.phase.toUpperCase():Math.ceil((run.duration||(run.duel?25:60))-run.active)+'s'}   |   ${run.mode==='Tracking'?'ON TARGET '+(100*run.onTarget/Math.max(.001,run.trackN)).toFixed(1)+'%':run.mode==='Gridshot'?'SCORE '+run.score+' · COMBO '+run.combo+' · HITS '+run.hits+'/'+run.shots:isHoldSwitching()?'TARGETS DOWN '+run.switchKills+' · ENGAGED '+run.switchEngagements:'HITS '+run.hits+'/'+run.shots}`+(run.mode==='Flick'?'  |  '+(run.flickStage==='center'?'ยิงเป้ากลาง':'FLICK เป้าด้านข้าง')+' · CYCLES '+run.flickCycles:'')+(run.mode==='Flick'&&Math.cos(yaw)<0?'  |  ↶ หันกลับเข้าด้านหน้าสนาม':'');raf=requestAnimationFrame(frame)}
+function frame(now){if(!run)return;const elapsed=run.last?Math.max(0,(now-run.last)/1000):0;let dt=Math.min(.1,elapsed);run.last=now;if(run.locked&&run.phase==='playing'&&elapsed>.25){run.frameStalls++;run.stallMs+=Math.max(0,(elapsed-.1)*1000)}if(run.started&&now-run.wall>=(run.limit||180)*1000){finish(true);return}if(run.locked){if(run.phase==="countdown"){if(now>=run.countdownUntil){run.phase="playing";if(run.active===0)resetTargets();if(run.mode==='Flick')run.flickArmedAt=now+700;$("overlay").style.display="none";dt=0}else showCountdown(Math.ceil((run.countdownUntil-now)/1000))}else if(run.phase==="playing"){run.active+=dt;updateHoldSwitching(dt);coachSample(dt);const targetOutside=recoverOffscreenTargets(now,dt);if(run.mode==='Tracking'&&!targetOutside){let q=camera(pos(targets[0]));run.trackSum+=Math.atan2(Math.hypot(q.x,q.y),q.z)**2*dt;run.trackN+=dt;if(trackingContact(targets[0],q))run.onTarget+=dt}if(run.mode!=='Calibration'&&run.active>=(run.duration||(run.duel?25:60))){if(run.duel){run.results.push(snapshotRound(run));if(++run.round===run.values.length){finish(false);return}if(run.plan)run.mode=run.plan[run.round].mode;clearRoundData(run);run.phase="ready";run.locked=false;overlay("จบรอบแล้ว · พร้อมเมื่อไหร่กด NEXT ROUND");if(document.pointerLockElement===cv)document.exitPointerLock()}else{finish(false);return}}}}drawArenaBackground();if(run.phase==="playing")drawArenaTargets();drawHitEffects(now);$('hud').textContent=run.mode==='Calibration'?`CALIBRATION | ${run.calibClicks===0?"CLICK TO MARK START": "ROTATION "+Math.abs(run.calibSigned/rad).toFixed(1)+"° · CLICK TO SAVE"} | ${run.calibHint||inputMode} | ESC to pause`: `${run.duel?(run.diagnostic?'SENS '+activeSens().toFixed(3)+' · ':'BLIND ' )+'ROUND '+(run.round+1)+'/'+run.values.length+' · '+run.mode:run.mode}   |   ${run.phase!=='playing'?run.phase.toUpperCase():Math.ceil((run.duration||(run.duel?25:60))-run.active)+'s'}   |   ${run.mode==='Tracking'?'ON TARGET '+(100*run.onTarget/Math.max(.001,run.trackN)).toFixed(1)+'%':run.mode==='Gridshot'?'SCORE '+run.score+' · COMBO '+run.combo+' · HITS '+run.hits+'/'+run.shots:isHoldSwitching()?'TARGETS DOWN '+run.switchKills+' · ENGAGED '+run.switchEngagements:'HITS '+run.hits+'/'+run.shots}`+(run.mode==='Flick'?'  |  '+(run.flickStage==='center'?'ยิงเป้ากลาง':'FLICK เป้าด้านข้าง')+' · CYCLES '+run.flickCycles:'')+(run.mode==='Flick'&&Math.cos(yaw)<0?'  |  ↶ หันกลับเข้าด้านหน้าสนาม':'');raf=requestAnimationFrame(frame)}
 function scoreSensRound(row){
  if(!row||row.complete===false||!(row.seconds>=14)||(row.frameStalls||0)>=2||(row.stallMs||0)>=300||(row.repositions||0)>2||(row.offscreenSeconds||0)>1.4)return null;
  if(row.mode==='Switching'&&row.switchHoldMode){
@@ -895,7 +1028,7 @@ function finish(partial){
  const rows=r.duel?r.results.slice():r.active>0?[snapshotRound(r,!partial)]:[];
  const total=(k)=>rows.reduce((v,x)=>v+(Number(x[k])||0),0);
  const result={
-  id:Date.now(),metricsVersion:5,mode:r.kind?r.kind+' Sens Test':r.duel?'Compare 2 Sens':r.mode,
+  id:Date.now(),metricsVersion:6,mode:r.kind?r.kind+' Sens Test':r.duel?'Compare 2 Sens':r.mode,
   score:r.mode==='Gridshot'?r.score:null,bestCombo:r.mode==='Gridshot'?r.bestCombo:null,
   hits:r.duel?total('hits'):r.hits,shots:r.duel?total('shots'):r.shots,
   seconds:Math.round(r.duel?total('seconds'):r.active),partial:!!partial,
