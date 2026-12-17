@@ -30,6 +30,8 @@ async function run(){
     return {
      scrollWidth:document.documentElement.scrollWidth,innerWidth,
      hero:rect(hero),heroSize:style(hero).backgroundSize,
+     sidebarPhotoMask:getComputedStyle(document.querySelector('#site-header'),'::before').maskImage,
+     sidebarPhotoBorder:getComputedStyle(document.querySelector('#site-header'),'::before').borderTopWidth,
      heroArtworkSize:style(hero).backgroundSize,
      heroFadeHeight:parseFloat(getComputedStyle(hero,'::after').height),
      heroBottomBorder:parseFloat(style(hero).borderBottomWidth),
@@ -56,6 +58,11 @@ async function run(){
    assert.deepEqual(errors,[],size.width+'x'+size.height+' console errors');
    assert.equal(data.cards.length,3,'Three clickable feature cards');
    assert.equal(data.heroBottomBorder,0,'No hard hero/card border');
+   if(size.width>=801){
+    assert.notEqual(data.sidebarPhotoMask,'none','Sidebar must fade its one original photo into the upper menu background');
+    assert.ok(data.sidebarPhotoMask.includes('linear-gradient'),'Sidebar photo fade should be gradual');
+    assert.equal(parseFloat(data.sidebarPhotoBorder),0,'Sidebar image layer must not have a top border seam');
+   }
    assert.ok(data.heroFadeHeight>=50,'Hero border fade must blend with page without altering Reyna image');
    assert.ok(data.heroArtworkSize.includes('auto 100%')||size.width<1100,'Hero must keep 01.50 aspect-preserving desktop background');
    assert.ok(data.scrollWidth<=data.innerWidth+2,'Horizontal overflow '+JSON.stringify({size,data}));

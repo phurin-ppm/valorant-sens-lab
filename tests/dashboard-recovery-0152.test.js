@@ -43,3 +43,10 @@ test('Lessons documented for subsequent non-Dashboard work',()=>{
  }
  assert.ok(spec.includes('docs/visual-qa-lessons.md'),'Spec must link to living failure log');
 });
+
+test('Sidebar bottom photograph fades in once, without a hard horizontal border',()=>{
+ assert.match(css,/#site-header::before/);
+ assert.match(css,/border-top:0!important/);
+ assert.match(css,/mask-image:linear-gradient\(to bottom/);
+ assert.doesNotMatch(css,/url\(["']sidebar-ruins-red\.webp/);
+});
