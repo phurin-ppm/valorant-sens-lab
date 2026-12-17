@@ -1,5 +1,14 @@
 # Changelog
 
+## Build 01.22 — Flick center target visible before the first deliberate shot (2026-12-17)
+
+- Follow-up to user screenshot showing HITS 1/1 with the side target on display: a mouse click immediately after entering the active round can hit the automatically centered initial anchor before the player perceives the required center-first step.
+- Preserve the center target visually through the entire Flick cycle (added in Build 01.21), with a distinct cyan outline and CENTER · HIT / CENTER · NEXT indicator; while the side target is active, the center remains visible but cannot be scored again.
+- Add a short 700 ms protection interval after the READY countdown for Flick shots only, so the initial mouse-capture/starting click cannot instantly skip the first center target. The timer does not modify mouse motion, yaw/pitch, target positions, or other training modes.
+- Flick starts with only the center target as the active hittable target; a separate intentional hit then reveals the side target. Misses retain the current step and side accuracy remains separate from center-anchor accuracy.
+- Add regression tests ensuring an immediate click does not hit center, that the next deliberate click advances exactly one step, and that the countdown arms this guard. Browser playtesting is still pending.
+
+
 ## Build 01.20 — Center → side Flick loop (2026-12-17)
 
 - Flick drills now start with one fixed center target. Hitting it reveals a single peripheral target; hitting that returns the center. Repeat center → side → center throughout the active round.
