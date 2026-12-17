@@ -121,6 +121,16 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/dashboard-reyna-portrait-0146.webp assets/dashboard-fortress-hires-0146.webp assets/dashboard-*-backdrop-0146.webp
           if ! git diff --cached --quiet; then
-            git commit -m "assets: import high resolution Reyna source portrait for Dashboard 01.46"
-            git push origin HEAD:feat/dashboard-fidelity-0146
+            git commit -m "assets: refresh independent high-resolution Dashboard images"
+            for attempt in 1 2 3 4 5; do
+              git fetch origin feat/dashboard-fidelity-0146
+              git rebase origin/feat/dashboard-fidelity-0146
+              if git push origin HEAD:feat/dashboard-fidelity-0146; then
+                echo "Committed image assets successfully"
+                exit 0
+              fi
+              echo "Branch moved; retrying asset push $attempt"
+              sleep 2
+            done
+            exit 1
           fi
