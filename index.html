@@ -1162,11 +1162,69 @@ function roomQuad(vertices,color,stroke){
  ctx.closePath();ctx.fillStyle=color;ctx.fill();
  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=Math.max(1,devicePixelRatio);ctx.stroke()}
 }
+/* Original reference-inspired room: readable purple rim lights, perspective
+   floor panels and quiet architecture. Decorations are drawn BEHIND the
+   targets and never participate in hit detection or mouse calculations. */
+function drawRangeDetails(mode){
+ if(mode==='competitive')return;
+ const accent='rgba(189,116,255,.52)',edge='rgba(132,151,196,.2)';
+ // Back wall panel subdivisions, and a subtle raised aiming-bay border.
+ for(const x of [-24,-12,0,12,24]){
+  roomQuad([{x:x-.09,y:-9.7,z:37.68},{x:x+.09,y:-9.7,z:37.68},
+   {x:x+.09,y:9.65,z:37.68},{x:x-.09,y:9.65,z:37.68}],
+   '#34405f',null);
+ }
+ for(const y of [-5.5,2.2,8.1]){
+  roomQuad([{x:-27,y:y-.055,z:37.65},{x:27,y:y-.055,z:37.65},
+    {x:27,y:y+.055,z:37.65},{x:-27,y:y+.055,z:37.65}],
+   '#465070',null);
+ }
+ // Violet ceiling-edge rails keep the aiming plane uncluttered.
+ for(const x of [-23,23]){
+  roomQuad([{x:x-.24,y:8.9,z:37.5},{x:x+.24,y:8.9,z:37.5},
+   {x:x+.24,y:-7.5,z:37.5},{x:x-.24,y:-7.5,z:37.5}],
+   'rgba(107,94,158,.48)',null);
+  roomQuad([{x:x-.085,y:7.5,z:37.45},{x:x+.085,y:7.5,z:37.45},
+   {x:x+.085,y:-6.6,z:37.45},{x:x-.085,y:-6.6,z:37.45}],
+   'rgba(228,112,221,.48)',null);
+ }
+ // Floor tiles and lines converge naturally with the camera.
+ for(const z of [6,10,15,21,28,36]){
+  roomQuad([{x:-30,y:-9.98,z:z-.065},{x:30,y:-9.98,z:z-.065},
+   {x:30,y:-9.98,z:z+.065},{x:-30,y:-9.98,z:z+.065}],
+   'rgba(114,111,178,.19)',null);
+ }
+ for(const x of [-25,-15,-5,5,15,25]){
+  roomQuad([{x:x-.05,y:-9.98,z:3},{x:x+.05,y:-9.98,z:3},
+   {x:x+.05,y:-9.98,z:37.7},{x:x-.05,y:-9.98,z:37.7}],
+   'rgba(132,118,182,.14)',null);
+ }
+ // Low wall recesses and colored trim on both sides, away from targets.
+ for(const x of [-31.85,31.85]){
+  for(const z of [9,24,34]){
+   roomQuad([{x,y:-2.4,z:z-.3},{x,y:3.9,z:z-.3},
+    {x,y:3.9,z:z+.3},{x,y:-2.4,z:z+.3}],
+    '#37405d',edge);
+   roomQuad([{x:x+(x<0?.07:-.07),y:3.2,z:z-.48},
+    {x:x+(x<0?.07:-.07),y:3.2,z:z+.48},
+    {x:x+(x<0?.07:-.07),y:3.36,z:z+.48},
+    {x:x+(x<0?.07:-.07),y:3.36,z:z-.48}],accent,null);
+  }
+ }
+ const mark=project({x:0,y:7.55,z:37.3,r:.07});
+ if(mark){
+  ctx.save();ctx.globalAlpha=.19;
+  ctx.fillStyle='#c9c2ff';ctx.textAlign='center';
+  ctx.font='700 '+Math.max(10,Math.round(16*(devicePixelRatio||1)))+'px system-ui,sans-serif';
+  ctx.fillText('VALORANT SENS LAB  /  TRAINING RANGE',mark.x,mark.y);
+  ctx.restore();
+ }
+}
 function drawArenaBackground(){
  const mode=backgroundMode(),w=cv.width,h=cv.height,plain=mode==='competitive';
  if(!backdropCache||backdropCache.w!==w||backdropCache.h!==h||backdropCache.mode!==mode){
   const base=ctx.createLinearGradient(0,0,0,h);
-  base.addColorStop(0,'#111821');base.addColorStop(.55,'#19212c');base.addColorStop(1,'#151c26');
+  base.addColorStop(0,plain?'#111821':'#272849');base.addColorStop(.42,plain?'#19212c':'#333557');base.addColorStop(.68,plain?'#19212c':'#252f46');base.addColorStop(1,'#131c2d');
   const vignette=ctx.createRadialGradient(w*.5,h*.5,Math.min(w,h)*.26,w*.5,h*.5,Math.hypot(w,h)*.57);
   vignette.addColorStop(0,'rgba(0,0,0,0)');vignette.addColorStop(1,'rgba(0,0,0,.1)');
   backdropCache={mode,w,h,base,vignette};
@@ -1175,7 +1233,15 @@ function drawArenaBackground(){
  const edge=plain?'rgba(132,145,161,.09)':'rgba(141,155,173,.20)';
  // A quiet 3D enclosure: walls left/right, floor, ceiling and rear target bay.
  roomQuad([{x:-32,y:-10,z:38},{x:32,y:-10,z:38},{x:32,y:10,z:38},{x:-32,y:10,z:38}],plain?'#252f3d':'#293443',edge);
- roomQuad([{x:-32,y:10,z:.8},{x:32,y:10,z:.8},{x:32,y:10,z:38},{x:-32,y:10,z:38}],'#1b2430',plain?null:edge);
+ if(plain){
+  roomQuad([{x:-32,y:10,z:.8},{x:32,y:10,z:.8},{x:32,y:10,z:38},{x:-32,y:10,z:38}],'#1b2430',null);
+ }else{
+  // Open skylight between dark structural edges, like the chosen reference.
+  roomQuad([{x:-32,y:10,z:.8},{x:-23,y:10,z:.8},{x:-23,y:10,z:38},{x:-32,y:10,z:38}],'#242d42',edge);
+  roomQuad([{x:23,y:10,z:.8},{x:32,y:10,z:.8},{x:32,y:10,z:38},{x:23,y:10,z:38}],'#242d42',edge);
+  roomQuad([{x:-32,y:10,z:35},{x:32,y:10,z:35},{x:32,y:10,z:38},{x:-32,y:10,z:38}],'#29324b',edge);
+  roomQuad([{x:-32,y:10,z:8},{x:32,y:10,z:8},{x:32,y:10,z:8.8},{x:-32,y:10,z:8.8}],'#333451',edge);
+ }
  roomQuad([{x:-32,y:-10,z:38},{x:32,y:-10,z:38},{x:32,y:-10,z:.8},{x:-32,y:-10,z:.8}],plain?'#1d2833':'#202e3b',edge);
  roomQuad([{x:-32,y:-10,z:.8},{x:-32,y:-10,z:38},{x:-32,y:10,z:38},{x:-32,y:10,z:.8}],'#212b38',edge);
  roomQuad([{x:32,y:-10,z:38},{x:32,y:-10,z:.8},{x:32,y:10,z:.8},{x:32,y:10,z:38}],'#212b38',edge);
@@ -1187,6 +1253,7 @@ function drawArenaBackground(){
    roomQuad([{x:-32,y:-10,z:20},{x:32,y:-10,z:20},{x:32,y:-9.97,z:20},{x:-32,y:-9.97,z:20}],'#304050',null);
   }
  }
+ drawRangeDetails(mode);
  ctx.fillStyle=backdropCache.vignette;ctx.fillRect(0,0,w,h);
 }
 
