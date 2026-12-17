@@ -334,3 +334,53 @@ body.arena-running #site-header,body.arena-running main{pointer-events:none}
  .home-action,.training-drills .visual-card{transition:none}
  .home-action:hover,.training-drills .visual-card:hover{transform:none}
 }
+
+/* Build 01.36 — Aimlabs-informed first-person framing.
+   Reference: compact, foreshortened weapon held from the lower-right, with a
+   hand/forearm continuing off the bottom edge. Never cover the aim point.
+   Viewmodels are original vector art, not copied Aimlabs/Riot assets. */
+#arena #weapon-view{
+ object-fit:contain;object-position:right bottom;transform-origin:82% 92%;
+ filter:drop-shadow(-7px 13px 13px rgba(2,7,19,.47));
+ opacity:.96;pointer-events:none!important;user-select:none;
+ transition:none!important;contain:paint;
+}
+#arena #weapon-view.weapon-ghost{
+ width:min(30vw,56vh,475px);min-width:250px;max-width:none;
+ right:-.6vw;bottom:-8vh;transform:rotate(1.5deg);
+}
+#arena #weapon-view.weapon-phantom{
+ width:min(37vw,70vh,650px);min-width:320px;max-width:none;
+ right:-2vw;bottom:-8vh;transform:rotate(1.5deg);
+}
+@media(max-width:1100px){
+ #arena #weapon-view.weapon-ghost{width:min(32vw,53vh,410px);min-width:215px;right:-2vw;bottom:-7vh}
+ #arena #weapon-view.weapon-phantom{width:min(39vw,65vh,510px);min-width:270px;right:-4vw;bottom:-7vh}
+}
+@media(max-width:700px){
+ #arena #weapon-view.weapon-ghost{width:clamp(175px,46vw,290px);min-width:0;right:-7vw;bottom:-5vh}
+ #arena #weapon-view.weapon-phantom{width:clamp(230px,60vw,380px);min-width:0;right:-9vw;bottom:-6vh}
+ #arena #hud{max-width:calc(100vw - 24px);font-size:11px;line-height:1.45}
+}
+@media(max-height:600px) and (min-width:700px){
+ #arena #weapon-view.weapon-ghost{width:min(30vw,57vh,340px);bottom:-6vh}
+ #arena #weapon-view.weapon-phantom{width:min(37vw,72vh,460px);bottom:-6vh}
+}
+/* Never let weapon or decorative light overlays capture the gameplay inputs. */
+#arena #weapon-view,#arena::before,#arena::after{pointer-events:none!important}
+/* Subdued esports treatment with the chosen Concept 01 violet-blue palette.
+   Improve hierarchy rather than adding particles over aim targets. */
+.home-hero{background-position:center;background-size:cover;box-shadow:0 17px 46px #02081986}
+.home-current{border:1px solid #8b83d66e}
+.home-action{border-color:#494e80}
+.home-action:focus-visible,.training-drills button:focus-visible,#nav button:focus-visible{
+ outline:2px solid #bdb0ff;outline-offset:3px;
+}
+.training-drills .visual-card{box-shadow:0 10px 23px #04091560}
+.training-drills .visual-card:hover{border-color:#9b89ee}
+.report-focus,.coach-report,.report-intro{box-shadow:0 13px 40px #080d2360}
+#arena #hud{border-color:#6476a76b;background:linear-gradient(120deg,#10172cdb,#171b32d5);color:#f1f2ff;letter-spacing:.01em}
+@media(prefers-reduced-motion:reduce){
+ #arena #weapon-view{animation:none!important}
+ .training-drills .visual-card,.home-action{transition:none!important}
+}
