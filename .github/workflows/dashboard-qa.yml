@@ -11,6 +11,7 @@ on:
       - 'assets/dashboard-final-0148.css'
       - 'assets/dashboard-art-blend-0149.css'
       - 'assets/dashboard-polish-0150.css'
+      - 'assets/dashboard-recovery-0152.css'
       - 'assets/dashboard-unified-0151.css'
       - 'assets/*ref-0148.webp'
       - 'assets/dashboard-*-0146.svg'
@@ -34,6 +35,7 @@ on:
       - 'tests/dashboard-art-blend-0149.browser.cjs'
       - 'tests/dashboard-art-blend-0149.test.js'
       - 'tests/dashboard-polish-0150.browser.cjs'
+      - 'tests/dashboard-recovery-0152.test.js'
   workflow_dispatch:
 permissions:
   contents: read
@@ -85,10 +87,10 @@ jobs:
           path: qa/dashboard-0149/*
           if-no-files-found: warn
 
-      - name: Save 01.51 compact seamless visual QA
+      - name: Save 01.52 scoped recovery Chromium QA
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: dashboard-0151-seamless-card-qa
+          name: dashboard-0152-scoped-recovery-qa
           path: qa/dashboard-0150/*
           if-no-files-found: warn

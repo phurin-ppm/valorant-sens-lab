@@ -30,8 +30,7 @@ async function run(){
     return {
      scrollWidth:document.documentElement.scrollWidth,innerWidth,
      hero:rect(hero),heroSize:style(hero).backgroundSize,
-     heroArtworkSize:getComputedStyle(hero,'::before').backgroundSize,
-     heroArtworkMask:getComputedStyle(hero,'::before').maskImage,
+     heroArtworkSize:style(hero).backgroundSize,
      heroFadeHeight:parseFloat(getComputedStyle(hero,'::after').height),
      heroBottomBorder:parseFloat(style(hero).borderBottomWidth),
      grid:rect(document.querySelector('.cin-feature-grid')),
@@ -47,6 +46,7 @@ async function run(){
        imageRatio:img.naturalWidth/img.naturalHeight,
        naturalWidth:img.naturalWidth,loaded:img.complete,
        fit:style(img).objectFit,mask:style(img).maskImage,
+       cardImage:style(c).backgroundImage,
        tag:c.tagName,href:c.getAttribute('href'),tabIndex:c.tabIndex,
        pseudo:style(c,'::after').content};
      }),
@@ -56,21 +56,28 @@ async function run(){
    assert.deepEqual(errors,[],size.width+'x'+size.height+' console errors');
    assert.equal(data.cards.length,3,'Three clickable feature cards');
    assert.equal(data.heroBottomBorder,0,'No hard hero/card border');
-   assert.ok(data.heroFadeHeight>=90,'Hero-to-page fade must have real depth');
-   assert.ok(data.pageBackground.includes('gradient'),'Dashboard needs continuous background');
+   assert.ok(data.heroFadeHeight>=50,'Hero border fade must blend with page without altering Reyna image');
+   assert.ok(data.heroArtworkSize.includes('auto 100%')||size.width<1100,'Hero must keep 01.50 aspect-preserving desktop background');
    assert.ok(data.scrollWidth<=data.innerWidth+2,'Horizontal overflow '+JSON.stringify({size,data}));
    if(size.width>=1100){
     assert.ok(data.heroArtworkSize.includes('auto 100%'),'Reyna artwork must keep its source aspect ratio');
-    assert.notEqual(data.heroArtworkMask,'none','Reyna layer needs a gradient fade into the cards');
+    assert.ok(data.heroFadeHeight>=50,'Small hero seam-only fade must remain visible');
     assert.ok(data.hero.height>=330,'Desktop hero must not shrink with viewport height');
     assert.ok(data.sens.right<=data.hero.right+2,'Sensitivity panel must remain in hero');
-    assert.ok(data.cards[0].box.width<=430,'Desktop tiles must be centered and compact');
+    assert.ok(data.cards[0].box.width<=455,'Card too wide');
+    if(size.width===1672){
+     assert.ok(data.cards[0].box.width>=422,'01.51-style shrinking creates large empty gutters');
+     assert.ok(data.grid.x-data.hero.x<=55,'Menu starts too far from hero left edge');
+     assert.ok(data.progress.width>=1350,'Do not shrink full-width Progress & History like 01.51');
+     assert.ok(data.cards[0].title.y>=data.cards[0].art.bottom-10,'Title too high over important photo');
+    }
    }
    for(const [i,c] of data.cards.entries()){
     assert.equal(c.tag,'A','whole card should be link');
     assert.equal(c.tabIndex,0,'whole card keyboard reachable');
     assert.ok(c.loaded&&c.naturalWidth>=430,'Art source unavailable '+i);
     assert.equal(c.fit,'contain','Do not crop art '+i);
+    if(size.width>=1100)assert.equal(c.cardImage,'none','No second photographic background behind text '+i);
     assert.ok(Math.abs(c.aspect-436/220)<.04,'Art image frame stretched '+i);
     assert.ok(Math.abs(c.imageRatio-436/220)<.04,'Unexpected image source '+i);
     assert.notEqual(c.mask,'none','Gradual image/text blend required');
@@ -79,6 +86,10 @@ async function run(){
     assert.ok(c.content.bottom<=c.box.bottom+2,'Text container overflows card bottom '+i);
     assert.ok(c.desc.bottom<=c.box.bottom-10,'Text cut by card bottom '+i+' '+JSON.stringify(c));
     assert.ok(c.desc.right<=c.box.right-8,'Text cut at right border '+i);
+    if(size.width>=1100){
+     assert.ok(c.title.y>=c.art.bottom-12,'Heading overlaps art subject '+i);
+     assert.ok(c.desc.y>=c.art.bottom+5,'Description covers photograph '+i);
+    }
     assert.ok(c.title.y>=c.box.y&&c.title.bottom<=c.box.bottom-18,'Title clipped '+i);
     assert.ok(c.descPx>=(size.width>=1250?14:13.4),'Card descriptive copy too small '+i);
     assert.ok(c.titlePx>=(size.width>=1250?22:19),'Card title too small '+i);
@@ -87,7 +98,7 @@ async function run(){
    if(size.width>=1100){
     for(let i=0;i<2;i++)assert.ok(data.cards[i].box.right<data.cards[i+1].box.x-7,'Cards have no separation');
     assert.ok(data.cards[0].box.height>=(size.width<=1240?210:240),'Cards too shallow for imagery and copy');
-    if(size.width===1672)assert.ok(data.cards[0].box.height<310,'Card should be shorter than Build 01.50');
+    if(size.width===1672)assert.ok(data.cards[0].box.height<325,'Menu card too tall');
    }
    for(const c of data.progressChildren){
     assert.ok(c.bottom<=data.progress.bottom+3,'Progress child below panel');
