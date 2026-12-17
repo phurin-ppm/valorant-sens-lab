@@ -29,24 +29,24 @@ function makeRound(duel){
  return s;
 }
 for(const [label,duel] of [['Aim Training',false],['Find Your Sens and Sens Duel',true]]){
- test(label+' Switching holds HP for the same 0.25 seconds',()=>{
+ test(label+' Switching holds HP for the same 0.10 seconds',()=>{
   const s=makeRound(duel);
   assert.equal(s.isHoldSwitching(),true);
   assert.equal(s.targets.length,3);
   assert.ok(s.targets.every(t=>t.hp===1),'three fresh full-health targets');
   const first=s.targets[0],others=s.targets.slice(1);
   s.face(first);
-  s.updateHoldSwitching(.1);
-  assert.ok(first.hp<.61&&first.hp>.59,'60% HP after 100ms');
+  s.updateHoldSwitching(.04);
+  assert.ok(first.hp<.61&&first.hp>.59,'60% HP after 40ms');
   assert.equal(s.run.hits,0);
   assert.equal(s.run.shots,1,'one engagement counted, not one click/frame');
-  s.updateHoldSwitching(.1);
-  assert.equal(s.run.hits,0,'200ms must still require more hold');
-  s.updateHoldSwitching(.05);
+  s.updateHoldSwitching(.04);
+  assert.equal(s.run.hits,0,'80ms must still require more hold');
+  s.updateHoldSwitching(.02);
   assert.equal(s.run.hits,1);
   assert.equal(s.run.switchKills,1);
   assert.equal(s.run.switchEngagements,1);
-  assert.equal(s.run.switchHoldTime.toFixed(2),'0.25');
+  assert.equal(s.run.switchHoldTime.toFixed(2),'0.10');
   assert.equal(s.targets.length,3);
   assert.notEqual(s.targets[0],first);
   assert.equal(s.targets[0].hp,1);
@@ -62,20 +62,20 @@ for(const [label,duel] of [['Aim Training',false],['Find Your Sens and Sens Duel
   assert.equal(snapshot.switchHoldMode,true);
   assert.equal(snapshot.switchKills,1);
   assert.equal(snapshot.switchEngagements,1);
-  assert.equal(snapshot.switchHoldTime,.25);
-  assert.equal(snapshot.switchHoldSeconds,.25,'persist the exact HP timing for future history comparisons');
+  assert.equal(snapshot.switchHoldTime,.1);
+  assert.equal(snapshot.switchHoldSeconds,.1,'persist the exact HP timing for future history comparisons');
  });
 }
 test('Sensitivity comparison scores HP clears per second, not click rate',()=>{
  const s=makeRound(true);
  vm.runInContext(part('function scoreSensRound(row){','function analyseSens('),s);
  const row={mode:'Switching',sens:.32,complete:true,seconds:25,shots:20,hits:17,
-  switchHoldMode:true,switchKills:5,switchEngagements:8,switchHoldTime:1.25,
+  switchHoldMode:true,switchKills:5,switchEngagements:8,switchHoldTime:.5,
   frameStalls:0,stallMs:0,repositions:0,offscreenSeconds:0};
  assert.ok(Math.abs(s.scoreSensRound(row)-.2*Math.sqrt(5/8))<1e-9);
- assert.equal(s.scoreSensRound({...row,switchKills:2,switchHoldTime:.5}),null);
- assert.equal(s.scoreSensRound({...row,switchHoldTime:.74}),null);
- assert.ok(s.scoreSensRound({...row,switchHoldTime:.75})>0);
+ assert.equal(s.scoreSensRound({...row,switchKills:2,switchHoldTime:.2}),null);
+ assert.equal(s.scoreSensRound({...row,switchHoldTime:.29}),null);
+ assert.ok(s.scoreSensRound({...row,switchHoldTime:.30})>0);
  assert.equal(s.scoreSensRound({...row,switchKills:10,switchEngagements:8}),null);
  assert.equal(s.scoreSensRound({...row,complete:false}),null);
 });
