@@ -1,5 +1,16 @@
 # Changelog
 
+## Build 01.26 — Two-axis Tracking and scored 3-target Gridshot Warm-up (2026-12-17)
+
+- Improve Smooth Tracking so its target moves noticeably both horizontally and vertically through a smooth two-frequency motion path. Preserve green crosshair-contact feedback, smooth frame animation and fixed world/arena bounds, with no camera-following teleport.
+- Add **Gridshot Warm-up** to Aim Training: a standalone 60-second drill with exactly three concurrent stationary targets. Only a target that was genuinely shot is replaced; unhit targets stay in their original positions.
+- Add live HUD points and combo. Original training score rules: +100 points for each confirmed hit, -25 for a miss (floor zero), combo resets on misses and best combo is retained. Scores are separate from Sens Finder and do not change its comparison algorithm.
+- Save Gridshot score, best combo, shots, hits, active seconds and per-round details to local Progress & History; display score, accuracy, hits per second, personal best of completed runs, previous warm-up scores and basic practice tips. Interrupted/partial sessions retain their score but do not become personal bests.
+- Add a distinctive Gridshot warm-up card and an original lightweight three-target SVG illustration, not copied from Aimlabs.
+- Add Node regression tests for target count, target identity after hits, score and combo rules, persistence, personal best filtering, X/Y Tracking range and camera-independent positions. No new build or runtime dependencies.
+- Physical mouse-feel and browser visuals still require on-device validation.
+
+
 ## Build 01.25 — Aimlabs-inspired foundational drills and stable targets (2026-12-17)
 
 - Adopt training design patterns from Aimlabs' general Flicking, Precision/Micro, Tracking, and Switching categories while retaining original graphics, names, code and VALORANT SENS LAB branding. No Aimlabs proprietary game assets are copied and the project is not affiliated.
