@@ -96,3 +96,54 @@ test('Auto uses Competitive in Sens Finder and Range in Aim Training, including 
  s.settings.trainingBackground='something-unrecognized';
  assert.equal(s.backgroundSelection(),'auto');
 });
+
+
+test('Target returns to visible training area after deliberate camera rotation, without scoring a miss',()=>{
+ const s=makeArena(),rng=seeded(412);
+ s.run={mode:'Flick',active:0,shots:4,hits:3,random:rng,repositions:0,offscreenSeconds:0,spawn:0};
+ s.targets=[s.spawn('Flick',rng)];
+ const begin=js.indexOf('function targetInView(target){');
+ const end=js.indexOf('function clearRoundData(r){',begin);
+ assert.ok(begin>0&&end>begin);
+ vm.runInContext(js.slice(begin,end),s);
+ assert.ok(s.targetInView(s.targets[0]));
+ s.yaw+=1.4; // the old stationary world target must now leave the camera field of view
+ assert.equal(s.targetInView(s.targets[0]),false);
+ assert.equal(s.recoverOffscreenTargets(1000,.016),true);
+ assert.equal(s.run.repositions,0,'short turn has a grace period');
+ s.recoverOffscreenTargets(1320,.016);
+ assert.equal(s.run.repositions,1);
+ assert.equal(s.targetInView(s.targets[0]),true,'new target is back inside the visible training stage');
+ assert.equal(s.run.hits,3,'recovery must not award a hit');
+ assert.equal(s.run.shots,4,'recovery must not count as a miss');
+});
+test('Tracking repositions only when target is outside, keeping projected sphere in view',()=>{
+ const s=makeArena(),rng=seeded(897);
+ s.run={mode:'Tracking',active:0,random:rng,repositions:0,offscreenSeconds:0,spawn:0};
+ s.targets=[s.spawn('Tracking',rng)];
+ const begin=js.indexOf('function targetInView(target){');
+ const end=js.indexOf('function clearRoundData(r){',begin);
+ vm.runInContext(js.slice(begin,end),s);
+ for(let t=0;t<15;t+=.2){
+  s.run.active=t;
+  assert.equal(s.targetInView(s.targets[0]),true,'tracking target stays inside stage when view is stationary');
+  s.recoverOffscreenTargets(t*1000,.2);
+ }
+ assert.equal(s.run.repositions,0,'normal Tracking does not trigger offscreen recovery');
+ s.yaw-=1.5;s.recoverOffscreenTargets(16000,.016);
+ s.recoverOffscreenTargets(16310,.016);
+ assert.equal(s.run.repositions,1);
+ assert.equal(s.targetInView(s.targets[0]),true);
+});
+test('Sensitivity analysis rejects excessive offscreen repositioning as a quality issue',()=>{
+ const s=makeArena();
+ const begin=js.indexOf('function scoreSensRound(row){');
+ const end=js.indexOf('function analyseSens(',begin);
+ assert.ok(begin>=0&&end>begin);
+ vm.runInContext(js.slice(begin,end),s);
+ const row={mode:'Flick',sens:.32,shots:25,hits:20,seconds:25,
+  frameStalls:0,stallMs:0,repositions:3,offscreenSeconds:1.5,complete:true};
+ assert.equal(s.scoreSensRound(row),null);
+ row.repositions=0;row.offscreenSeconds=0;
+ assert.ok(s.scoreSensRound(row)>0);
+});
