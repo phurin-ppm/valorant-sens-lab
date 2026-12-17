@@ -142,13 +142,13 @@ test('Switching hold damage changes only the finished target, never untouched ta
  const holdStart=js.indexOf('const SWITCH_HOLD_SECONDS=');
  const holdEnd=js.indexOf('function hit(){',holdStart);
  vm.runInContext(js.slice(holdStart,holdEnd),s);
- s.updateHoldSwitching(.1);
+ s.updateHoldSwitching(.04);
  assert.equal(s.run.hits,0,'a short hold cannot kill the target');
  assert.ok(original[0].hp<1&&original[0].hp>0,'HP drains gradually');
  assert.equal(s.run.switchEngagements,1,'only one target was engaged');
- s.updateHoldSwitching(.1);
- assert.equal(s.run.hits,0,'still alive after 200ms');
- s.updateHoldSwitching(.05);
+ s.updateHoldSwitching(.04);
+ assert.equal(s.run.hits,0,'still alive after 80ms');
+ s.updateHoldSwitching(.02);
  assert.equal(s.run.hits,1);
  assert.equal(s.run.shots,1,'one engaged target, not multiple virtual shots');
  assert.equal(s.run.switchKills,1);
