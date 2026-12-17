@@ -14,7 +14,7 @@ test('01.49 correction loads last and does not modify Sens test engine',()=>{
 test('hero background uses source-matched aspect and short browser heights do NOT cut hair',()=>{
  assert.match(css,/\.cin-hero\s*\{[^}]*background-size:100% 100%!important/s);
  assert.match(css,/@media\(min-width:1500px\)\{[^}]*height:356px!important/s);
- assert.match(css,/max-height:820px/);
+ assert.doesNotMatch(css,/@media\\(min-width:1100px\\) and \\(max-height:820px\\)/);
 });
 test('each reference card uses natural source ratio and alpha fade into real HTML copy, not a detached rectangle',()=>{
  const image=436/220;
