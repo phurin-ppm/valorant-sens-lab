@@ -8,13 +8,13 @@ An experimental browser-based VALORANT sensitivity finder and aim training proto
 
 Open `index.html` in a modern desktop browser (Chrome or Edge recommended). The game uses Pointer Lock; click to activate the training arena. Settings are stored locally in your browser.
 
-## Build status — 01.9
+## Build status — 01.10
 
 - Finder modes: Quick, Beginner, Advanced, Sens Duel.
 - All finder modes cover Flick, Micro Adjustment, Tracking, and Target Switching.
 - Between rounds, choose Ready/Next Round and complete a 5-second countdown.
 - Crosshair Studio and mouse sensitivity settings are separate.
-- Sensitivity Check for comparing two different values.
+- Sensitivity Check for comparing two different values.\n- Click-based 360° mouse calibration with preview of the proposed multiplier.\n- Simpler dashboard and a clearer "Compare 2 Sens" label.
 
 **Limitations:** True in-game VALORANT mouse-feel equivalence and recommendation accuracy are not validated. Adaptive fine search and independent final validation are still planned. Browser testing on the user's PC is outstanding.
 
