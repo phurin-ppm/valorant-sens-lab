@@ -77,6 +77,14 @@
 .aim-training-intro{padding:15px 19px;margin:0 0 16px;border:1px solid #393f4b;border-left:3px solid #ff4655;background:#1b2029;border-radius:10px}
 .aim-training-intro span{font-size:11px;letter-spacing:.13em;color:#ff7f8b;font-weight:800}
 .aim-training-intro p{font-size:13px;color:#c4cbd6;line-height:1.5;margin:6px 0 0}
+.warmup-panel{display:flex;gap:16px;align-items:stretch;overflow:hidden;margin:0 0 18px;border:1px solid #754350;border-radius:15px;background:linear-gradient(115deg,#331d29,#1b2330 75%)}
+.warmup-visual{max-width:32%;min-width:210px;flex:0 0 29%;overflow:hidden}
+.warmup-visual .ui-art{height:100%;object-fit:cover}
+.warmup-content{padding:23px 18px 23px 0;flex:1}
+.warmup-content h2{font-size:24px;margin:7px 0}.warmup-content p{font-size:13px;color:#c4cbd6}
+.warmup-rules{display:flex;flex-wrap:wrap;gap:9px;margin:13px 0 17px}.warmup-rules span{font-size:11px;border-radius:6px;padding:7px 10px;background:#111823ad;color:#cbd2dd}
+.warmup-rules b{color:#ff7685;font-size:14px}.warmup-history-stats{font-weight:650;color:#e6e9ef}
+@media(max-width:700px){.warmup-panel{flex-direction:column}.warmup-visual{max-width:none;width:100%;height:116px;min-width:0;flex:auto}.warmup-content{padding:7px 17px 20px}}
 </style><aside><h3><span class="accent">◉</span> VALORANT<br>SENS LAB <small>V2</small></h3><small>PLAYABLE BUILD 01.26</small><nav id="nav"></nav><p class="muted">Guest · Local data</p></aside><main><div class="top"><small>TRAINING / <span id="crumb">Dashboard</span></small><small>● OFFLINE READY</small></div><div id="page"></div></main><div id="arena"><canvas id="cv"></canvas><div id="cross"></div><div id="hud"></div><div id="overlay"></div></div><script>
 'use strict';const $=id=>document.getElementById(id), load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};let settings={dpi:800,sens:.32,fov:103,color:'#ff4655',cross:'#63ffb0',length:6,gap:4,thickness:2,volume:.25,hitFx:1,soundFx:1,trainingBackground:'auto',calibration:1,dot:0,outline:1,opacity:1,lines:1,...load('vsl-settings',{})},history=load('vsl-history',[]),page='Dashboard';const names=['Dashboard','Find Your Sensitivity','Aim Training','Valorant Training','Crosshair Studio','Progress & History','Settings'];const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const cm=()=>914.4/(settings.dpi*settings.sens*.07);function rangeHeroArt(){
 return `<svg class="hero-range-art" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Original futuristic tactical FPS training range illustration">
@@ -279,7 +287,16 @@ function reportFocus(session){
   next:'ฝึกครบ 4 ทักษะ 3–5 นาที แล้วเปรียบเทียบผลกับรอบถัดไป'
  };
 }
+function warmupFocus(session){
+ const accuracy=percent(safeNumber(session.hits),safeNumber(session.shots));
+ if(session.partial)return {headline:'Warm-up ยังไม่ครบเวลา',detail:'คะแนนจากรอบที่จบก่อนเวลา บันทึกไว้แต่ไม่นับเป็น Personal Best',next:'ลอง Gridshot ให้ครบ 60 วินาที'};
+ if(accuracy===null)return {headline:'เริ่มฝึกความแม่นยำด้วย Gridshot',detail:'ยังไม่มีข้อมูลการยิงในรอบนี้',next:'เล็งและยิงสามเป้าต่อเนื่องให้ครบหนึ่งนาที'};
+ if(accuracy<75)return {headline:'ให้ความสำคัญกับ Accuracy ก่อน',detail:'ความแม่นยำ '+shortNum(accuracy)+'% · ลองหยุดเมาส์ให้ตรงกลางเป้าก่อนคลิก',next:'เล่น Gridshot อีก 1 รอบโดยเน้นยิงโดน มากกว่ากดเร็ว'};
+ if(accuracy>=90)return {headline:'Accuracy ดี ลองเพิ่มจังหวะการยิง',detail:'ความแม่นยำ '+shortNum(accuracy)+'% · รักษาความนิ่งขณะเร่งความเร็วทีละน้อย',next:'เพิ่มจังหวะยิงอย่างค่อยเป็นค่อยไปโดยรักษา Accuracy ให้ใกล้เดิม'};
+ return {headline:'ฝึกความสม่ำเสมอต่อ',detail:'ความแม่นยำ '+shortNum(accuracy)+'% · ทำให้แต่ละการเปลี่ยนเป้าใช้จังหวะใกล้เคียงกัน',next:'เล่น Gridshot อีก 1 รอบและเปรียบเทียบคะแนนกับครั้งก่อน'};
+}
 function reportRoundDetails(session){
+ if(session.mode==='Gridshot')return '<p class="warmup-history-stats">คะแนน '+safeNumber(session.score).toLocaleString()+' · '+safeNumber(session.hits)+'/'+safeNumber(session.shots)+' hits · Best combo '+safeNumber(session.bestCombo)+'</p>';
  const rows=reportRounds(session);
  if(!rows.length)return '<p class="muted">ผลเก่ามีข้อมูลรวมเท่านั้น</p>';
  return '<div class="report-table-scroll"><table class="report-table"><thead><tr><th>ทักษะ</th><th>Sens</th><th>ผล</th><th>เวลาทดสอบ</th></tr></thead><tbody>'+
@@ -293,31 +310,37 @@ function reportRoundDetails(session){
 }
 function renderProgress(){
  if(!Array.isArray(history)||!history.length)return '<div class="report-empty"><h2>เริ่มบันทึกการฝึกครั้งแรก</h2><p>ฝึก Flick / Micro / Tracking / Switching แล้วกลับมาดูผลแยกตามทักษะพร้อมคำแนะนำ</p><button class="primary" onclick="go(\'Aim Training\')">เริ่ม Aim Training</button></div>';
- const s=history[0],hits=safeNumber(s.hits),shots=safeNumber(s.shots),seconds=safeNumber(s.seconds);
+ const s=history[0],isWarmup=s.mode==='Gridshot',hits=safeNumber(s.hits),shots=safeNumber(s.shots),seconds=safeNumber(s.seconds);
  const accuracy=percent(hits,shots);
  const rows=reportRounds(s),tracking=rows.filter(x=>x.mode==='Tracking'),tn=tracking.reduce((v,x)=>v+safeNumber(x.trackN),0),on=tracking.reduce((v,x)=>v+safeNumber(x.onTarget),0);
- const focus=reportFocus(s);
+ const focus=isWarmup?warmupFocus(s):reportFocus(s);
  const status=s.partial?'PARTIAL · ยังไม่ครบ':'COMPLETED';
  const pace=shots&&seconds?shortNum(shots/seconds,2)+' /s':'—';
  const displayAccuracy=accuracy===null?'—':shortNum(accuracy)+'%';
  const mixed=rows.length&&new Set(rows.map(x=>Number(x.sens).toFixed(3))).size>1;
- const flag=s.partial?'ข้อมูลชุดนี้ยังไม่ครบทุกช่วงการทดสอบ จึงยังไม่สามารถสรุปหรือแนะนำการเปลี่ยน Sens ได้':
+ const flag=isWarmup?'Gridshot Warm-up · ยิงโดน +100 / ยิงพลาด −25 · คะแนนสะสมจากการฝึก ไม่ใช่ผลแนะนำ Sens':s.partial?'ข้อมูลชุดนี้ยังไม่ครบทุกช่วงการทดสอบ จึงยังไม่สามารถสรุปหรือแนะนำการเปลี่ยน Sens ได้':
   mixed?'รอบนี้ทดสอบ Sens หลายค่าในแต่ละทักษะ: ใช้ผลเป็นแนวทางฝึกเบื้องต้น ไม่ใช่การวัดทักษะที่ Sens เดียว':
   'ใช้ผลการฝึกเพื่อดูแนวโน้ม ไม่ใช่การพิสูจน์ว่า Sens ปัจจุบันดีที่สุด';
  const stamped=Number.isFinite(s.id)?new Date(s.id).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'}):'ผลบันทึกจากเวอร์ชันก่อน';
- const cards=[
- reportMetric('ACCURACY',displayAccuracy,shots?hits+' / '+shots+' hits':'Tracking ไม่ใช้การยิง'),
- reportMetric('ATTEMPTS / SEC',pace,shots?'อัตราคลิก ไม่ใช่ Reaction Time':'ไม่มีข้อมูลการคลิก'),
- reportMetric('ACTIVE TIME',Math.round(seconds)+'s','ไม่รวมช่วงพัก'),
- reportMetric('SESSION',s.partial?'Partial':'Complete',stamped)
- ].join('');
+ const personalBest=Math.max(0,...history.filter(r=>r.mode==='Gridshot'&&!r.partial&&Number.isFinite(r.score)).map(r=>r.score));
+ const cards=(isWarmup?[
+  reportMetric('SCORE',safeNumber(s.score).toLocaleString(),s.partial?'Partial score · no PB':'PERSONAL BEST '+personalBest.toLocaleString()),
+  reportMetric('ACCURACY',displayAccuracy,hits+' / '+shots+' hits'),
+  reportMetric('BEST COMBO',String(safeNumber(s.bestCombo)),'ยิงโดนต่อเนื่องมากที่สุด'),
+  reportMetric('HITS / SEC',seconds?shortNum(hits/seconds,2):'—',Math.round(seconds)+'s active')
+ ]:[
+  reportMetric('ACCURACY',displayAccuracy,shots?hits+' / '+shots+' hits':'Tracking ไม่ใช้การยิง'),
+  reportMetric('ATTEMPTS / SEC',pace,shots?'อัตราคลิก ไม่ใช่ Reaction Time':'ไม่มีข้อมูลการคลิก'),
+  reportMetric('ACTIVE TIME',Math.round(seconds)+'s','ไม่รวมช่วงพัก'),
+  reportMetric('SESSION',s.partial?'Partial':'Complete',stamped)
+ ]).join('');
  const skillCards=skillNames.map(name=>reportSkill(s,name)).join('');
- const oldNote=rows.length?'': '<p class="report-data-note">ผลเดิมไม่มีข้อมูลแยกรายทักษะ โดยระบบจะเริ่มเก็บข้อมูลละเอียดในการฝึกครั้งถัดไป</p>';
+ const oldNote=isWarmup?'':rows.length?'': '<p class="report-data-note">ผลเดิมไม่มีข้อมูลแยกรายทักษะ โดยระบบจะเริ่มเก็บข้อมูลละเอียดในการฝึกครั้งถัดไป</p>';
  const recent=history.slice(0,25).map((r,i)=>{
   const acc=percent(safeNumber(r.hits),safeNumber(r.shots));
   const label=esc(r.mode||'Training');
   const date=Number.isFinite(r.id)?new Date(r.id).toLocaleDateString('th-TH'):'ข้อมูลเก่า';
-  const suffix=acc===null?(reportRounds(r).some(x=>x.mode==='Tracking')?'Tracking':'ไม่มี Shots'):shortNum(acc)+'%';
+  const suffix=r.mode==='Gridshot'&&Number.isFinite(r.score)?safeNumber(r.score).toLocaleString()+' PTS':acc===null?(reportRounds(r).some(x=>x.mode==='Tracking')?'Tracking':'ไม่มี Shots'):shortNum(acc)+'%';
   return '<details class="report-history-row"><summary><span><strong>'+label+'</strong><small>'+date+' · '+(r.partial?'Partial':'Complete')+'</small></span><span class="report-history-value">'+suffix+' <b>⌄</b></span></summary>'+
   '<div class="report-history-body"><p>'+safeNumber(r.hits)+' / '+safeNumber(r.shots)+' hits · '+Math.round(safeNumber(r.seconds))+'s · '+(r.partial?'Incomplete session':'Completed session')+'</p>'+
   reportRoundDetails(r)+'</div></details>';
@@ -326,9 +349,9 @@ function renderProgress(){
  '<div class="report-intro"><div><span class="report-eyebrow">TRAINING INSIGHTS / LATEST</span><h2>'+esc(s.mode||'Training')+'</h2><p>'+flag+'</p></div><span class="report-session-status">'+status+'</span></div>'+
  '<div class="report-metrics">'+cards+'</div>'+sensAnalysisCard(s.analysis)+
  '<section class="report-focus"><div><span class="report-eyebrow">NEXT BEST STEP</span><h2>'+focus.headline+'</h2><p>'+focus.detail+'</p><p><strong>ฝึกต่อ:</strong> '+focus.next+'</p></div><button class="primary" onclick="go(\'Aim Training\')">เริ่มฝึก</button></section>'+
- '<div class="report-section-heading"><h2>วิเคราะห์ 4 ทักษะ</h2><small>จากข้อมูลที่เก็บได้จริง · เกณฑ์ฝึกเป็นแนวทางเบื้องต้น</small></div>'+
- '<div class="report-skills">'+skillCards+'</div>'+oldNote+
- '<p class="report-data-note">หมายเหตุ: เวลา Hit ไม่เท่ากับ Reaction Time ที่ผ่านการทดสอบ, โหมดต่างกันมีความยากต่างกัน และยังไม่มีข้อมูลเพียงพอวินิจฉัย Overshoot / Undershoot หรือความแม่นยำของ Sens</p>'+
+ (isWarmup?'<div class="report-section-heading"><h2>สรุป Gridshot Warm-up</h2><small>คะแนนจากการเล่นจริง · บันทึกในเบราว์เซอร์นี้</small></div><p class="report-data-note">+100 คะแนนต่อ Hit และ −25 คะแนนต่อ Miss (ต่ำสุด 0) · เป้า 3 ลูกตลอดรอบ · คะแนนไม่ใช้เพื่อเปลี่ยน Sens</p>':'<div class="report-section-heading"><h2>วิเคราะห์ 4 ทักษะ</h2><small>จากข้อมูลที่เก็บได้จริง · เกณฑ์ฝึกเป็นแนวทางเบื้องต้น</small></div>')+
+ (isWarmup?'':'<div class="report-skills">'+skillCards+'</div>')+oldNote+
+ (isWarmup?'':'<p class="report-data-note">หมายเหตุ: เวลา Hit ไม่เท่ากับ Reaction Time ที่ผ่านการทดสอบ, โหมดต่างกันมีความยากต่างกัน และยังไม่มีข้อมูลเพียงพอวินิจฉัย Overshoot / Undershoot หรือความแม่นยำของ Sens</p>')+
  '<section class="report-history"><h2>ประวัติการฝึก</h2><p class="muted">กดแต่ละรายการเพื่อดูสถิติที่บันทึกในรอบนั้น</p>'+recent+'</section>'+
  '</div>';
 }
@@ -339,6 +362,9 @@ function render(){ $('nav').innerHTML=names.map(n=>`<button class="${page===n?'a
   {mode:'Tracking',name:'Smooth Tracking',detail:'ตามเป้าเคลื่อนที่ · เปลี่ยนเขียวเมื่อเล็งโดน'},
   {mode:'Switching',name:'Static Switching',detail:'3 เป้าค้างอยู่ · เปลี่ยนเฉพาะเป้าที่ยิงโดน'}
  ];
+ const warmupRuns=history.filter(x=>x.mode==='Gridshot'&&!x.partial&&Number.isFinite(x.score));
+ const warmupPB=warmupRuns.length?Math.max(...warmupRuns.map(x=>x.score)):null;
+ h+=`<section class="warmup-panel"><div class="warmup-visual">${uiArt('flick')}</div><div class="warmup-content"><span class="report-eyebrow">WARM-UP · 60 SEC</span><h2>Gridshot · 3 Targets</h2><p>ยิงเป้าทั้ง 3 ลูกให้เร็วและแม่น · เปลี่ยนเฉพาะเป้าที่ยิงโดน</p><div class="warmup-rules"><span><b>+100</b> HIT</span><span><b>−25</b> MISS</span><span><b>${warmupPB===null?'—':warmupPB.toLocaleString()}</b> PERSONAL BEST</span></div><button class="primary" onclick="startGridshot()">เริ่ม Warm-up</button></div></section>`;
  h+=`<div class="aim-training-intro"><span>4 CORE AIM SKILLS · 60 SEC EACH</span><p>แบบฝึกแนว Aimlabs: เน้นเป้าคงที่ การติดตามเป้า และการเปลี่ยนเป้าที่แม่นยำ</p></div>
  <div class="grid">${drills.map(d=>visualCard(d.name,d.detail,btn('เริ่มฝึก',`startAimTraining('${d.mode}')`),d.mode.toLowerCase())).join('')}</div>
  <p class="muted" style="font-size:12px">ใช้หลักการฝึกเล็งเป็นแนวอ้างอิง · ภาพและระบบเป็นผลงานของ VALORANT SENS LAB ไม่เกี่ยวข้องกับ Aimlabs</p>`
