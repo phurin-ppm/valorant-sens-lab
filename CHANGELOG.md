@@ -1,5 +1,18 @@
 # Changelog
 
+## Build 01.40 — UI layout/UX readability and continuity handoff (2026-12-17)
+
+- Add `assets/ux-quality.css` and `assets/ux-quality.js` after existing visual layers, isolated from gameplay scoring.
+- Give all five playable Aim Training modes distinct preview scenes: Flick center transitions, Micro precision magnifier, Tracking trajectory, HP Switching, Moving Switching X. Real start buttons and engine unchanged; no low-quality gun overlays.
+- Fill the formerly empty Find Your Sens viewport with a four-stage illustrated methodology panel explaining tasks, evidence, uncertainty and limitations; strengthen setup/mode cards and CTA.
+- Improve Dashboard proportions, typography, card focus/click affordance and responsive behavior; add accessible collapsed navigation instead of horizontal scrolling at narrow widths and high browser zoom.
+- Refresh `spec.md` with current-state vs planned-V2 details and explicit next-chat handoff/checklist. **Open:** existing thumbnail-sized WebPs still limit actual photo sharpness; replace with adequate-resolution assets and visually verify the website before claiming parity with the supplied reference.
+- Automated tests check integration and gameplay invariants; actual-browser visual review is a separate acceptance requirement.
+
+## Build 01.39 — Whole-card navigation (2026-12-17)
+
+- Remove standalone arrow buttons from the three Dashboard cards and let users open modules by clicking anywhere on each card. Remove irrelevant symbols alongside DPI/eDPI.
+
 ## Build 01.38 — Reference-matched cinematic graphics and gun removal (2026-12-17)
 
 - Add bundled original WebP scene artwork to the real homepage: sunset/floating-city training range, silver-haired tactical character Sens card, glowing range Aim Training card, and an illuminated Crosshair Studio desk. Replace visible flat SVG cards and procedural 3D stage.
