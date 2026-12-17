@@ -1,5 +1,15 @@
 # Changelog
 
+## Build 01.36 — Compact Aimlabs-style viewmodel composition and complete visual polish (2026-12-17)
+
+- Respond to real gameplay screenshots showing a pistol overlay occupying too much of the screen. Replace both SVG source assets (not just shrink the old art): the new Ghost-inspired pistol is foreshortened with a short tapered suppressor, visible muzzle front, three-quarter slide and attached gloved right hand/forearm; the Phantom-inspired rifle shows two gloved arms, stock, magazine and scaled-down barrel in a two-handed first-person pose.
+- Match the **composition principles** of Aimlabs screenshots: weapon and hands sit in the lower-right, the barrel converges toward the forward training range, and the center aim point remains clear. These are original vector illustrations and are not exact copies, official VALORANT models or a full 3D renderer.
+- Responsive CSS caps Ghost's displayed width at min(30vw,56vh,475px) and Phantom at min(37vw,70vh,650px), about 40–50% less dominant than the previous wide overlays in representative desktop layouts; dedicated mobile and short-viewport rules keep them off the aim center. Reduce cosmetic recoil movement, without changing input or game movement.
+- Improve visible graphics across the arena: soften purple ambient light, slightly brighten the matte walls/floor, remove major seams crossing the central aim point, and preserve the original Modern Tactical Lab landing page / navigation / Aim Coach dashboard treatment.
+- Version asset URLs to `?v=01.36` so existing clients do not load cached 01.35 models and CSS. The Settings gun visibility switch, existing training modes and 100ms Switching HP rule are unchanged.
+- Update visual presentation regression tests, original SVG checks, and expected viewport footprint. Automated checks are not a substitute for final manual browser and pointer-lock validation.
+
+
 ## Build 01.35 — Reference-one visual polishing and held-weapon improvement (2026-12-17)
 
 - Improve the existing premium violet/blue Concept 01 skin toward the chosen mockups: card depth, focus/hover, darker glass navigation, better page contrast, more consistent results/AI panel appearance and a cleaner playfield overlay.
