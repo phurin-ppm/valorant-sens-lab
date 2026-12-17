@@ -1,5 +1,15 @@
 # Changelog
 
+## Build 01.16 — Focused training background (2026-12-17)
+
+- Make Minimal Dark the default arena background: soft dark gradient, subtle vignette and **no perspective grid lines**. Targets and crosshair draw above the backdrop without altering scoring.
+- Add Settings → Training Background: Minimal (no grid), Standard (faint floor/horizon), Immersive (dim perspective grid). Save preference in local storage; unknown old values fall back to Minimal.
+- Cache canvas gradients to avoid rebuilding every frame, and reset the cache when resizing or changing background.
+- Keep Dashboard artwork, target color presets, calibration, sensitivity mapping and training logic unchanged.
+- Add automated checks ensuring the Minimal background calls no grid renderer, plus settings and safe fallback checks.
+- Visual output still needs on-device inspection; contrast preference is subjective.
+
+
 ## Build 01.15 — Input quality and conservative Sens analysis (2026-12-17)
 
 - When pointer lock is lost or the tab is hidden during an active round, discard that incomplete round's counters and require a new Ready/countdown, preserving the session's wall-clock cap.
