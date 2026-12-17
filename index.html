@@ -595,7 +595,7 @@ function updateWeaponView(){
  el.className=rifle?'weapon-phantom':'weapon-ghost';
  el.style.display='block';
 }
-function render(){renderNav();let h=`<h1>${page}</h1>`;if(page==='Dashboard'){
+function render(){renderNav();let h=(page==='Dashboard'||page==='Find Your Sensitivity'||page==='Aim Training')?'':`<div class="page-heading"><div><span class="page-kicker">VALORANT // SENS LAB</span><h1>${page}</h1><p>${page==='Warm-up'?'Gridshot 3 Targets · เตรียมความพร้อมก่อนเริ่มฝึก':page==='Progress & History'?'ดูผลทดสอบ วิเคราะห์การเล็ง และติดตามความก้าวหน้า':page==='Settings'?'ตั้งค่าเมาส์ Sensitivity และมุมมองสนามฝึก':'ปรับแต่งการฝึกให้ตรงกับคุณ'}</p></div><span class="page-heading-mark">✦ BUILD 01.34</span></div>`;if(page==='Dashboard'){
  h+=`<section class="home-hero">
   <div class="hero-copy"><span class="hero-kicker">AIM TRAINING &amp; SENSITIVITY ANALYSIS FOR VALORANT</span>
    <h1>VALORANT<br><span>SENS LAB</span></h1>
