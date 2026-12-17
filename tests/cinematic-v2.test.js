@@ -12,14 +12,15 @@ const trainArt=fs.readFileSync('assets/illustration-training.svg','utf8');
 function setup(){
  const added=new Set();
  const arena={appendChild(element){element.isConnected=true},classList:{add(v){added.add(v)},remove(v){added.delete(v)}}};
- const doc={getElementById(id){return id==='arena'?arena:null},createElement(){return {style:{},className:'',isConnected:true,setAttribute(){},getBoundingClientRect(){return {width:360,height:190}}}},querySelectorAll(){return []}};
+ const page={innerHTML:''};
+ const doc={getElementById(id){return id==='arena'?arena:id==='page'?page:null},createElement(){return {style:{},className:'',isConnected:true,setAttribute(){},getBoundingClientRect(){return {width:360,height:190}}}},querySelectorAll(){return []}};
  const window={document:doc,requestAnimationFrame(){return 1},matchMedia(){return {matches:true}},devicePixelRatio:1,performance:{now(){return 200}}};
  vm.runInNewContext(js,{window});
- return {cin:window.CinematicV2,arena,added,doc};
+ return {cin:window.CinematicV2,arena,added,doc,page};
 }
 test('Original cinematic graphics load locally and game logic remains untouched',()=>{
- assert.match(html,/assets\/cinematic-v2\.css\?v=01\.38/);
- assert.match(html,/assets\/cinematic-v2\.js\?v=01\.38/);
+ assert.match(html,/assets\/cinematic-v2\.css\?v=01\.39/);
+ assert.match(html,/assets\/cinematic-v2\.js\?v=01\.39/);
  assert.match(html,/CinematicV2\.decorate\(page,settings,history\)/);
  assert.match(html,/CinematicV2\.updateInGameWeapon\(run,settings\)/);
  assert.match(html,/CinematicV2\.weaponKick\(\)/);
@@ -86,4 +87,24 @@ test('Dashboard uses bundled cinematic WebP files instead of flat vector cards',
  assert.match(js,/assets\/card-crosshair-studio\.webp/);
  assert.doesNotMatch(js,/id="cin-weapon-preview"/);
  assert.match(html,/assets\/visual-refine\.css\?v=01\.38/);
+});
+
+test('Feature cards navigate by clicking the full artwork/card, including keyboard activation',()=>{
+ const {cin,page}=setup();
+ cin.decorate('Dashboard',{dpi:800,sens:.252},[]);
+ assert.equal((page.innerHTML.match(/<a class="cin-feature"/g)||[]).length,3);
+ assert.equal((page.innerHTML.match(/<\/a>/g)||[]).length,3);
+ for(const [hash,route] of [['find-your-sensitivity','Find Your Sensitivity'],['aim-training','Aim Training'],['crosshair-studio','Crosshair Studio']]){
+  assert.ok(page.innerHTML.includes('href="#'+hash+'"'),route+' card has accessible link');
+  assert.ok(page.innerHTML.includes('return false;" aria-label="Open '+route+'"'),route+' card navigates using existing go function');
+ }
+ assert.doesNotMatch(page.innerHTML,/cin-feature-action/);
+ assert.match(css,/\.cin-feature:focus-visible/);
+ assert.match(css,/\.cin-feature\{color:inherit!important;text-decoration:none!important;cursor:pointer\}/);
+});
+test('DPI and eDPI have only meaningful values and labels, no decorative glyphs',()=>{
+ const {cin,page}=setup();
+ cin.decorate('Dashboard',{dpi:800,sens:.252},[]);
+ assert.match(page.innerHTML,/<div class="cin-sens-stats"><span><strong>800<\/strong> DPI<\/span><span><strong>202<\/strong> eDPI<\/span>/);
+ assert.doesNotMatch(page.innerHTML,/♧|▱/);
 });
