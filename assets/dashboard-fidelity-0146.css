@@ -50,7 +50,7 @@ body:has(#page .cin-dashboard) #site-header nav .lab-icon{
  margin:-1px -23px 12px!important;
  padding:44px clamp(26px,3vw,49px) 34px!important;
  align-items:center!important;
- background:#160b13 url("dashboard-hero-scene-0146.svg") center 49% / cover no-repeat!important;
+ background:#160b13 url("dashboard-fortress-hires-0146.webp") center 47% / cover no-repeat!important;
  border-bottom:1px solid #fe425a36!important;
  overflow:hidden;
 }
@@ -72,8 +72,8 @@ body:has(#page .cin-dashboard) #site-header nav .lab-icon{
 }
 #page .cin-dashboard .cin-hero-reyna{
  display:block;position:absolute;
- z-index:0;bottom:-330px;right:21%;
- height:740px;width:auto;max-width:none;
+ z-index:0;bottom:-820px;right:-4%;
+ height:1380px;width:auto;max-width:none;
  object-fit:contain;object-position:center;
  pointer-events:none;user-select:none;
  filter:drop-shadow(0 17px 20px #07030eb0) drop-shadow(0 0 28px #b725775e);
@@ -257,7 +257,7 @@ body:has(#page .cin-dashboard) #site-header nav .lab-icon{
  #page .cin-dashboard .red-hero-subtitle{font-size:12px!important;margin-bottom:10px!important}
  #page .cin-dashboard .cin-hero-copy p{font-size:13px!important;line-height:1.43!important;margin-bottom:14px!important}
  #page .cin-dashboard .cin-cta{min-height:45px!important;padding:10px 17px!important;font-size:13.5px!important}
- #page .cin-dashboard .cin-hero-reyna{height:635px;bottom:-298px;right:19%}
+ #page .cin-dashboard .cin-hero-reyna{height:1120px;bottom:-678px;right:-8%}
  #page .cin-dashboard .cin-sens-panel{padding:12px 14px 13px!important;min-width:250px!important;flex-basis:clamp(256px,22vw,308px)!important}
  #page .cin-dashboard .cin-sens-value{font-size:57px!important}
  #page .cin-dashboard .cin-sens-stats{margin-top:9px!important}
@@ -281,7 +281,7 @@ body:has(#page .cin-dashboard) #site-header nav .lab-icon{
 }
 @media(max-width:1149px){
  #page .cin-dashboard .cin-hero{height:auto!important;min-height:405px!important}
- #page .cin-dashboard .cin-hero-reyna{height:660px;bottom:-310px;right:10%}
+ #page .cin-dashboard .cin-hero-reyna{height:900px;bottom:-545px;right:-18%}
  #page .cin-dashboard .cin-feature-content{min-height:145px!important;margin-top:-61px!important;padding:16px!important}
  #page .cin-dashboard .cin-feature-content h2{font-size:18px!important}
  #page .cin-dashboard .cin-feature-content p{font-size:12.5px!important}
@@ -295,7 +295,7 @@ body:has(#page .cin-dashboard) #site-header nav .lab-icon{
   align-items:flex-start!important;
  }
  #page .cin-dashboard .cin-hero-copy{max-width:470px;align-self:flex-start!important}
- #page .cin-dashboard .cin-hero-reyna{height:650px;right:-6%;bottom:-310px;opacity:.76}
+ #page .cin-dashboard .cin-hero-reyna{height:800px;right:-34%;bottom:-477px;opacity:.74}
  #page .cin-dashboard .cin-sens-panel{align-self:flex-end!important;position:absolute;right:23px;bottom:22px;min-width:250px!important;flex-basis:auto!important}
  #page .cin-dashboard .cin-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  #page .cin-dashboard .cin-feature:nth-child(3){grid-column:1 / -1}
@@ -306,12 +306,12 @@ body:has(#page .cin-dashboard) #site-header nav .lab-icon{
  body:not(.arena-running):has(#page .cin-dashboard)>main{
   margin-left:0!important;width:100%!important;
  }
- #page .cin-dashboard .cin-hero{min-height:610px!important;padding:27px 21px 24px!important;margin-left:-23px!important;margin-right:-23px!important}
+ #page .cin-dashboard .cin-hero{min-height:610px!important;padding:27px 21px 24px!important;margin-left:-12px!important;margin-right:-12px!important}
  #page .cin-dashboard .cin-hero-copy{max-width:100%;min-width:0}
  #page .cin-dashboard .cin-hero h1{font-size:48px!important}
  #page .cin-dashboard .red-hero-subtitle{white-space:normal!important}
  #page .cin-dashboard .cin-hero-copy p{font-size:13.5px!important;max-width:340px!important}
- #page .cin-dashboard .cin-hero-reyna{height:530px;right:-36%;bottom:-217px;opacity:.55}
+ #page .cin-dashboard .cin-hero-reyna{height:650px;right:-52%;bottom:-372px;opacity:.57}
  #page .cin-dashboard .cin-sens-panel{bottom:17px;right:16px;min-width:230px!important;max-width:280px;padding:12px!important}
  #page .cin-dashboard .cin-sens-value{font-size:52px!important}
  #page .cin-dashboard .cin-feature-grid{grid-template-columns:1fr!important;gap:12px!important}
