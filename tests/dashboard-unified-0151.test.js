@@ -24,3 +24,13 @@ test('Menu tiles are capped, no fixed height, with full original art and accessi
  assert.match(css,/\.cin-feature-content[\s\S]*margin-top:-48px!important/);
  assert.doesNotMatch(css,/\.cin-feature::after/);
 });
+
+test('full-bleed card art continues behind live copy with no opaque black band',()=>{
+ for(const file of ['card-sens-ref-0148.webp','card-aim-ref-0148.webp','card-crosshair-ref-0148.webp']){
+  assert.ok(css.includes('url("'+file+'")!important'),'missing continuous backdrop for '+file);
+ }
+ assert.match(css,/background-size:100% 100%,cover!important/);
+ assert.match(css,/background:transparent!important/);
+ assert.match(css,/rgba\(13,5,14,\.48\) 100%/);
+ assert.doesNotMatch(css,/\.cin-feature-content\{[^}]*background:\s*#000/i);
+});
