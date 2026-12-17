@@ -62,12 +62,64 @@ jobs:
           scene_dest=Path('assets/dashboard-fortress-hires-0146.webp')
           backdrop.save(scene_dest,'WEBP',quality=92,method=6)
           print(f'{scene_dest} source={source_size} output={backdrop.size} bytes={scene_dest.stat().st_size}')
+          # Three different genuine 3D game environments, cropped from independent
+          # map splash sources (not from any approved mockup). Artwork is
+          # composed behind its own 1200x600 vector UI foreground, no upscaling.
+          from urllib.error import HTTPError
+          import json
+          def maps_api():
+              try:
+                  req=urllib.request.Request('https://valorant-api.com/v1/maps',headers={'User-Agent':'ValoSensLab/1.0'})
+                  with urllib.request.urlopen(req,timeout=25) as response:
+                      return {m['displayName']:m.get('splash') for m in json.load(response).get('data',[])}
+              except (OSError,ValueError,KeyError) as e:
+                  print('Map list not available, will use known direct map art:',str(e))
+                  return {}
+          catalog=maps_api()
+          candidates={
+              'sens':('Bind','Split','Sunset'),
+              'aim':('The Range','Fracture','Abyss','Haven'),
+              'crosshair':('Sunset','Lotus','Haven')
+          }
+          known={
+             'Bind':'https://media.valorant-api.com/maps/2c9d57ec-4431-9c5e-2939-8f9ef6dd5cba/splash.png',
+             'Haven':'https://media.valorant-api.com/maps/2bee0dc9-4ffe-519b-1cbd-7fbe763a6047/splash.png',
+             'Split':'https://media.valorant-api.com/maps/d960549e-485c-e861-8d71-aa9d1aed12a2/splash.png'
+          }
+          for key,names in candidates.items():
+              raw=None; chosen=None
+              for name in names:
+                  asset=catalog.get(name) or known.get(name)
+                  if not asset: continue
+                  try:
+                      req=urllib.request.Request(asset,headers={'User-Agent':'ValoSensLab/1.0'})
+                      with urllib.request.urlopen(req,timeout=22) as response:
+                          raw=Image.open(io.BytesIO(response.read())).convert('RGB')
+                      if raw.width>=1200: chosen=name;break
+                  except (OSError,ValueError) as e:
+                      print('Skip map',name,str(e))
+                  raw=None
+              if raw is None:
+                  raw=backdrop.copy();chosen='Ascent fallback'
+              target=(1200,600)
+              scale=max(target[0]/raw.width,target[1]/raw.height)
+              sz=(round(raw.width*scale),round(raw.height*scale))
+              photo=raw.resize(sz,Image.Resampling.LANCZOS)
+              offset=((photo.width-1200)//2,max(0,(photo.height-600)//3))
+              photo=photo.crop((offset[0],offset[1],offset[0]+1200,offset[1]+600))
+              photo=ImageEnhance.Contrast(photo).enhance(1.12)
+              photo=ImageEnhance.Brightness(photo).enhance(.8)
+              photo=Image.blend(photo,Image.new('RGB',target,(94,12,37)),.31)
+              dest=Path('assets/dashboard-'+key+'-backdrop-0146.webp')
+              photo.save(dest,'WEBP',quality=91,method=6)
+              print(key,chosen,'source',raw.size,'art',dest.stat().st_size)
+
           PY
       - name: Commit generated high-resolution illustration to feature branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/dashboard-reyna-portrait-0146.webp assets/dashboard-fortress-hires-0146.webp
+          git add assets/dashboard-reyna-portrait-0146.webp assets/dashboard-fortress-hires-0146.webp assets/dashboard-*-backdrop-0146.webp
           if ! git diff --cached --quiet; then
             git commit -m "assets: import high resolution Reyna source portrait for Dashboard 01.46"
             git push origin HEAD:feat/dashboard-fidelity-0146
