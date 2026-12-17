@@ -1,5 +1,15 @@
 # Changelog
 
+## Build 01.32 — Moving Switching · X as fifth Aim Training drill (2026-12-17)
+
+- Add **Moving Switching · X** as the fifth selectable card in Aim Training, with a distinct horizontally moving three-target illustration and a normal 60-second round. The separate Gridshot Warm-up card is unchanged.
+- Spawn three HP targets in the original bounded front training stage. All three move smoothly and independently left/right, with their individual Y and Z coordinates held exactly constant; position changes are computed from the original world-fixed anchor, not the current camera direction. Targets cannot move outside the fixed arena.
+- Reuse Switching's established 0.10-second continuous left-mouse hold and green HP bars; hit collision checks the *moving* position. HP stops draining when the reticle moves away or the mouse is released, and partial HP damage persists. Only a fully depleted target respawns at full HP; untouched targets are not replaced.
+- Save Moving Switching sessions to Progress & History with cleared targets, engaged targets, hold time, exact HP duration, and `movingAxis: 'x'`. Display a dedicated skill result and specific practice feedback, not a misleading click-accuracy metric.
+- Keep the new drill out of Quick/Beginner/Advanced Sens Finder and the two-sensitivity comparison, preserving the existing four-skill sensitivity scoring and other task behaviors.
+- Add regression tests for fifth-mode navigation, fixed-Y/Z movement, front-range containment across screen ratios and FOVs, moving collision, HP damage/respawn, and new session history. The Node test suite passes; a real-browser mouse-feel check remains needed.
+
+
 ## Build 01.31 — 100ms Switching HP hold (2026-12-17)
 
 - Reduce Switching hold-to-clear time from **250ms to 100ms (0.10s)** in Aim Training, Quick/Beginner/Advanced Sens Finder and Compare 2 Sens, keeping all paths identical.
