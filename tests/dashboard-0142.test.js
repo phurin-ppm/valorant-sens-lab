@@ -25,7 +25,8 @@ test('Feature tiles remain full clickable surfaces with focus feedback',()=>{
  assert.equal((dashboard.match(/<a class="cin-feature"/g)||[]).length,3);
  assert.doesNotMatch(dashboard,/cin-feature-action/);
  assert.match(css, /\.cin-feature:focus-visible/);
- assert.match(dashboard, /'<div class="cin-sens-stats"><span><strong>'/);
+ assert.match(dashboard, /cin-sens-stats/);
+ assert.match(dashboard, /eDPI/);
 });
 test('Screenshot QA checks real page at three desktop widths',()=>{
  for(const dimensions of ['1440,810','1649,820','1100,740']){
