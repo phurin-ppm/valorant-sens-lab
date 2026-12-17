@@ -154,7 +154,18 @@ body:has(#page .cin-dashboard) #site-header nav .lab-icon{
  width:100%;height:auto!important;aspect-ratio:2 / 1!important;
  flex:0 0 auto!important;
  background:#150b19;
+ background-size:cover;
+ background-position:center;
  overflow:hidden;
+}
+#page .cin-dashboard .cin-feature:nth-child(1) .cin-feature-art{
+ background-image:linear-gradient(135deg,#11071838,#33091745),url("dashboard-sens-backdrop-0146.webp");
+}
+#page .cin-dashboard .cin-feature:nth-child(2) .cin-feature-art{
+ background-image:linear-gradient(135deg,#1b0d2230,#1e0c224a),url("dashboard-aim-backdrop-0146.webp");
+}
+#page .cin-dashboard .cin-feature:nth-child(3) .cin-feature-art{
+ background-image:linear-gradient(135deg,#1b0e2130,#1a0b244b),url("dashboard-crosshair-backdrop-0146.webp");
 }
 #page .cin-dashboard .cin-feature-art img{
  display:block!important;
@@ -170,7 +181,7 @@ body:has(#page .cin-dashboard) #site-header nav .lab-icon{
 }
 #page .cin-dashboard .cin-feature-art::after{
  inset:40% 0 0!important;height:auto!important;
- background:linear-gradient(180deg,transparent 1%,#140c16bf 45%,#100b12 98%)!important;
+ background:linear-gradient(180deg,transparent 0%,#110a1660 25%,#110b12d8 68%,#100b12 100%)!important;
 }
 #page .cin-dashboard .cin-feature-content{
  box-sizing:border-box;
@@ -180,7 +191,7 @@ body:has(#page .cin-dashboard) #site-header nav .lab-icon{
  padding:24px 20px 23px!important;
  gap:8px!important;
  min-height:158px!important;
- background:linear-gradient(180deg,#150c1600,#130a14d9 27%,#110b13 62%,#100b12 100%)!important;
+ background:linear-gradient(180deg,#150c1600,#160a14bb 30%,#100b12f0 66%,#100b12 100%)!important;
  pointer-events:none;
 }
 #page .cin-dashboard .cin-feature-content h2{
@@ -334,3 +345,8 @@ body:has(#page .cin-dashboard) #site-header nav .lab-icon{
   transition:none!important;transform:none!important;
  }
 }
+
+/* Finishing pass: eliminate the flat black band beneath card copy, while
+   retaining a clear text-to-art gradient and accessible full-card focus. */
+#page .cin-dashboard .cin-feature-content{justify-content:center!important}
+#page .cin-dashboard .cin-feature-content p{max-width:45ch!important}
