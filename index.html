@@ -1402,9 +1402,9 @@ function finish(partial){
  if(!run)return;
  const r=run;run=null;cancelAnimationFrame(raf);
  if(document.pointerLockElement)document.exitPointerLock();
- document.body.classList.remove('arena-running');
+ document.body?.classList?.remove('arena-running');
  $('arena').style.display='none';
- updateWeaponView();
+ if(typeof updateWeaponView==='function')updateWeaponView();
  if(r.mode==='Calibration'){go('Settings');return}
  if(r.duel&&partial&&r.active>0)r.results.push(snapshotRound(r,false));
  const rows=r.duel?r.results.slice():r.active>0?[snapshotRound(r,!partial)]:[];
