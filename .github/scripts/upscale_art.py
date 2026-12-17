@@ -10,7 +10,7 @@ from PIL import Image, ImageEnhance, ImageFilter
 import torch
 from spandrel import ModelLoader
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 WEIGHTS=ROOT / ".cache/RealESRGAN_x2plus.pth"
 IMAGES={
     "hero-cinematic.webp":"hero-cinematic-hq.webp",
