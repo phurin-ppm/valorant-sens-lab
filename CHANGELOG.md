@@ -1,5 +1,13 @@
 # Changelog
 
+## Build 01.37 — Cinematic visual dashboard and original interactive 3D weapon presentation (2026-12-17)
+
+- Recreate the approved premium dashboard composition: fixed left-hand navigation, atmospheric pink/purple range scene, Find Your Sens/Refine Your Aim hero, a sensitivity+DPI/eDPI card, three illustrated feature tiles and a progress strip. The site draws real settings and stored history; if there are no sessions, the graph honestly shows no data.
+- Add three self-contained SVG graphics, including a glowing sunset range with floating sci-fi citadel. The new artworks are project originals; no third-party game assets, images or fonts are downloaded.
+- Build original Ghost-inspired and Phantom-inspired 3D weapon geometry with hands/forearms. A dependency-free perspective polygon renderer supports pointer orbit in the Crosshair feature card and cosmetic first-person models during Aim Training/Warm-up. Existing SVG weapons remain fallback, and Sens Finder stays unobstructed.
+- Scope all logic changes to presentation hooks; leave hit-testing, mouse calibration, coaching, target movement, and sensitivity candidate rules intact. Add presentation regression tests.
+- Treat screenshots and browser parity as visual review tasks; automated tests do not validate frame-by-frame appearance or real VALORANT feel.
+
 ## Build 01.36 — Compact Aimlabs-style viewmodel composition and complete visual polish (2026-12-17)
 
 - Respond to real gameplay screenshots showing a pistol overlay occupying too much of the screen. Replace both SVG source assets (not just shrink the old art): the new Ghost-inspired pistol is foreshortened with a short tapered suppressor, visible muzzle front, three-quarter slide and attached gloved right hand/forearm; the Phantom-inspired rifle shows two gloved arms, stock, magazine and scaled-down barrel in a two-handed first-person pose.
