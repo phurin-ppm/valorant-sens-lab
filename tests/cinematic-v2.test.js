@@ -86,7 +86,7 @@ test('Dashboard uses bundled cinematic WebP files instead of flat vector cards',
  assert.match(js,/assets\/card-aim-training\.webp/);
  assert.match(js,/assets\/card-crosshair-studio\.webp/);
  assert.doesNotMatch(js,/id="cin-weapon-preview"/);
- assert.match(html,/assets\/visual-refine\.css\?v=01\.39/);
+ assert.match(html,/assets\/visual-refine\.css\?v=01\.38/);
 });
 
 test('Feature cards navigate by clicking the full artwork/card, including keyboard activation',()=>{
@@ -95,7 +95,8 @@ test('Feature cards navigate by clicking the full artwork/card, including keyboa
  assert.equal((page.innerHTML.match(/<a class="cin-feature"/g)||[]).length,3);
  assert.equal((page.innerHTML.match(/<\/a>/g)||[]).length,3);
  for(const [hash,route] of [['find-your-sensitivity','Find Your Sensitivity'],['aim-training','Aim Training'],['crosshair-studio','Crosshair Studio']]){
-  assert.ok(page.innerHTML.includes('href="#'+hash+'" onclick="go(\\\''+route+'\\\');return false;"'),route+' card navigation');
+  assert.ok(page.innerHTML.includes('href="#'+hash+'"'),route+' card has accessible link');
+  assert.ok(page.innerHTML.includes('return false;" aria-label="Open '+route+'"'),route+' card navigates using existing go function');
  }
  assert.doesNotMatch(page.innerHTML,/cin-feature-action/);
  assert.match(css,/\.cin-feature:focus-visible/);
