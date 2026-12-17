@@ -1,0 +1,226 @@
+/* Dashboard 01.49: repair visible crop and hard image/text seam in 01.48.
+   Verified source dimensions: hero 1422x356, cards 436x220.
+   Use source-matched ratios; do not trade reference fidelity for one-screen fit.
+   Scoped to Dashboard. Gameplay, routing, metrics, accessibility unchanged. */
+#page .cin-dashboard .cin-hero {
+ /* Source includes Reyna hair and shoulders. Never crop its top 24px because
+    the viewport has a short browser content area. */
+ background-size:100% 100%!important;
+ background-position:center center!important;
+}
+#page .cin-dashboard .cin-feature {
+ position:relative!important;
+ overflow:hidden!important;
+}
+#page .cin-dashboard .cin-feature-art{
+ position:relative!important;
+ width:100%!important;
+ height:auto!important;
+ flex:0 0 auto!important;
+ aspect-ratio:436 / 220!important;
+ overflow:hidden!important;
+ background:#150811!important;
+}
+#page .cin-dashboard .cin-feature:nth-child(1) .cin-feature-art,
+#page .cin-dashboard .cin-feature:nth-child(2) .cin-feature-art,
+#page .cin-dashboard .cin-feature:nth-child(3) .cin-feature-art{
+ background-image:none!important;
+}
+#page .cin-dashboard .cin-feature-art img{
+ display:block!important;
+ width:100%!important;
+ height:100%!important;
+ object-fit:contain!important;
+ object-position:center!important;
+ transform:none!important;
+ filter:none!important;
+ /* The art itself fades into the card's real HTML content rather
+    than ending as a rectangular image above an unrelated text band. */
+ -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 75%,rgba(0,0,0,.94) 83%,rgba(0,0,0,.45) 94%,transparent 100%)!important;
+ mask-image:linear-gradient(to bottom,#000 0%,#000 75%,rgba(0,0,0,.94) 83%,rgba(0,0,0,.45) 94%,transparent 100%)!important;
+}
+#page .cin-dashboard .cin-feature-art::after{
+ content:""!important;
+ position:absolute!important;
+ inset:auto 0 0!important;
+ height:44%!important;
+ background:linear-gradient(to bottom,transparent 0%,#12071127 46%,#140812a6 79%,#140812 100%)!important;
+ pointer-events:none!important;
+}
+#page .cin-dashboard .cin-feature-content{
+ position:relative!important;
+ z-index:2!important;
+ flex:1 1 auto!important;
+ margin-top:-36px!important;
+ min-height:118px!important;
+ padding:14px 19px 16px!important;
+ display:flex!important;
+ flex-direction:column!important;
+ justify-content:flex-start!important;
+ gap:7px!important;
+ background:linear-gradient(to bottom,rgba(19,8,18,0) 0%,rgba(18,7,16,.70) 30%,#120810 82%)!important;
+ pointer-events:none!important;
+}
+#page .cin-dashboard .cin-feature-content h2{
+ margin:0!important;
+ text-shadow:0 2px 9px #050208,0 0 5px #09040a!important;
+}
+#page .cin-dashboard .cin-feature-content p{
+ margin:0!important;
+ text-shadow:0 1px 7px #040207!important;
+}
+/* A shorter browser window is NOT a smaller monitor. The reference
+   was designed with a 356px hero; don't zoom/crop Reyna or squeeze
+   mouse imagery at 768–820px viewport heights just to avoid scrolling. */
+@media(min-width:1500px){
+ #page .cin-dashboard .cin-hero{height:356px!important;min-height:356px!important}
+ #page .cin-dashboard .cin-feature{height:322px!important;min-height:322px!important}
+ #page .cin-dashboard .cin-progress{height:164px!important;min-height:164px!important}
+}
+@media(min-width:1100px) and (max-width:1499px){
+ #page .cin-dashboard .cin-hero{height:334px!important;min-height:334px!important}
+ #page .cin-dashboard .cin-feature{height:297px!important;min-height:297px!important}
+ #page .cin-dashboard .cin-progress{height:143px!important;min-height:143px!important}
+}
+@media(min-width:1100px) and (max-width:1240px){
+ #page .cin-dashboard .cin-progress{height:auto!important;min-height:210px!important}
+}
+@media(min-width:631px) and (max-width:1099px){
+ /* Tablet feature art is still one cohesive card and uses the same 436:220 native crop. */
+ #page .cin-dashboard .cin-feature-art{aspect-ratio:436 / 220!important}
+ #page .cin-dashboard .cin-feature:nth-child(3) .cin-feature-art{aspect-ratio:436 / 220!important}
+ #page .cin-dashboard .cin-feature-content{margin-top:-35px!important;min-height:130px!important}
+}
+@media(max-width:630px){
+ /* Keep a sensible illustration crop on portrait phones but do not leave
+    hard inner rectangles on any of the three cards. */
+ #page .cin-dashboard .cin-feature-art{aspect-ratio:436 / 220!important}
+ #page .cin-dashboard .cin-feature-content{
+  margin-top:-32px!important;
+  min-height:120px!important;
+  padding:15px 16px 16px!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ #page .cin-dashboard .cin-feature-art img{transition:none!important}
+}
+
+/* Ratio-safe exceptions: do not squeeze the cinematic character into a
+   tablet or portrait-phone canvas just to fill every pixel. */
+@media (min-width:631px) and (max-width:1099px){
+ #page .cin-dashboard .cin-hero{
+  background-size:auto 100%!important;
+  background-position:53% center!important;
+ }
+}
+@media (min-width:631px) and (max-width:800px){
+ #page .cin-dashboard .cin-feature:nth-child(3) .cin-feature-art{
+  height:auto!important;
+  aspect-ratio:436 / 220!important;
+  align-self:center!important;
+ }
+ #page .cin-dashboard .cin-feature:nth-child(3) .cin-feature-content{
+  margin-top:0!important;
+  background:linear-gradient(90deg,#130813,#100810)!important;
+ }
+}
+@media (max-width:630px){
+ #page .cin-dashboard .cin-hero{
+  background-size:auto 440px!important;
+  background-position:64% 48%!important;
+ }
+}
+
+/* On tablet / phone there is not enough horizontal room for copy, the
+   full Reyna illustration AND the editable sensitivity panel side by side.
+   Let the hero grow instead of making the agent a giant face behind text. */
+@media(min-width:631px) and (max-width:1099px){
+ #page .cin-dashboard .cin-hero{
+  display:block!important;
+  height:640px!important;min-height:640px!important;
+  padding:30px!important;
+  background:#100711!important;
+  background-image:
+   linear-gradient(180deg,#100711 0%,#100711 33%,#1007119c 49%,#10071124 69%,#100711 94%),
+   url("hero-cinematic-ref-0148.webp")!important;
+  background-size:100% 100%,120% auto!important;
+  background-position:center,center 260px!important;
+  background-repeat:no-repeat!important;
+ }
+ #page .cin-dashboard .cin-hero-copy{
+  width:100%!important;max-width:500px!important;
+  transform:none!important;align-self:flex-start!important;
+ }
+ #page .cin-dashboard .cin-sens-panel{
+  position:absolute!important;right:24px!important;bottom:19px!important;
+  width:280px!important;min-width:0!important;
+  flex-basis:auto!important;
+ }
+ #page .cin-dashboard .cin-feature:nth-child(3){
+  display:flex!important;flex-direction:column!important;
+  align-items:stretch!important;min-height:0!important;
+ }
+ #page .cin-dashboard .cin-feature:nth-child(3) .cin-feature-art{
+  width:100%!important;height:auto!important;
+  aspect-ratio:436/220!important;
+  align-self:auto!important;
+ }
+ #page .cin-dashboard .cin-feature:nth-child(3) .cin-feature-content{
+  margin-top:-36px!important;
+  min-height:116px!important;
+  background:linear-gradient(to bottom,transparent,#100810 70%)!important;
+ }
+}
+@media(max-width:630px){
+ #page .cin-dashboard .cin-hero{
+  height:775px!important;min-height:775px!important;
+  padding:24px 20px!important;
+  background:#100711!important;
+  background-image:
+   linear-gradient(180deg,#100711 0%,#100711 32%,#100711a6 43%,#10071129 63%,#100711 92%),
+   url("hero-cinematic-ref-0148.webp")!important;
+  background-size:100% 100%,auto 300px!important;
+  background-position:center,51% 274px!important;
+  background-repeat:no-repeat!important;
+ }
+ #page .cin-dashboard .cin-hero::before{
+  background:linear-gradient(180deg,#1007112c 0%,#1007113b 39%,transparent 67%,#100711a3 100%)!important;
+ }
+ #page .cin-dashboard .cin-hero-copy{
+  align-self:flex-start!important;transform:none!important;
+ }
+ #page .cin-dashboard .cin-sens-panel{
+  bottom:17px!important;right:15px!important;
+ }
+}
+
+/* Fluid card height below 1500px: the 01.48 fixed 297px box left
+   70-100px of empty black space below an otherwise finished image/copy. */
+@media(min-width:1100px) and (max-width:1499px){
+ #page .cin-dashboard .cin-feature{
+  height:auto!important;min-height:0!important;
+ }
+ #page .cin-dashboard .cin-feature-content{
+  min-height:135px!important;
+ }
+}
+@media(min-width:1100px) and (max-width:1240px){
+ #page .cin-dashboard .cin-feature-content{
+  min-height:145px!important;
+ }
+}
+/* The tablet scene now rests on an actual crimson/purple environment, not
+   a flat black 150px band between the scenic illustration and Sens panel. */
+@media(min-width:631px) and (max-width:1099px){
+ #page .cin-dashboard .cin-hero{
+  background-color:#210a1c!important;
+  background-image:
+   linear-gradient(180deg,rgba(13,6,16,.90) 0%,rgba(14,6,17,.72) 33%,rgba(14,6,17,.30) 49%,rgba(14,6,17,.09) 69%,rgba(14,6,17,.73) 94%),
+   url("hero-cinematic-ref-0148.webp"),
+   radial-gradient(ellipse at 51% 66%,#842350bd,transparent 72%),
+   linear-gradient(135deg,#170b18,#2c0c20 61%,#110712)!important;
+  background-size:100% 100%,120% auto,100% 100%,100% 100%!important;
+  background-position:center,center 260px,center,center!important;
+  background-repeat:no-repeat!important;
+ }
+}

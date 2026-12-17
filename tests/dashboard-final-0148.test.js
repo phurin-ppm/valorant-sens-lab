@@ -10,7 +10,7 @@ test('01.48 approved reference is last stylesheet with independent image files',
  assert.match(page,/dashboard-final-0148\.css\?v=01\.48/);
  assert.ok(page.indexOf('dashboard-final-0148.css')>page.indexOf('dashboard-reference-0147.css'));
  assert.match(page,/cinematic-v2\.js\?v=01\.48/);
- assert.match(page,/brand-build">01\.48/);
+ assert.match(page,/brand-build">01\.49/);
  for(const f of ['hero-cinematic-ref-0148.webp','card-sens-ref-0148.webp','card-aim-ref-0148.webp','card-crosshair-ref-0148.webp']){
   const file=fs.readFileSync('assets/'+f);
   assert.equal(file.toString('ascii',0,4),'RIFF',f+' WebP signature');
