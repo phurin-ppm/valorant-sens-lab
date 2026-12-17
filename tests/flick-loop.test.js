@@ -167,3 +167,28 @@ test('A side hit removes only the peripheral target and leaves the same center r
  assert.equal(s.targets[0],original,'center anchor identity never changes during cycles');
  assert.equal(s.run.flickStage,'center');
 });
+
+
+test('The first click immediately after countdown is ignored until center shot becomes armed',()=>{
+ const s=makeGame();
+ const center=s.targets[0];
+ s.run.flickArmedAt=1700; // READY countdown ended at 1000; guard expires at 1700
+ s.hit(); // input/capture click at 1200, must not hit center
+ assert.equal(s.run.shots,0);
+ assert.equal(s.run.hits,0);
+ assert.equal(s.run.flickStage,'center');
+ assert.equal(s.targets.length,1);
+ assert.equal(s.targets[0],center);
+ s.advance(600);
+ s.hit(); // deliberate center click after grace period
+ assert.equal(s.run.shots,1);
+ assert.equal(s.run.hits,1);
+ assert.equal(s.run.flickStage,'side');
+ assert.equal(s.targets.length,2);
+ assert.equal(s.targets[0],center);
+ assert.equal(s.targets[1].flickRole,'side');
+});
+test('Countdown arms Flick click guard without changing any other training mode',()=>{
+ assert.match(js,/if\(run\.mode==='Flick'\)run\.flickArmedAt=now\+700/);
+ assert.match(js,/if\(isFlick&&performance\.now\(\)<\(run\.flickArmedAt\|\|0\)\)return/);
+});
