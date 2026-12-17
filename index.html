@@ -423,7 +423,8 @@ function gridshotTarget(seed,existing=[],requireVisible=false){
  const random=seed||Math.random;
  const depth=14,radScreen=.032;
  const radius=depth*Math.tan(settings.fov*rad/2)*radScreen;
- const stepX=.095,stepY=Math.min(.145,.095*cv.width/Math.max(1,cv.height));
+ const ratio=cv.width/Math.max(1,cv.height);
+ const stepX=.095,stepY=Math.min(.145,.095*ratio,Math.max(.04,(.35-radScreen*ratio)/2));
  const available=[];
  for(let row=-2;row<=2;row++)for(let col=-2;col<=2;col++){
   const cell=(row+2)*5+(col+2);
