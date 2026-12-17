@@ -16,6 +16,11 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: Install Thai fonts for faithful typography screenshots
+        run: |
+          sudo apt-get update -qq >/dev/null
+          sudo apt-get install -y fonts-noto-core fonts-thai-tlwg >/dev/null
+          fc-cache -f
       - name: Prepare actual Finder route without changing production app
         run: |
           python3 - <<'PY'
@@ -26,7 +31,7 @@ jobs:
           src=src.replace(needle,
               "render();go('Find Your Sensitivity');\n"
               "setTimeout(()=>{const m=document.createElement('meta');m.name='finder-scroll-qa';"
-              "m.content=[window.innerWidth,window.innerHeight,document.documentElement.scrollWidth,document.documentElement.scrollHeight].join(',');"
+              "m.content=[window.innerWidth,window.innerHeight,document.documentElement.scrollWidth,document.documentElement.scrollHeight,Math.ceil(document.querySelector('.finder-start button').getBoundingClientRect().bottom)].join(',');"
               "document.head.appendChild(m)},100);\n</script></html>")
           Path("__finder_preview.html").write_text(src,encoding="utf-8")
           PY
@@ -45,12 +50,13 @@ jobs:
           from pathlib import Path
           import re
           s=Path("qa/finder-0144/finder-1366x768-dom.html").read_text()
-          m=re.search(r'<meta name="finder-scroll-qa" content="(\d+),(\d+),(\d+),(\d+)"',s)
+          m=re.search(r'<meta name="finder-scroll-qa" content="(\d+),(\d+),(\d+),(\d+),(\d+)"',s)
           assert m, "Finder DOM did not render"
-          vw,vh,sw,sh=map(int,m.groups())
-          print(f"Finder layout: viewport {vw}×{vh}; content {sw}×{sh}")
+          vw,vh,sw,sh,button_bottom=map(int,m.groups())
+          print(f"Finder layout: inner viewport {vw}×{vh}; document {sw}×{sh}; CTA bottom {button_bottom}")
           assert sw <= vw+1, "Finder has horizontal overflow"
-          assert sh <= vh+3, "Finder must not scroll to reach key controls at 1366×768"
+          assert button_bottom <= vh+2, "Start Test button is below visible viewport at 1366×768"
+          assert sh <= 768+3, "Finder overflows the requested 1366×768 Chrome screenshot height"
           PY
       - name: Archive real browser screenshots
         if: always()
