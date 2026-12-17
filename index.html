@@ -358,7 +358,7 @@ function renderCoachPanel(session){
  const detail=issueRow.coach||d;
  const enough=frames>=80&&detail.seconds>=3;
  const label=example.row.mode==='MovingSwitch'?'Moving Switching · X':example.row.mode;
- const clipLink=hasReplay?'<button class="primary" type="button" onclick="openAimCoachReplay('+session.id+','+example.index+')">▶ ดูคลิปวิเคราะห์สั้น ๆ</button>':
+ const clipLink=hasReplay?'<button class="primary" type="button" onclick="openAimCoachReplay('+Number(session.id)+','+example.index+')">▶ ดูคลิปวิเคราะห์สั้น ๆ</button>':
   '<span class="muted">คลิปยังไม่มีข้อมูลเพียงพอ</span>';
  return '<section class="coach-report">'+
   '<div class="coach-title"><div><span class="report-eyebrow">AI AIM COACH · BETA</span><h2>วิเคราะห์เส้นทางการเล็งจากเมาส์</h2></div><span class="coach-privacy">LOCAL ONLY</span></div>'+
@@ -732,7 +732,7 @@ function coachTarget(){
 function coachChooseClip(c,event,rank){
  if(c.segment.length<5||rank<=c.clipRank)return;
  const samples=c.segment.slice(-COACH_MAX_TRACE);
- c.clip={mode:run.mode,event,points:samples.map(s=>[
+ c.clip={mode:c.mode||run?.mode||'Aim',event,points:samples.map(s=>[
   Math.round((s.t-samples[0].t)*1000),s.x,s.y,s.r
  ])};
  c.clipRank=rank;
@@ -746,6 +746,7 @@ function coachEvent(kind){
 }
 function coachSample(dt){
  const r=run,c=r?.coach;
+ if(c)c.mode=r.mode;
  if(!c||!r.locked||r.phase!=='playing'||!(dt>0))return;
  if(r.active<c.next)return;
  const interval=c.lastAt?Math.min(.1,r.active-c.lastAt):Math.min(.04,dt);
