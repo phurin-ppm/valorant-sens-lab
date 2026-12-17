@@ -19,7 +19,38 @@
 .audio-preview{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .audio-preview button{font-size:13px;padding:8px 12px}
 @media(max-width:600px){.target-palette{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style><aside><h3><span class="accent">◉</span> VALORANT<br>SENS LAB <small>V2</small></h3><small>PLAYABLE BUILD 01.12</small><nav id="nav"></nav><p class="muted">Guest · Local data</p></aside><main><div class="top"><small>TRAINING / <span id="crumb">Dashboard</span></small><small>● OFFLINE READY</small></div><div id="page"></div></main><div id="arena"><canvas id="cv"></canvas><div id="cross"></div><div id="hud"></div><div id="overlay"></div></div><script>
+
+/* Build 01.13 progress dashboard */
+.report-main{max-width:1260px}
+.report-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:22px 24px;border:1px solid #3d2d36;background:linear-gradient(112deg,#2d1b25,#191e27 70%);border-radius:14px;margin:14px 0}
+.report-intro h2{font-size:27px;margin:6px 0}.report-intro p{color:#c2c6d2;max-width:720px;line-height:1.55;margin:8px 0 0}
+.report-eyebrow{color:#ff6877;font-size:11px;font-weight:800;letter-spacing:.14em}
+.report-session-status{display:inline-block;white-space:nowrap;font-size:11px;font-weight:800;letter-spacing:.04em;border:1px solid #65616c;border-radius:6px;padding:8px 11px;color:#e5b9b9}
+.report-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.report-metric{padding:18px 18px 16px;border:1px solid #353c48;background:#1b2029;border-radius:12px;min-width:0}
+.report-metric span{display:block;font-size:10px;letter-spacing:.12em;font-weight:800;color:#a8afbb}
+.report-metric strong{display:block;font-size:clamp(22px,2.3vw,34px);line-height:1.3;margin:5px 0;overflow-wrap:anywhere}
+.report-metric small{font-size:12px;color:#aab2c0}
+.report-focus{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:16px;padding:24px;background:#23212b;border:1px solid #66404b;border-left:4px solid #ff4655;border-radius:12px}
+.report-focus h2{font-size:20px;margin:8px 0 6px}.report-focus p{max-width:850px;color:#c0c6d0;line-height:1.55;margin:7px 0}.report-focus p strong{color:#f3f4f7}.report-focus button{white-space:nowrap}
+.report-section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:28px 0 12px}.report-section-heading h2{margin:0}.report-section-heading small{color:#a1a9b6}
+.report-skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.report-skill{background:#1b2029;border:1px solid #343b48;border-radius:12px;padding:18px;min-width:0}
+.report-skill.missing{border-style:dashed;opacity:.72}.report-skill-title{display:flex;align-items:center;justify-content:space-between;gap:8px}.report-skill-title strong{font-size:15px}.report-skill-title small{color:#a5adba}
+.report-skill-measure strong{display:block;font-size:22px;margin:13px 0 8px}.report-bar{height:7px;border-radius:99px;overflow:hidden;background:#323945}.report-bar span{display:block;height:100%;background:linear-gradient(90deg,#ae3046,#ff596a);border-radius:99px}
+.report-skill-extra{display:block;color:#a8b1c1;margin-top:8px;font-size:12px}.report-skill p{font-size:13px;color:#bec5d0;line-height:1.55;margin:10px 0 0}
+.report-data-note{font-size:12px;color:#969fad;line-height:1.6;padding:9px 2px}
+.report-history{margin-top:25px;padding-bottom:32px}.report-history h2{margin-bottom:7px}
+.report-history-row{background:#1a1e26;border:1px solid #343b48;border-radius:10px;margin:10px 0;overflow:hidden}
+.report-history-row summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:17px 20px}
+.report-history-row summary::-webkit-details-marker{display:none}.report-history-row summary strong,.report-history-row summary small{display:block}.report-history-row summary small{color:#9ba5b2;margin-top:5px}
+.report-history-row summary:hover{background:#222733}.report-history-value{font-weight:700;white-space:nowrap}.report-history-value b{margin-left:8px;color:#ff6877}
+.report-history-body{padding:2px 20px 18px;border-top:1px solid #343b48}.report-history-body p{color:#adb6c3}
+.report-table-scroll{overflow-x:auto;max-height:370px;overflow-y:auto}.report-table{width:100%;border-collapse:collapse;min-width:440px;font-size:13px}.report-table th,.report-table td{padding:10px 12px;text-align:left;border-bottom:1px solid #343b48}.report-table th{color:#adb6c3;font-weight:700}
+.report-empty{padding:55px 25px;text-align:center;border-radius:14px;background:#1a1f28;border:1px dashed #444b58}.report-empty p{color:#b5bdca}
+@media(max-width:1000px){.report-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.report-intro,.report-focus{flex-direction:column;align-items:stretch}.report-skills{grid-template-columns:1fr}.report-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.report-metric{padding:13px}.report-metric strong{font-size:23px}}
+</style><aside><h3><span class="accent">◉</span> VALORANT<br>SENS LAB <small>V2</small></h3><small>PLAYABLE BUILD 01.13</small><nav id="nav"></nav><p class="muted">Guest · Local data</p></aside><main><div class="top"><small>TRAINING / <span id="crumb">Dashboard</span></small><small>● OFFLINE READY</small></div><div id="page"></div></main><div id="arena"><canvas id="cv"></canvas><div id="cross"></div><div id="hud"></div><div id="overlay"></div></div><script>
 'use strict';const $=id=>document.getElementById(id), load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};let settings={dpi:800,sens:.32,fov:103,color:'#ff4655',cross:'#63ffb0',length:6,gap:4,thickness:2,volume:.25,hitFx:1,soundFx:1,calibration:1,dot:0,outline:1,opacity:1,lines:1,...load('vsl-settings',{})},history=load('vsl-history',[]),page='Dashboard';const names=['Dashboard','Find Your Sensitivity','Aim Training','Valorant Training','Crosshair Studio','Progress & History','Settings'];const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const cm=()=>914.4/(settings.dpi*settings.sens*.07);function uiArt(kind){const id='art-'+kind;const cross=(x,y,s=1)=>'<g transform="translate('+x+' '+y+') scale('+s+')" stroke="#f5f7fa" stroke-width="2" fill="none"><path d="M-20 0H-7 M7 0H20 M0 -20V-7 M0 7V20"/><circle r="3" fill="#ff4655" stroke="none"/></g>';const orb=(x,y,r)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="url(#'+id+'-orb)" stroke="#ff8490" stroke-width="1.5"/>';let scene='';if(kind==='mouse'||kind==='hero'){scene='<g transform="translate(210 112) rotate(-24)"><ellipse cy="48" rx="70" ry="18" fill="#000" opacity=".45"/><rect x="-49" y="-76" width="98" height="151" rx="48" fill="url(#'+id+'-metal)" stroke="#8492a7" stroke-width="2"/><path d="M0 -75V-14 M-47 -14H47" stroke="#10151f" stroke-width="3"/><rect x="-6" y="-53" width="12" height="27" rx="6" fill="#ff4655"/><path d="M-29 42Q0 65 29 42" fill="none" stroke="#ff4655" stroke-width="4"/></g><g opacity=".65" fill="none" stroke="#ff4655"><circle cx="210" cy="112" r="100" stroke-dasharray="6 12"/><circle cx="210" cy="112" r="86"/></g>';}else if(kind==='cross'){scene='<g fill="none" stroke="#657184"><circle cx="210" cy="110" r="77"/><circle cx="210" cy="110" r="55" stroke-dasharray="4 8"/><circle cx="210" cy="110" r="30"/></g>'+cross(210,110,2.5);}else if(kind==='tracking'){scene='<path d="M40 150Q120 15 210 110T380 65" fill="none" stroke="#ff4655" stroke-width="3" stroke-dasharray="7 8"/>'+orb(210,110,25)+cross(210,110,1.4);}else if(kind==='micro'){scene=orb(224,103,12)+cross(190,119,1.1)+'<path d="M190 119L224 103" stroke="#ff4655" stroke-dasharray="4 4"/>';}else if(kind==='compare'){scene=orb(115,110,35)+orb(305,110,35)+cross(115,110,1.5)+cross(305,110,1.5)+'<path d="M165 110H255 M240 98L255 110L240 122 M180 98L165 110L180 122" fill="none" stroke="#ff4655" stroke-width="3"/>';}else{scene=orb(100,142,23)+orb(210,65,31)+orb(330,137,19)+'<path d="M100 142L210 65L330 137" fill="none" stroke="#ff4655" stroke-width="2" stroke-dasharray="5 7"/>'+cross(210,65,1.7);}return '<svg class="ui-art" viewBox="0 0 420 220" aria-hidden="true" focusable="false"><defs><linearGradient id="'+id+'-bg" x2="1" y2="1"><stop stop-color="#111721"/><stop offset="1" stop-color="#38212c"/></linearGradient><linearGradient id="'+id+'-metal" x2="1" y2="1"><stop stop-color="#718096"/><stop offset=".5" stop-color="#303948"/><stop offset="1" stop-color="#141923"/></linearGradient><radialGradient id="'+id+'-orb" cx=".3" cy=".25"><stop stop-color="#ffc0c6"/><stop offset=".45" stop-color="#ff4655"/><stop offset="1" stop-color="#681d35"/></radialGradient></defs><rect width="420" height="220" fill="url(#'+id+'-bg)"/><g stroke="#7c899d" opacity=".18"><path d="M0 170H420 M0 185H420 M0 205H420 M210 110L0 220 M210 110L105 220 M210 110L210 220 M210 110L315 220 M210 110L420 220"/><path d="M0 25H420 M0 50H420 M0 75H420 M0 100H420 M0 125H420"/></g><path d="M0 0H110L0 110Z M420 220H310L420 110Z" fill="#ff4655" opacity=".12"/>'+scene+'</svg>'}let artSeq=0;function uniqueArt(kind){return uiArt(kind).replaceAll('art-'+kind,'art-'+kind+'-'+(++artSeq))}function visualCard(title,desc,button,kind){return '<div class="card visual-card">'+uniqueArt(kind)+'<div class="visual-body"><h3>'+title+'</h3><p>'+desc+'</p>'+button+'</div></div>'}
 
 const TARGET_COLORS=[
@@ -31,7 +62,149 @@ const TARGET_COLORS=[
 function targetPalette(){return '<div class="target-palette" role="group" aria-label="เลือกสีเป้าหมาย">'+TARGET_COLORS.map(p=>'<button type="button" class="target-option'+(settings.color===p.color?' selected':'')+'" aria-pressed="'+(settings.color===p.color)+'" title="'+p.name+'" onclick="setTargetColor(\''+p.color+'\')"><span class="target-swatch" style="--target-color:'+p.color+'"></span><span>'+p.label+'</span></button>').join('')+'</div>'}
 function setTargetColor(color){if(!TARGET_COLORS.some(p=>p.color===color))return;settings.color=color;save('vsl-settings',settings);render()}
 function setFeedback(key,enabled){if(key!=='hitFx'&&key!=='soundFx')return;settings[key]=enabled?1:0;save('vsl-settings',settings);render()}
-function card(title,desc,button=''){return `<div class="card"><h3>${title}</h3><p>${desc}</p>${button}</div>`}const btn=(text,action)=>`<button class="primary" onclick="${action}">${text}</button>`;function fields(items){return items.map(([k,n,min,max,step])=>`<label>${n} <input type="number" min="${min}" max="${max}" step="${step}" value="${settings[k]}" oninput="update('${k}',this)"></label>`).join('')}function go(n){page=n;render()}function render(){ $('nav').innerHTML=names.map(n=>`<button class="${page===n?'active':''}" onclick="go('${n}')">${n}</button>`).join('');$('crumb').textContent=page;let h=`<h1>${page}</h1>`;if(page==='Dashboard'){h+=`<section class="home-hero"><div class="hero-illustration">${uniqueArt("hero")}</div><div class="hero-copy"><small class="accent">VALORANT SENS LAB</small><h1>Find Your Sens.<br><span class="accent">Refine Your Aim.</span></h1><p>หา Sens ที่ใช่ แล้วฝึกเล็งให้มั่นใจ</p>${btn('เริ่มค้นหา Sens',"go('Find Your Sensitivity')")}</div><div class="home-current"><span>YOUR SENSITIVITY</span><strong>${settings.sens.toFixed(3)}</strong><small>${settings.dpi} DPI <span class="home-dot">·</span> ${(settings.dpi*settings.sens).toFixed(0)} eDPI</small></div></section><h2 class="home-section-title">เลือกสิ่งที่อยากทำ</h2><div class="home-actions"><button class="home-action" onclick="go('Find Your Sensitivity')"><span class="home-art">${uniqueArt("mouse")}</span><strong>Find Your Sens</strong><small>วิเคราะห์ความไวเมาส์</small><span class="home-arrow">→</span></button><button class="home-action" onclick="go('Aim Training')"><span class="home-art">${uniqueArt("flick")}</span><strong>Aim Training</strong><small>ฝึก 4 ทักษะการเล็ง</small><span class="home-arrow">→</span></button><button class="home-action" onclick="go('Crosshair Studio')"><span class="home-art">${uniqueArt("cross")}</span><strong>Crosshair Studio</strong><small>ปรับเป้าเล็งแบบง่าย</small><span class="home-arrow">→</span></button></div><div class="home-footer"><span>LAST SESSION</span><strong>${history.length?esc(history[0].mode)+' · '+history[0].hits+'/'+history[0].shots+' hits':'ยังไม่มีผลทดสอบ'}</strong><button onclick="go('Progress & History')">ดูประวัติ →</button></div>`}else if(page==='Find Your Sensitivity'){h+=`<p>Current: ${settings.sens.toFixed(3)} · ${settings.dpi} DPI. เปรียบเทียบแบบไม่แสดงค่า Sens ระหว่างรอบ ใช้โจทย์เดียวกันต่อค่า</p><div class="grid">${visualCard('Quick Test · 5–8 min','3 ค่า · ครบ 4 ทักษะ · 12 รอบ',btn('START QUICK',"findSens('Quick')"),'flick')}${visualCard('Beginner Test · 18–20 min','5 ค่า · ครบ 4 ทักษะ · 40 รอบ',btn('START BEGINNER',"findSens('Beginner')"),'mouse')}${visualCard('Advanced Test · 26–30 min','5 ค่า · ครบ 4 ทักษะ · 40 รอบ · เก็บข้อมูลนานขึ้น',btn('START ADVANCED',"findSens('Advanced')"),'tracking')}${visualCard('Compare 2 Sens · 3–6 min','เปรียบเทียบสองค่า · ครบ 4 ทักษะ',`<label>Candidate B <input id="candidate" type="number" min="0.001" max="10" step="0.001" value="${(settings.sens*1.1).toFixed(3)}"></label>${btn('COMPARE NOW','duel()')}`,'compare')}</div><p class="muted">Experimental comparison: results are provisional, not a validated optimal sensitivity.</p>`}else if(page==='Aim Training'){h+=`<div class="grid">${['Flick','Micro','Tracking','Switching'].map(n=>visualCard(n,'60-second practice · measured results',btn('START',`start('${n}')`),n.toLowerCase())).join('')}</div><p class="muted">โหมดอื่นและโปรแกรมฝึกอัตโนมัติอยู่ใน roadmap</p>`}else if(page==='Valorant Training'){h+=card('Coming in next milestone','Human bots, hitbox calibration, tactical arenas and seven drills are not implemented.')}else if(page==='Settings'){h+=`<p class="muted">Mouse, game and audio settings</p><div class="grid"><div class="card"><h3>Mouse & Sensitivity</h3>${fields([['dpi','DPI',100,32000,1],['sens','Sensitivity',.001,10,.001],['fov','Horizontal FOV',60,130,1],['calibration','Mouse calibration multiplier',.1,5,.001]])}<p>Yaw: 0.07° / count / sens. DPI is informational. FOV 103 for 16:9.</p><p class="muted">Calibration: ใช้เมาส์ลากระยะเท่ากับที่หมุน 360° ใน VALORANT จริง แล้วคลิกเพื่อวัดผลและเสนอค่าปรับเทียบ</p><p id="calinfo"></p><button class="primary" onclick="start('Calibration')">TEST 360° ROTATION</button><div id="calResult"></div></div><div class="card"><h3>Training & Audio</h3><h4 class="feedback-heading">เสียงยิง</h4><label class="feedback-toggle"><input type="checkbox" ${settings.soundFx?'checked':''} onchange="setFeedback('soundFx',this.checked)"> เปิดเสียง Hit / Miss</label>${fields([['volume','ระดับเสียง',0,1,.05]])}<div class="audio-preview"><button type="button" onclick="shotAudio(true)">▶ เสียงโดน</button><button type="button" onclick="shotAudio(false)">▶ เสียงพลาด</button></div><label class="feedback-toggle"><input type="checkbox" ${settings.hitFx?'checked':''} onchange="setFeedback('hitFx',this.checked)"> แสดงเอฟเฟกต์เมื่อยิงโดน</label><h4 class="feedback-heading">สีเป้าหมาย</h4><p class="muted">เลือกสีที่มองเห็นชัดที่สุด</p>${targetPalette()}</div></div>`}else if(page==='Crosshair Studio'){h+=`<p class="muted">เลือกทรงเป้า แล้วปรับตามใจ · บันทึกอัตโนมัติ</p><div class="card"><h3>1. Choose a preset</h3><div class="presets">${Object.entries(presets).map(([k,v])=>`<button class="preset" data-preset="${k}" onclick="applyPreset('${k}')">${crossSVG({...settings,...v},48)}<strong>${k}</strong></button>`).join('')}</div></div><div class="grid cross-layout" style="margin-top:16px"><div class="card"><h3>2. Customize</h3><label>สีเป้า <input type="color" value="${settings.cross}" oninput="update('cross',this)"></label><div class="swatches">${['#ffffff','#63ffb0','#00ffff','#ff4655','#ffff00','#d66aff'].map(c=>`<button aria-label="${c}" style="background:${c}" onclick="setCrossColor('${c}')"></button>`).join('')}</div><label><input type="checkbox" ${settings.lines?'checked':''} onchange="toggleCross('lines',this.checked)"> แสดงเส้นเป้า (Crosshair lines)</label><div id="lineControls">${rangeCross('length','ความยาวเส้น',1,20,1)}${rangeCross('gap','ช่องว่าง',0,20,1)}${rangeCross('thickness','ความหนาเส้น',1,5,1)}</div><label><input type="checkbox" ${settings.dot?'checked':''} onchange="toggleCross('dot',this.checked)"> แสดงจุดกลาง (Center dot)</label><div id="dotControls">${rangeCross('dot','ขนาดจุด',1,6,1)}</div><details><summary>Advanced / ตั้งค่าเพิ่มเติม</summary>${rangeCross('outline','ขอบดำ (0 = ปิด)',0,3,1)}${rangeCross('opacity','ความทึบ',0,1,.05)}</details><button onclick="resetCross()" style="margin-top:16px">Reset crosshair</button></div><div class="card"><h3>Live Crosshair Preview</h3><div id="crossPreview" style="height:280px;display:grid;place-items:center;background:linear-gradient(120deg,#343c47,#171c24);border:1px solid #505967;border-radius:8px"></div><p>ขนาดจริงในสนามฝึก · เปลี่ยนทันทีเมื่อปรับค่า</p><button onclick="start('Micro')">TEST IN RANGE · 60s</button></div></div>`}else{h+=history.length?history.map(r=>card(esc(r.mode),`${r.hits}/${r.shots} hits · ${r.shots?Math.round(r.hits/r.shots*100):0}% accuracy · ${r.seconds}s · ${r.partial?'Partial':'Completed'}`)).join(''):'<p>No sessions yet.</p>'} $('page').innerHTML=h;cross();calinfo();syncCrossUI();renderCalibrationReport()}function update(k,e){let v=e.type==='color'?e.value:Number(e.value);if(e.type!=='color'&&(!Number.isFinite(v)||v<Number(e.min)||v>Number(e.max))){e.value=settings[k];return}settings[k]=v;save('vsl-settings',settings);cross();calinfo();syncCrossUI()}
+function card(title,desc,button=''){return `<div class="card"><h3>${title}</h3><p>${desc}</p>${button}</div>`}const btn=(text,action)=>`<button class="primary" onclick="${action}">${text}</button>`;function fields(items){return items.map(([k,n,min,max,step])=>`<label>${n} <input type="number" min="${min}" max="${max}" step="${step}" value="${settings[k]}" oninput="update('${k}',this)"></label>`).join('')}function go(n){page=n;render()}
+/* Build 01.13: evidence-based progress reporting. Older aggregate-only sessions remain readable. */
+const safeNumber=v=>{const x=Number(v);return Number.isFinite(x)&&x>=0?x:0};
+const percent=(numerator,denominator)=>denominator>0?Math.min(100,Math.max(0,100*numerator/denominator)):null;
+const shortNum=(v,d=1)=>safeNumber(v).toFixed(d);
+const skillNames=['Flick','Micro','Tracking','Switching'];
+function reportRounds(session){
+ return Array.isArray(session.rounds)?session.rounds.filter(x=>x&&skillNames.includes(x.mode)):[];
+}
+function reportMetric(label,value,detail){
+ return '<div class="report-metric"><span>'+label+'</span><strong>'+value+'</strong><small>'+detail+'</small></div>';
+}
+function reportSkill(session,name){
+ const rows=reportRounds(session).filter(x=>x.mode===name);
+ const labels={Flick:'Flick · สะบัดเป้า',Micro:'Micro · ปรับละเอียด',Tracking:'Tracking · ตามเป้า',Switching:'Switching · เปลี่ยนเป้า'};
+ if(!rows.length)return '<div class="report-skill missing"><div class="report-skill-title"><strong>'+labels[name]+'</strong><small>ยังไม่มีข้อมูล</small></div><p>ต้องเก็บผลจากโหมดนี้ก่อน</p></div>';
+ const sum=k=>rows.reduce((v,x)=>v+safeNumber(x[k]),0);
+ let value=0,metric='',hint='',extra='',enough=false;
+ if(name==='Tracking'){
+  const seconds=sum('trackN'),on=sum('onTarget'),rms=seconds>0?Math.sqrt(sum('trackSum')/seconds)*180/Math.PI:0;
+  value=percent(on,seconds)||0;
+  enough=seconds>=15;
+  metric=enough?shortNum(value)+'% On target':'ข้อมูลยังไม่พอ';
+  extra=seconds>0?'Angular error '+shortNum(rms,2)+'° · '+shortNum(seconds,0)+'s tracked':'ไม่มี Tracking data';
+  hint=!enough?'ลอง Tracking อย่างน้อย 15 วินาทีเพื่อดูแนวโน้ม':
+      value<50?'ฝึก Smooth Tracking ช้า ๆ 3 × 45 วิ เน้นให้เป้าอยู่กลางจอนานขึ้น':
+      value<75?'ฝึกตามเป้าต่อเนื่อง 3 × 45 วิ ลดการกระตุกระหว่างเปลี่ยนทิศ':
+      'รักษาการตามเป้า แล้วค่อยเพิ่มความเร็วในการฝึก';
+ }else{
+  const hits=sum('hits'),shots=sum('shots');
+  const rate=percent(hits,shots);value=rate||0;enough=shots>=20;
+  metric=rate===null?'ไม่มีการยิง':shortNum(rate)+'% Accuracy';
+  const acquire=rows.reduce((v,x)=>v+(safeNumber(x.avgAcquireMs)*safeNumber(x.hits)),0);
+  extra=shots+' shots · '+(acquire&&hits?'เวลา Hit เฉลี่ย '+Math.round(acquire/hits)+'ms':'ยังไม่มีเวลา Hit เฉลี่ย');
+  if(!enough)hint='ควรเก็บอย่างน้อย 20 shots ในทักษะนี้เพื่อเริ่มดูแนวโน้ม';
+  else if(value<80){
+   hint=name==='Flick'?'ลอง Flick ระยะสั้น 3 × 45 วิ ชะลอการคลิกจนเป้าเข้ากลาง':
+        name==='Micro'?'ลอง Micro Adjustment 3 × 45 วิ ฝึกหยุดเมาส์ก่อนคลิก':
+        'ลอง Target Switching 3 × 45 วิ เน้นหยุดเมาส์ให้ตรงเป้าก่อนยิง';
+  }else if(value<90){
+   hint='ฝึกซ้ำอีก 3 รอบ เน้นความสม่ำเสมอมากกว่าคลิกเร็ว';
+  }else{
+   hint='ความแม่นยำช่วงนี้ดี ลองเพิ่มความเร็วทีละน้อยโดยรักษาความแม่น';
+  }
+ }
+ return '<div class="report-skill"><div class="report-skill-title"><strong>'+labels[name]+'</strong><small>'+rows.length+' รอบ</small></div>'+
+ '<div class="report-skill-measure"><strong>'+metric+'</strong></div>'+
+ '<div class="report-bar" aria-hidden="true"><span style="width:'+shortNum(value,1)+'%"></span></div>'+
+ '<small class="report-skill-extra">'+extra+'</small><p>'+hint+'</p></div>';
+}
+function reportFocus(session){
+ const rows=reportRounds(session);
+ if(session.partial)return {
+  headline:'ทำแบบทดสอบให้ครบก่อนสรุปจุดอ่อน',
+  detail:'ผลนี้เป็น Partial — ยังไม่ครบทุกช่วงของแบบทดสอบ จึงไม่ควรใช้ตัดสินว่า Sens ไหนเหมาะที่สุด',
+  next:'เริ่ม Quick Test ใหม่ และทำให้ครบทั้ง Flick, Micro, Tracking และ Switching'
+ };
+ if(!rows.length)return {
+  headline:'เริ่มเก็บข้อมูลแยกตามทักษะ',
+  detail:'ประวัตินี้บันทึกไว้เพียง Hits / Shots และเวลา จึงยังแยกไม่ได้ว่า Flick, Micro หรือ Tracking ต้องปรับอะไร',
+  next:'ลอง Aim Training หรือ Quick Test อีกครั้งเพื่อให้ระบบบันทึกข้อมูลรายทักษะ'
+ };
+ const sum=(arr,k)=>arr.reduce((v,x)=>v+safeNumber(x[k]),0);
+ const tracking=rows.filter(x=>x.mode==='Tracking'),seconds=sum(tracking,'trackN');
+ if(seconds>=15&&percent(sum(tracking,'onTarget'),seconds)<50)return {
+  headline:'โฟกัสที่ Tracking ก่อน',
+  detail:'ข้อมูลในรอบนี้ชี้ว่ามีเวลาอยู่บนเป้าน้อยกว่าครึ่งหนึ่งของเวลาที่วัด (เกณฑ์แนะนำเบื้องต้น)',
+  next:'ฝึก Tracking 3 รอบ รอบละ 45 วินาที เน้นตามเป้าให้เนียน ไม่รีบสะบัด'
+ };
+ for(const mode of ['Micro','Flick','Switching']){
+  const rr=rows.filter(x=>x.mode===mode),shots=sum(rr,'shots');
+  if(shots>=20&&percent(sum(rr,'hits'),shots)<80){
+   const label=mode==='Micro'?'Micro Adjustment':mode==='Flick'?'Flick':'Target Switching';
+   return {headline:'ฝึก '+label+' เพิ่ม',
+    detail:'ความแม่นยำในทักษะนี้ต่ำกว่า 80% ของตัวอย่างที่บันทึก (ใช้เป็นจุดเริ่มฝึก ไม่ใช่คำวินิจฉัย)',
+    next:'ฝึก '+label+' 3 × 45 วินาที โดยเน้นความแม่นยำก่อนความเร็ว'};
+  }
+ }
+ if(!['Flick','Micro','Tracking','Switching'].every(mode=>rows.some(x=>x.mode===mode)))return {
+  headline:'ยังขาดข้อมูลบางทักษะ',
+  detail:'ผลรอบนี้ยังไม่ครอบคลุมทักษะทั้งสี่ด้าน',
+  next:'ทำการทดสอบต่อให้ครบทั้งสี่ทักษะ แล้วดูผลอีกครั้ง'
+ };
+ return {
+  headline:'ยังไม่พบจุดอ่อนเด่นจากเกณฑ์เบื้องต้น',
+  detail:'ผลที่วัดไม่บ่งชี้จุดอ่อนชัดเจน แต่ยังไม่ใช่หลักฐานว่า Sens ปัจจุบันดีที่สุด',
+  next:'ฝึกครบ 4 ทักษะ 3–5 นาที แล้วเปรียบเทียบผลกับรอบถัดไป'
+ };
+}
+function reportRoundDetails(session){
+ const rows=reportRounds(session);
+ if(!rows.length)return '<p class="muted">ผลเก่ามีข้อมูลรวมเท่านั้น</p>';
+ return '<div class="report-table-scroll"><table class="report-table"><thead><tr><th>ทักษะ</th><th>Sens</th><th>ผล</th><th>เวลาทดสอบ</th></tr></thead><tbody>'+
+ rows.map(x=>{
+  const n=safeNumber(x.trackN),track=x.mode==='Tracking'&&n>0;
+  const score=track?shortNum(percent(safeNumber(x.onTarget),n)||0)+'% on target':
+   safeNumber(x.hits)+'/'+safeNumber(x.shots)+' hits';
+  const sens=Number.isFinite(x.sens)?x.sens.toFixed(3):'—';
+  return '<tr><td>'+esc(x.mode)+'</td><td>'+sens+'</td><td>'+score+'</td><td>'+shortNum(x.seconds,0)+'s</td></tr>';
+ }).join('')+'</tbody></table></div>';
+}
+function renderProgress(){
+ if(!Array.isArray(history)||!history.length)return '<div class="report-empty"><h2>เริ่มบันทึกการฝึกครั้งแรก</h2><p>ฝึก Flick / Micro / Tracking / Switching แล้วกลับมาดูผลแยกตามทักษะพร้อมคำแนะนำ</p><button class="primary" onclick="go(\'Aim Training\')">เริ่ม Aim Training</button></div>';
+ const s=history[0],hits=safeNumber(s.hits),shots=safeNumber(s.shots),seconds=safeNumber(s.seconds);
+ const accuracy=percent(hits,shots);
+ const rows=reportRounds(s),tracking=rows.filter(x=>x.mode==='Tracking'),tn=tracking.reduce((v,x)=>v+safeNumber(x.trackN),0),on=tracking.reduce((v,x)=>v+safeNumber(x.onTarget),0);
+ const focus=reportFocus(s);
+ const status=s.partial?'PARTIAL · ยังไม่ครบ':'COMPLETED';
+ const pace=shots&&seconds?shortNum(shots/seconds,2)+' /s':'—';
+ const displayAccuracy=accuracy===null?'—':shortNum(accuracy)+'%';
+ const mixed=rows.length&&new Set(rows.map(x=>Number(x.sens).toFixed(3))).size>1;
+ const flag=s.partial?'ข้อมูลชุดนี้ยังไม่ครบทุกช่วงการทดสอบ จึงยังไม่สามารถสรุปหรือแนะนำการเปลี่ยน Sens ได้':
+  mixed?'รอบนี้ทดสอบ Sens หลายค่าในแต่ละทักษะ: ใช้ผลเป็นแนวทางฝึกเบื้องต้น ไม่ใช่การวัดทักษะที่ Sens เดียว':
+  'ใช้ผลการฝึกเพื่อดูแนวโน้ม ไม่ใช่การพิสูจน์ว่า Sens ปัจจุบันดีที่สุด';
+ const stamped=Number.isFinite(s.id)?new Date(s.id).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'}):'ผลบันทึกจากเวอร์ชันก่อน';
+ const cards=[
+ reportMetric('ACCURACY',displayAccuracy,shots?hits+' / '+shots+' hits':'Tracking ไม่ใช้การยิง'),
+ reportMetric('ATTEMPTS / SEC',pace,shots?'อัตราคลิก ไม่ใช่ Reaction Time':'ไม่มีข้อมูลการคลิก'),
+ reportMetric('ACTIVE TIME',Math.round(seconds)+'s','ไม่รวมช่วงพัก'),
+ reportMetric('SESSION',s.partial?'Partial':'Complete',stamped)
+ ].join('');
+ const skillCards=skillNames.map(name=>reportSkill(s,name)).join('');
+ const oldNote=rows.length?'': '<p class="report-data-note">ผลเดิมไม่มีข้อมูลแยกรายทักษะ โดยระบบจะเริ่มเก็บข้อมูลละเอียดในการฝึกครั้งถัดไป</p>';
+ const recent=history.slice(0,25).map((r,i)=>{
+  const acc=percent(safeNumber(r.hits),safeNumber(r.shots));
+  const label=esc(r.mode||'Training');
+  const date=Number.isFinite(r.id)?new Date(r.id).toLocaleDateString('th-TH'):'ข้อมูลเก่า';
+  const suffix=acc===null?(reportRounds(r).some(x=>x.mode==='Tracking')?'Tracking':'ไม่มี Shots'):shortNum(acc)+'%';
+  return '<details class="report-history-row"><summary><span><strong>'+label+'</strong><small>'+date+' · '+(r.partial?'Partial':'Complete')+'</small></span><span class="report-history-value">'+suffix+' <b>⌄</b></span></summary>'+
+  '<div class="report-history-body"><p>'+safeNumber(r.hits)+' / '+safeNumber(r.shots)+' hits · '+Math.round(safeNumber(r.seconds))+'s · '+(r.partial?'Incomplete session':'Completed session')+'</p>'+
+  reportRoundDetails(r)+'</div></details>';
+ }).join('');
+ return '<div class="report-main">'+
+ '<div class="report-intro"><div><span class="report-eyebrow">TRAINING INSIGHTS / LATEST</span><h2>'+esc(s.mode||'Training')+'</h2><p>'+flag+'</p></div><span class="report-session-status">'+status+'</span></div>'+
+ '<div class="report-metrics">'+cards+'</div>'+
+ '<section class="report-focus"><div><span class="report-eyebrow">NEXT BEST STEP</span><h2>'+focus.headline+'</h2><p>'+focus.detail+'</p><p><strong>ฝึกต่อ:</strong> '+focus.next+'</p></div><button class="primary" onclick="go(\'Aim Training\')">เริ่มฝึก</button></section>'+
+ '<div class="report-section-heading"><h2>วิเคราะห์ 4 ทักษะ</h2><small>จากข้อมูลที่เก็บได้จริง · เกณฑ์ฝึกเป็นแนวทางเบื้องต้น</small></div>'+
+ '<div class="report-skills">'+skillCards+'</div>'+oldNote+
+ '<p class="report-data-note">หมายเหตุ: เวลา Hit ไม่เท่ากับ Reaction Time ที่ผ่านการทดสอบ, โหมดต่างกันมีความยากต่างกัน และยังไม่มีข้อมูลเพียงพอวินิจฉัย Overshoot / Undershoot หรือความแม่นยำของ Sens</p>'+
+ '<section class="report-history"><h2>ประวัติการฝึก</h2><p class="muted">กดแต่ละรายการเพื่อดูสถิติที่บันทึกในรอบนั้น</p>'+recent+'</section>'+
+ '</div>';
+}
+function render(){ $('nav').innerHTML=names.map(n=>`<button class="${page===n?'active':''}" onclick="go('${n}')">${n}</button>`).join('');$('crumb').textContent=page;let h=`<h1>${page}</h1>`;if(page==='Dashboard'){h+=`<section class="home-hero"><div class="hero-illustration">${uniqueArt("hero")}</div><div class="hero-copy"><small class="accent">VALORANT SENS LAB</small><h1>Find Your Sens.<br><span class="accent">Refine Your Aim.</span></h1><p>หา Sens ที่ใช่ แล้วฝึกเล็งให้มั่นใจ</p>${btn('เริ่มค้นหา Sens',"go('Find Your Sensitivity')")}</div><div class="home-current"><span>YOUR SENSITIVITY</span><strong>${settings.sens.toFixed(3)}</strong><small>${settings.dpi} DPI <span class="home-dot">·</span> ${(settings.dpi*settings.sens).toFixed(0)} eDPI</small></div></section><h2 class="home-section-title">เลือกสิ่งที่อยากทำ</h2><div class="home-actions"><button class="home-action" onclick="go('Find Your Sensitivity')"><span class="home-art">${uniqueArt("mouse")}</span><strong>Find Your Sens</strong><small>วิเคราะห์ความไวเมาส์</small><span class="home-arrow">→</span></button><button class="home-action" onclick="go('Aim Training')"><span class="home-art">${uniqueArt("flick")}</span><strong>Aim Training</strong><small>ฝึก 4 ทักษะการเล็ง</small><span class="home-arrow">→</span></button><button class="home-action" onclick="go('Crosshair Studio')"><span class="home-art">${uniqueArt("cross")}</span><strong>Crosshair Studio</strong><small>ปรับเป้าเล็งแบบง่าย</small><span class="home-arrow">→</span></button></div><div class="home-footer"><span>LAST SESSION</span><strong>${history.length?esc(history[0].mode)+' · '+history[0].hits+'/'+history[0].shots+' hits':'ยังไม่มีผลทดสอบ'}</strong><button onclick="go('Progress & History')">ดูประวัติ →</button></div>`}else if(page==='Find Your Sensitivity'){h+=`<p>Current: ${settings.sens.toFixed(3)} · ${settings.dpi} DPI. เปรียบเทียบแบบไม่แสดงค่า Sens ระหว่างรอบ ใช้โจทย์เดียวกันต่อค่า</p><div class="grid">${visualCard('Quick Test · 5–8 min','3 ค่า · ครบ 4 ทักษะ · 12 รอบ',btn('START QUICK',"findSens('Quick')"),'flick')}${visualCard('Beginner Test · 18–20 min','5 ค่า · ครบ 4 ทักษะ · 40 รอบ',btn('START BEGINNER',"findSens('Beginner')"),'mouse')}${visualCard('Advanced Test · 26–30 min','5 ค่า · ครบ 4 ทักษะ · 40 รอบ · เก็บข้อมูลนานขึ้น',btn('START ADVANCED',"findSens('Advanced')"),'tracking')}${visualCard('Compare 2 Sens · 3–6 min','เปรียบเทียบสองค่า · ครบ 4 ทักษะ',`<label>Candidate B <input id="candidate" type="number" min="0.001" max="10" step="0.001" value="${(settings.sens*1.1).toFixed(3)}"></label>${btn('COMPARE NOW','duel()')}`,'compare')}</div><p class="muted">Experimental comparison: results are provisional, not a validated optimal sensitivity.</p>`}else if(page==='Aim Training'){h+=`<div class="grid">${['Flick','Micro','Tracking','Switching'].map(n=>visualCard(n,'60-second practice · measured results',btn('START',`start('${n}')`),n.toLowerCase())).join('')}</div><p class="muted">โหมดอื่นและโปรแกรมฝึกอัตโนมัติอยู่ใน roadmap</p>`}else if(page==='Valorant Training'){h+=card('Coming in next milestone','Human bots, hitbox calibration, tactical arenas and seven drills are not implemented.')}else if(page==='Settings'){h+=`<p class="muted">Mouse, game and audio settings</p><div class="grid"><div class="card"><h3>Mouse & Sensitivity</h3>${fields([['dpi','DPI',100,32000,1],['sens','Sensitivity',.001,10,.001],['fov','Horizontal FOV',60,130,1],['calibration','Mouse calibration multiplier',.1,5,.001]])}<p>Yaw: 0.07° / count / sens. DPI is informational. FOV 103 for 16:9.</p><p class="muted">Calibration: ใช้เมาส์ลากระยะเท่ากับที่หมุน 360° ใน VALORANT จริง แล้วคลิกเพื่อวัดผลและเสนอค่าปรับเทียบ</p><p id="calinfo"></p><button class="primary" onclick="start('Calibration')">TEST 360° ROTATION</button><div id="calResult"></div></div><div class="card"><h3>Training & Audio</h3><h4 class="feedback-heading">เสียงยิง</h4><label class="feedback-toggle"><input type="checkbox" ${settings.soundFx?'checked':''} onchange="setFeedback('soundFx',this.checked)"> เปิดเสียง Hit / Miss</label>${fields([['volume','ระดับเสียง',0,1,.05]])}<div class="audio-preview"><button type="button" onclick="shotAudio(true)">▶ เสียงโดน</button><button type="button" onclick="shotAudio(false)">▶ เสียงพลาด</button></div><label class="feedback-toggle"><input type="checkbox" ${settings.hitFx?'checked':''} onchange="setFeedback('hitFx',this.checked)"> แสดงเอฟเฟกต์เมื่อยิงโดน</label><h4 class="feedback-heading">สีเป้าหมาย</h4><p class="muted">เลือกสีที่มองเห็นชัดที่สุด</p>${targetPalette()}</div></div>`}else if(page==='Crosshair Studio'){h+=`<p class="muted">เลือกทรงเป้า แล้วปรับตามใจ · บันทึกอัตโนมัติ</p><div class="card"><h3>1. Choose a preset</h3><div class="presets">${Object.entries(presets).map(([k,v])=>`<button class="preset" data-preset="${k}" onclick="applyPreset('${k}')">${crossSVG({...settings,...v},48)}<strong>${k}</strong></button>`).join('')}</div></div><div class="grid cross-layout" style="margin-top:16px"><div class="card"><h3>2. Customize</h3><label>สีเป้า <input type="color" value="${settings.cross}" oninput="update('cross',this)"></label><div class="swatches">${['#ffffff','#63ffb0','#00ffff','#ff4655','#ffff00','#d66aff'].map(c=>`<button aria-label="${c}" style="background:${c}" onclick="setCrossColor('${c}')"></button>`).join('')}</div><label><input type="checkbox" ${settings.lines?'checked':''} onchange="toggleCross('lines',this.checked)"> แสดงเส้นเป้า (Crosshair lines)</label><div id="lineControls">${rangeCross('length','ความยาวเส้น',1,20,1)}${rangeCross('gap','ช่องว่าง',0,20,1)}${rangeCross('thickness','ความหนาเส้น',1,5,1)}</div><label><input type="checkbox" ${settings.dot?'checked':''} onchange="toggleCross('dot',this.checked)"> แสดงจุดกลาง (Center dot)</label><div id="dotControls">${rangeCross('dot','ขนาดจุด',1,6,1)}</div><details><summary>Advanced / ตั้งค่าเพิ่มเติม</summary>${rangeCross('outline','ขอบดำ (0 = ปิด)',0,3,1)}${rangeCross('opacity','ความทึบ',0,1,.05)}</details><button onclick="resetCross()" style="margin-top:16px">Reset crosshair</button></div><div class="card"><h3>Live Crosshair Preview</h3><div id="crossPreview" style="height:280px;display:grid;place-items:center;background:linear-gradient(120deg,#343c47,#171c24);border:1px solid #505967;border-radius:8px"></div><p>ขนาดจริงในสนามฝึก · เปลี่ยนทันทีเมื่อปรับค่า</p><button onclick="start('Micro')">TEST IN RANGE · 60s</button></div></div>`}else{h+=renderProgress()} $('page').innerHTML=h;cross();calinfo();syncCrossUI();renderCalibrationReport()}function update(k,e){let v=e.type==='color'?e.value:Number(e.value);if(e.type!=='color'&&(!Number.isFinite(v)||v<Number(e.min)||v>Number(e.max))){e.value=settings[k];return}settings[k]=v;save('vsl-settings',settings);cross();calinfo();syncCrossUI()}
 const cv=$('cv'),ctx=cv.getContext('2d');let run=null,yaw=0,pitch=0,targets=[],hitBursts=[],raf=0,audio,calibrationReport=null;const rad=Math.PI/180;function resize(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio}addEventListener('resize',resize);function spawn(mode,seed){let r=seed||Math.random;let a=(r()-.5)*(mode==='Micro'?.16:1.05),b=(r()-.5)*.55,d=8+r()*9;return {x:Math.sin(a)*d,y:Math.sin(b)*d,z:Math.cos(a)*d,r:mode==='Micro'?.12:.28,phase:r()*6.28}}function rng(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}function resetTargets(){hitBursts=[];yaw=pitch=0;run.random=rng(run.duel?(run.plan?run.plan[run.round].seed:12345):Math.random()*4294967296);targets=Array.from({length:run.mode==='Switching'?3:1},()=>spawn(run.mode,run.random));run.spawn=performance.now()}function calinfo(){if($('calinfo'))$('calinfo').textContent='Expected cm/360 (raw counts): '+(cm()/settings.calibration).toFixed(2)+' · multiplier '+settings.calibration.toFixed(3)}const presets={'Dot':{lines:0,dot:3,length:4,gap:3,thickness:1},'Classic':{lines:1,dot:0,length:6,gap:4,thickness:2},'Small Cross':{lines:1,dot:0,length:3,gap:2,thickness:1},'Cross + Dot':{lines:1,dot:2,length:4,gap:3,thickness:1},'Plus':{lines:1,dot:0,length:4,gap:0,thickness:1}};
 function rangeCross(k,n,min,max,step){return `<label class="cross-range"><span>${n} <output id="out-${k}">${settings[k]}</output></span><input aria-label="${n}" type="range" min="${min}" max="${max}" step="${step}" value="${Math.max(min,settings[k])}" oninput="update('${k}',this)"></label>`}
 function syncCrossUI(){if(!$('lineControls'))return;$('lineControls').hidden=!settings.lines;$('dotControls').hidden=!settings.dot;for(const k of ['length','gap','thickness','dot','outline','opacity'])if($('out-'+k))$('out-'+k).textContent=settings[k];document.querySelectorAll('[data-preset]').forEach(el=>{const v=presets[el.dataset.preset];const active=!!v&&v.lines===settings.lines&&v.dot===settings.dot&&(!v.lines||['length','gap','thickness'].every(k=>v[k]===settings[k]));el.classList.toggle('selected',active);el.setAttribute('aria-pressed',String(active));if(v)el.querySelector('svg').outerHTML=crossSVG({...settings,...v},48)})}
