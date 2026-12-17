@@ -68,6 +68,7 @@ async function run(){
     if(size.width===1672){
      assert.ok(data.cards[0].box.width>=422,'01.51-style shrinking creates large empty gutters');
      assert.ok(data.grid.x-data.hero.x<=55,'Menu starts too far from hero left edge');
+     assert.ok(data.progress.width>=1350,'Do not shrink full-width Progress & History like 01.51');
      assert.ok(data.cards[0].title.y>=data.cards[0].art.bottom-10,'Title too high over important photo');
     }
    }
