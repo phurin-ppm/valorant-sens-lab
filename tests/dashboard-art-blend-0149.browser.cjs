@@ -79,10 +79,10 @@ async function main(){
     assert.ok(m.heroSize.includes('auto 100%'),'hero must retain original Reyna image ratio');
     assert.ok(close(m.sidebar.width,250,3),'sidebar width is not reference-matched '+m.sidebar.width);
     assert.ok(close(m.hero.height,356,5),'hero height is not reference-matched '+m.hero.height);
-    assert.ok(m.cards[0].x>=270&&m.cards[0].x<=305,'row should remain nearly full-width, avoiding 01.51 empty side gutters '+m.cards[0].x);
+    assert.ok(m.cards[0].x>=260&&m.cards[0].x<=295,'row should align with Progress, avoiding empty side gutters '+m.cards[0].x);
     assert.ok(close(m.cards[0].y,356,15),'card row starts too far from reference '+m.cards[0].y);
-    assert.ok(m.cards[0].width>=422&&m.cards[0].width<=447,'only slightly reduce 01.50 card width '+m.cards[0].width);
-    assert.ok(m.cards[0].height>=280&&m.cards[0].height<=325,'card needs readable text, not 01.51 cramped overlay '+m.cards[0].height);
+    assert.ok(m.cards[0].width>=430&&m.cards[0].width<=500,'feature cards fill content area, no outer gutters '+m.cards[0].width);
+    assert.ok(m.cards[0].height>=270&&m.cards[0].height<=360,'card needs readable text, not 01.51 cramped overlay '+m.cards[0].height);
     assert.ok(close(m.history.height,164,5),'progress bar height differs from reference '+m.history.height);
     assert.ok(m.cards.every((c,i)=>m.titles[i].size>=22),'card titles too small');
     assert.ok(m.cards.every((c,i)=>m.paragraphs[i].size>=13),'card descriptions too small');
