@@ -193,3 +193,34 @@
   bottom:17px!important;right:15px!important;
  }
 }
+
+/* Fluid card height below 1500px: the 01.48 fixed 297px box left
+   70-100px of empty black space below an otherwise finished image/copy. */
+@media(min-width:1100px) and (max-width:1499px){
+ #page .cin-dashboard .cin-feature{
+  height:auto!important;min-height:0!important;
+ }
+ #page .cin-dashboard .cin-feature-content{
+  min-height:135px!important;
+ }
+}
+@media(min-width:1100px) and (max-width:1240px){
+ #page .cin-dashboard .cin-feature-content{
+  min-height:145px!important;
+ }
+}
+/* The tablet scene now rests on an actual crimson/purple environment, not
+   a flat black 150px band between the scenic illustration and Sens panel. */
+@media(min-width:631px) and (max-width:1099px){
+ #page .cin-dashboard .cin-hero{
+  background-color:#210a1c!important;
+  background-image:
+   linear-gradient(180deg,rgba(13,6,16,.90) 0%,rgba(14,6,17,.72) 33%,rgba(14,6,17,.30) 49%,rgba(14,6,17,.09) 69%,rgba(14,6,17,.73) 94%),
+   url("hero-cinematic-ref-0148.webp"),
+   radial-gradient(ellipse at 51% 66%,#842350bd,transparent 72%),
+   linear-gradient(135deg,#170b18,#2c0c20 61%,#110712)!important;
+  background-size:100% 100%,120% auto,100% 100%,100% 100%!important;
+  background-position:center,center 260px,center,center!important;
+  background-repeat:no-repeat!important;
+ }
+}
