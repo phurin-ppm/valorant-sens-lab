@@ -119,3 +119,19 @@ body:not(.arena-running)>main{background:radial-gradient(ellipse at 95% 5%,#4222
 @media(max-width:800px){#site-header nav button{font-size:11px}#page .cin-hero{min-height:388px}.cin-feature-content{padding:15px!important}.cin-feature-art{height:155px}.finder-top{margin-top:15px}}
 @media(max-width:630px){#page .cin-hero{min-height:475px;padding:26px 20px!important}#page .cin-hero h1{font-size:clamp(37px,9vw,50px)}.cin-sens-panel{margin:20px 0 0 auto}.cin-feature-grid{grid-template-columns:1fr}.cin-feature-art{height:195px}.cin-feature-content{min-height:105px;padding:17px 18px!important}.cin-progress{gap:13px}.ux-finder-intro{grid-template-columns:1fr;padding:18px}.ux-finder-visual{min-height:175px}.ux-finder-stages{grid-template-columns:1fr 1fr}.ux-finder-stages article{padding:14px 12px}.training-drills{grid-template-columns:1fr}.training-drills>.card,.training-drills>.card:nth-child(n+4){grid-column:auto}.training-drills .ux-drill-art{height:200px}.training-drills .visual-body{min-height:145px}}
 @media(prefers-reduced-motion:reduce){.cin-feature-art img,.cin-feature{transition:none!important}.cin-feature:hover{transform:none}}
+
+/* Compact navigation instead of the oversized horizontally scrolling bar
+   seen at high browser zoom. */
+.ux-mobile-menu{display:none}
+@media(max-width:800px){
+ #site-header{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;min-height:68px;padding:11px 14px;overflow:visible}
+ #site-header .site-brand{flex:1 1 150px!important;min-height:39px!important;padding:0!important;margin:0!important}
+ #site-header .nav-more{order:1;max-width:80px;margin:0}
+ #site-header .header-status{display:none}
+ .ux-mobile-menu{display:inline-flex;align-items:center;justify-content:center;min-width:92px;min-height:39px;gap:8px;background:#2d2350;border:1px solid #9f72df;border-radius:9px;color:#f6efff;font-size:12px;font-weight:800}
+ #site-header nav{display:none!important;order:3;flex:1 1 100%;width:100%;height:auto!important;min-height:0!important;max-height:min(65dvh,460px);overflow-y:auto!important;overflow-x:hidden!important;flex-direction:column!important;align-items:stretch!important;gap:5px;padding:8px 2px 5px}
+ #site-header.ux-nav-open nav{display:flex!important}
+ #site-header nav button{display:flex;min-width:0!important;width:100%;min-height:42px!important;height:42px!important;white-space:nowrap;font-size:13px!important;justify-content:flex-start;padding:9px 14px}
+ #site-header nav button:has([data-cin-separator]){margin-top:7px}
+ #site-header .nav-more-content{z-index:100}
+}
