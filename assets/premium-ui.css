@@ -236,3 +236,101 @@ main>.top{display:none}
  .finder-choice small{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){button,.home-action,.home-art .ui-art{transition:none}button:hover,.home-action:hover{transform:none}}
+
+/* Build 01.35 | Reference polish / usable FPS viewmodels / arena framing.
+   Only visual presentation is overridden: all pointer geometry is unchanged. */
+body{background:radial-gradient(circle at 85% -8%,#48386a44,transparent 38%),#0b1020}
+#site-header{box-shadow:0 7px 30px #03061265;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+#site-header .site-brand{transition:opacity .17s ease}
+#site-header .site-brand:hover{opacity:.87}
+#nav button.active{background:linear-gradient(115deg,#4b428f,#2b3163);border-color:#8d7bff;box-shadow:0 0 0 1px #b8a5ff28,0 8px 22px #271b7255}
+#nav button:hover:not(.active){background:#2b3455}
+main{max-width:1680px}
+.hero-copy{z-index:2}
+.home-hero{border-color:#64619a;box-shadow:0 12px 35px #060b1c75,0 0 0 1px #8b71d520}
+.home-hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.38;background:linear-gradient(180deg,#b0a1ea11,transparent 40%,#0b102470),linear-gradient(90deg,#7b61c21c,transparent 58%)}
+.home-hero h1{letter-spacing:-.05em;text-shadow:0 3px 22px #03071870}
+.hero-kicker{letter-spacing:.16em}
+.hero-secondary{backdrop-filter:blur(9px)}
+.home-current{box-shadow:0 18px 54px #04071699,0 0 0 1px #baa2ff27 inset;backdrop-filter:blur(13px)}
+.home-actions{row-gap:18px}
+.home-action{box-shadow:0 7px 27px #04091652;transition:transform .18s,border-color .18s,box-shadow .18s}
+.home-action:hover{transform:translateY(-3px);box-shadow:0 20px 37px #03071682,0 0 0 1px #977fff66 inset}
+.home-art{position:relative}
+.home-art::after{content:"";position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(transparent,#131c34c7);pointer-events:none}
+.home-action-text{background:linear-gradient(180deg,#1a2441,#1a2139)}
+.home-footer{border-color:#424974;background:linear-gradient(110deg,#292546,#18233b 75%);box-shadow:0 14px 30px #080d204d}
+.finder-panel{box-shadow:0 8px 25px #070d224c}
+.finder-step.is-current .finder-step-number{box-shadow:0 0 20px #866bff55}
+.finder-choice.is-selected{box-shadow:0 0 0 1px #9d89ff66 inset,0 8px 26px #6a54ed3b}
+.training-drills .visual-card{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.training-drills .visual-card:hover{transform:translateY(-3px);border-color:#8976ec;box-shadow:0 17px 34px #080c205e}
+.training-drills .visual-card .ui-art{filter:saturate(.9) hue-rotate(4deg)}
+.report-main .report-intro{box-shadow:0 9px 30px #090f2255}
+.report-metric{box-shadow:0 9px 25px #090f202d}
+.coach-report{box-shadow:0 18px 46px #090b285e}
+
+/* Immersion: the range uses a body-scroll lock so the browser scrollbar
+   cannot remain visible over the fullscreen Pointer Lock playfield. */
+body.arena-running{overflow:hidden!important}
+body.arena-running #site-header,body.arena-running main{pointer-events:none}
+#arena{isolation:isolate;overflow:hidden}
+#arena #cv{position:absolute;inset:0;width:100%;height:100%}
+#arena #hud{position:absolute;inset:12px 14px auto 14px;width:max-content;max-width:calc(100vw - 28px);
+ display:block;box-sizing:border-box;border:1px solid #7480ac56;
+ border-radius:9px;padding:10px 14px;background:#0b1220cb;color:#e9edff;
+ font-size:clamp(11px,1.15vw,14px);line-height:1.4;letter-spacing:.018em;
+ text-shadow:0 2px 8px #000a;box-shadow:0 7px 25px #0006;
+ backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);white-space:normal}
+#arena #overlay{background:linear-gradient(130deg,#090e20f0,#100c25e0);backdrop-filter:blur(6px)}
+#arena #overlay>div{max-width:min(650px,calc(100vw - 34px));padding:25px 28px;background:#1a2140e3;
+ border:1px solid #6b5c9a;border-radius:17px;box-shadow:0 30px 90px #010413bf}
+#arena #overlay h2{font-size:clamp(24px,3vw,37px);margin:0 0 8px}
+#arena #overlay p{font-size:13px;line-height:1.7;color:#c7c5e6}
+#arena #overlay button{margin-top:10px}
+
+/* Close-to-reference FPS held weapons: large enough to show hands, wrist,
+   grip, receiver and the barrel's converging direction.
+   The weapon is purely cosmetic; sights and target collision stay independent. */
+#arena #weapon-view{position:absolute;display:none;max-width:none;height:auto;
+ z-index:2;pointer-events:none!important;user-select:none;object-fit:contain;
+ object-position:right bottom;opacity:.98;transform-origin:75% 90%;
+ filter:drop-shadow(-17px 17px 18px #020817a6) drop-shadow(0 0 7px #7964cd2e);
+ will-change:transform}
+#arena #weapon-view.weapon-ghost{width:clamp(470px,53vw,900px);
+ right:-4.5vw;bottom:-5vh;transform:rotate(4deg)}
+#arena #weapon-view.weapon-phantom{width:clamp(540px,59vw,980px);
+ right:-4.5vw;bottom:-5vh;transform:rotate(3deg)}
+#arena #weapon-view.weapon-recoil{animation:gun-recoil .13s cubic-bezier(.15,.7,.3,1) 1}
+@keyframes gun-recoil{
+ 0%{transform:translate(0,0) rotate(4deg)}
+ 25%{transform:translate(10px,17px) rotate(7deg)}
+ 100%{transform:translate(0,0) rotate(4deg)}
+}
+#arena #weapon-view.weapon-phantom.weapon-recoil{animation-name:rifle-recoil}
+@keyframes rifle-recoil{
+ 0%{transform:translate(0,0) rotate(3deg)}
+ 25%{transform:translate(9px,10px) rotate(5deg)}
+ 100%{transform:translate(0,0) rotate(3deg)}
+}
+/* Prevent the cosmetic model covering reticle and middle-lane targets
+   on smaller displays. Scale by viewport height as well as width. */
+@media(max-width:1280px){
+ #arena #weapon-view.weapon-ghost{width:min(57vw,93vh);right:-5vw;bottom:-6vh}
+ #arena #weapon-view.weapon-phantom{width:min(62vw,105vh);right:-6vw;bottom:-6vh}
+}
+@media(max-width:800px){
+ #arena #weapon-view.weapon-ghost{width:min(62vw,81vh);right:-8vw;bottom:-6vh}
+ #arena #weapon-view.weapon-phantom{width:min(70vw,94vh);right:-11vw;bottom:-7vh}
+ #arena #hud{font-size:11px;padding:8px 10px}
+}
+@media(max-width:540px){
+ #arena #weapon-view.weapon-ghost{width:min(72vw,72vh);right:-15vw;bottom:-5vh}
+ #arena #weapon-view.weapon-phantom{width:min(82vw,88vh);right:-19vw;bottom:-5vh}
+ #arena #overlay>div{padding:17px}
+}
+@media(prefers-reduced-motion:reduce){
+ #arena #weapon-view{transition:none!important;animation:none!important}
+ .home-action,.training-drills .visual-card{transition:none}
+ .home-action:hover,.training-drills .visual-card:hover{transform:none}
+}
