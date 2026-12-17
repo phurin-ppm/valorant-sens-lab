@@ -16,7 +16,8 @@ const functions=[
  extract('function camera(p){',"document.addEventListener('keydown'"),
  extract('function hit(){',"cv.addEventListener('mousedown'"),
  extract('function targetInView(target){','function roomQuad('),
- extract('function scoreSensRound(row){','function analyseSens(')
+ extract('function scoreSensRound(row){','function analyseSens('),
+ extract('function drawArenaTargets(){','function frame(now){')
 ].join('\n');
 function makeGame(){
  let t=1200;
@@ -54,8 +55,9 @@ test('Hitting center reveals a side target, hitting side returns center and comp
  assert.equal(s.run.flickCenterHits,1);
  assert.equal(s.run.flickSideHits,0);
  assert.equal(s.run.flickStage,'side');
- assert.equal(s.targets.length,1);
- const side=s.targets[0];
+ assert.equal(s.targets.length,2);
+ assert.equal(s.targets[0].flickRole,'center','center must remain visible throughout Flick');
+ const side=s.targets[1];
  assert.equal(side.flickRole,'side');
  assert.ok(Math.abs(side.x)>0.1);
  assert.ok(s.insideTrainingRange(side,side.r));
@@ -65,6 +67,9 @@ test('Hitting center reveals a side target, hitting side returns center and comp
  assert.equal(s.run.flickCycles,0);
  assert.equal(s.run.flickSideShots,1);
  assert.equal(s.run.shots,beforeSide+1);
+ s.yaw=0;s.pitch=0;s.hit(); // click visible but inactive center during side stage
+ assert.equal(s.run.flickStage,'side');
+ assert.equal(s.run.flickCenterHits,1,'inactive center cannot increase hit count');
  s.aimAt(side);s.advance(600);s.hit();
  assert.equal(s.run.flickStage,'center');
  assert.equal(s.run.flickSideHits,1);
@@ -101,11 +106,12 @@ test('Fixed Flick positions remain inside the original front 180-degree range',(
 });
 test('Flick targets never teleport to follow the camera when aiming away',()=>{
  const s=makeGame();
- s.hit();const target=s.targets[0];
+ s.hit();const target=s.targets[1],center=s.targets[0];
  s.yaw=Math.PI;
  s.recoverOffscreenTargets(1000,.016);
  s.recoverOffscreenTargets(1350,.016);
- assert.equal(s.targets[0],target,'Flick target is stationary in world coordinates');
+ assert.equal(s.targets[1],target,'Flick side target is stationary in world coordinates');
+ assert.equal(s.targets[0],center,'center reference remains in world coordinates');
  assert.equal(s.run.repositions,0);
  assert.equal(s.run.shots,1,'no miss is created by the recovery check');
  assert.equal(s.run.hits,1);
@@ -122,11 +128,42 @@ test('Flick sensitivity score uses side-shot hit rate, not easy center hits',()=
 });
 test('Flick cycle metrics are captured in a complete round snapshot',()=>{
  const s=makeGame();
- s.hit();const side=s.targets[0];s.aimAt(side);s.hit();
+ s.hit();const side=s.targets[1];s.aimAt(side);s.hit();
  const row=s.snapshotRound(s.run);
  assert.equal(row.flickCycles,1);
  assert.equal(row.flickCenterHits,1);
  assert.equal(row.flickSideHits,1);
  assert.equal(row.flickCenterShots,1);
  assert.equal(row.flickSideShots,1);
+});
+
+
+test('The center remains on-screen and visibly marked during the side Flick phase',()=>{
+ const s=makeGame(),drawn=[];
+ s.ctx={
+  save(){},restore(){},beginPath(){},arc(){},stroke(){},fill(){},
+  createRadialGradient(){return{addColorStop(){}}},
+  fillText(label,x,y){drawn.push({label,x,y})}
+ };
+ s.drawArenaTargets();
+ assert.ok(drawn.some(x=>x.label==='CENTER · HIT'),'center starts clearly marked and active');
+ drawn.length=0;
+ s.hit();
+ assert.equal(s.targets.length,2);
+ assert.equal(s.targets[0].flickRole,'center');
+ assert.equal(s.targets[1].flickRole,'side');
+ s.drawArenaTargets();
+ assert.ok(drawn.some(x=>x.label==='CENTER · NEXT'),'center stays visibly marked while side is active');
+ const p=s.project(s.targets[0]);
+ assert.ok(Math.abs(p.x-s.cv.width/2)<1&&Math.abs(p.y-s.cv.height/2)<1,'center remains located at screen center when aiming straight ahead');
+});
+test('A side hit removes only the peripheral target and leaves the same center reference',()=>{
+ const s=makeGame();
+ const original=s.targets[0];
+ s.hit();
+ assert.equal(s.targets[0],original);
+ const side=s.targets[1];s.aimAt(side);s.hit();
+ assert.equal(s.targets.length,1);
+ assert.equal(s.targets[0],original,'center anchor identity never changes during cycles');
+ assert.equal(s.run.flickStage,'center');
 });
