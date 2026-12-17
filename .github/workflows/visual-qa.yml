@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-save playwright@1.56.1
+      - run: npm install --no-save playwright@1.61.0
       - run: npx playwright install --with-deps chromium
       - name: Capture rendered layouts and validate viewport fit
         shell: bash
