@@ -1,0 +1,67 @@
+name: Finder 01.44 visual QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "assets/finder-0144.css"
+      - "index.html"
+      - "tests/finder-0144.test.js"
+      - ".github/workflows/finder-qa.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-captures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Thai fonts for faithful typography screenshots
+        run: |
+          sudo apt-get update -qq >/dev/null
+          sudo apt-get install -y fonts-noto-core fonts-thai-tlwg >/dev/null
+          fc-cache -f
+      - name: Prepare actual Finder route without changing production app
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          src=Path("index.html").read_text(encoding="utf-8")
+          needle="render();\n</script></html>"
+          assert needle in src, "production startup hook not found"
+          src=src.replace(needle,
+              "render();go('Find Your Sensitivity');\n"
+              "setTimeout(()=>{const m=document.createElement('meta');m.name='finder-scroll-qa';"
+              "m.content=[window.innerWidth,window.innerHeight,document.documentElement.scrollWidth,document.documentElement.scrollHeight,Math.ceil(document.querySelector('.finder-start button').getBoundingClientRect().bottom)].join(',');"
+              "document.head.appendChild(m)},100);\n</script></html>")
+          Path("__finder_preview.html").write_text(src,encoding="utf-8")
+          PY
+      - name: Launch local site in real Chrome
+        run: |
+          mkdir -p qa/finder-0144
+          python3 -m http.server 8124 >/tmp/vsl-finder-server.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8124/index.html >/dev/null && break; sleep 1; done
+          CHROME="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          "$CHROME" --headless=new --no-sandbox --disable-dev-shm-usage --disable-gpu --hide-scrollbars --window-size=1649,927 --virtual-time-budget=2200 --screenshot=qa/finder-0144/finder-1649x927.png http://127.0.0.1:8124/__finder_preview.html
+          "$CHROME" --headless=new --no-sandbox --disable-dev-shm-usage --disable-gpu --hide-scrollbars --window-size=1366,768 --virtual-time-budget=2200 --screenshot=qa/finder-0144/finder-1366x768.png http://127.0.0.1:8124/__finder_preview.html
+          "$CHROME" --headless=new --no-sandbox --disable-dev-shm-usage --disable-gpu --hide-scrollbars --window-size=1100,740 --virtual-time-budget=2200 --screenshot=qa/finder-0144/finder-1100x740.png http://127.0.0.1:8124/__finder_preview.html
+          "$CHROME" --headless=new --no-sandbox --disable-dev-shm-usage --disable-gpu --hide-scrollbars --window-size=1649,927 --virtual-time-budget=2200 --screenshot=qa/finder-0144/dashboard-1649x927-regression.png http://127.0.0.1:8124/index.html
+          "$CHROME" --headless=new --no-sandbox --disable-dev-shm-usage --disable-gpu --hide-scrollbars --window-size=1366,768 --virtual-time-budget=2200 --dump-dom http://127.0.0.1:8124/__finder_preview.html > qa/finder-0144/finder-1366x768-dom.html
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          s=Path("qa/finder-0144/finder-1366x768-dom.html").read_text()
+          m=re.search(r'<meta name="finder-scroll-qa" content="(\d+),(\d+),(\d+),(\d+),(\d+)"',s)
+          assert m, "Finder DOM did not render"
+          vw,vh,sw,sh,button_bottom=map(int,m.groups())
+          print(f"Finder layout: inner viewport {vw}×{vh}; document {sw}×{sh}; CTA bottom {button_bottom}")
+          assert sw <= vw+1, "Finder has horizontal overflow"
+          assert button_bottom <= vh+2, "Start Test button is below visible viewport at 1366×768"
+          assert sh <= 768+3, "Finder overflows the requested 1366×768 Chrome screenshot height"
+          PY
+      - name: Archive real browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: finder-0144-real-chrome
+          path: qa/finder-0144/
+          if-no-files-found: error
