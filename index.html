@@ -349,6 +349,7 @@ function reportRoundDetails(session){
    between reticle and target, not a recording of the actual game screen.
    MediaRecorder can optionally export the original Canvas visualization. */
 function renderCoachPanel(session){
+ if(typeof coachSession!=='function')return '';
  const rows=Array.isArray(session?.rounds)?session.rounds:[];
  const report=coachSession(rows);
  if(!report)return '';
@@ -1212,7 +1213,7 @@ function finish(partial){
  const rows=r.duel?r.results.slice():r.active>0?[snapshotRound(r,!partial)]:[];
  // History quota: retain at most six short schematic replays per session,
  // and persist diagnostics (not raw event streams) for all other rounds.
- const bestClips=new Set(rows.map((row,i)=>({i,score:coachDiagnosis(row)?.priority||0,
+ const bestClips=new Set(rows.map((row,i)=>({i,score:row.coach&&typeof coachDiagnosis==='function'?(coachDiagnosis(row)?.priority||0):0,
   available:!!row.coach?.clip})).filter(x=>x.available)
   .sort((a,b)=>b.score-a.score).slice(0,6).map(x=>x.i));
  rows.forEach((row,i)=>{if(row.coach&&!bestClips.has(i))row.coach.clip=null});
