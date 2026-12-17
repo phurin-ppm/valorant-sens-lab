@@ -1,0 +1,133 @@
+name: Manual build of independent Dashboard artwork (01.46)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build-portrait:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Fetch high resolution independent Reyna artwork (not a mockup crop)
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 - <<'PY'
+          import io, urllib.request
+          from pathlib import Path
+          from PIL import Image, ImageEnhance, ImageDraw
+          url='https://media.valorant-api.com/agents/a3bfb853-43b2-7238-a4f1-ad90e9e46bcc/fullportrait.png'
+          req=urllib.request.Request(url,headers={'User-Agent':'ValoSensLab/1.0'})
+          with urllib.request.urlopen(req, timeout=25) as response:
+              raw=response.read()
+          image=Image.open(io.BytesIO(raw)).convert('RGBA')
+          assert image.width >= 1500 and image.height >= 1500, f'Expected high-res portrait, got {image.size}'
+          dest=Path('assets/dashboard-reyna-portrait-0146.webp')
+          image.save(dest, format='WEBP', quality=93, method=6)
+          with Image.open(dest) as result:
+              assert result.size==image.size and result.mode=='RGBA'
+          print(f'{dest} source={image.size} bytes={dest.stat().st_size}')
+          # High-resolution environmental artwork, independent of the website mockup.
+          backdrop_url='https://media.valorant-api.com/maps/7eaecc1b-4337-bbf6-6ab9-04b8f06b3319/splash.png'
+          with urllib.request.urlopen(urllib.request.Request(backdrop_url,headers={'User-Agent':'ValoSensLab/1.0'}), timeout=30) as response:
+              backdrop=Image.open(io.BytesIO(response.read())).convert('RGB')
+          source_size=backdrop.size
+          assert backdrop.width>=1400, f'Expected cinematic scenery, got {backdrop.size}'
+          w,h=1920,750
+          ratio=max(w/backdrop.width,h/backdrop.height)
+          new_size=(round(backdrop.width*ratio),round(backdrop.height*ratio))
+          backdrop=backdrop.resize(new_size,Image.Resampling.LANCZOS)
+          left=(backdrop.width-w)//2
+          top=max(0,min(backdrop.height-h,(backdrop.height-h)//3))
+          backdrop=backdrop.crop((left,top,left+w,top+h))
+          backdrop=ImageEnhance.Contrast(backdrop).enhance(1.12)
+          backdrop=ImageEnhance.Color(backdrop).enhance(.92)
+          backdrop=ImageEnhance.Brightness(backdrop).enhance(.82)
+          crimson=Image.new('RGB',(w,h),(127,24,41))
+          backdrop=Image.blend(backdrop,crimson,.34)
+          canvas=Image.new('RGBA',(w,h),(0,0,0,0))
+          overlay=ImageDraw.Draw(canvas)
+          for x in range(w):
+              alpha=round(190*(max(0,1-x/w)**2.1))
+              overlay.line((x,0,x,h),fill=(10,5,17,alpha))
+          for y in range(h):
+              alpha=round(85*(max(0,(y/h-.48)/.52)**1.5))
+              overlay.line((0,y,w,y),fill=(8,4,14,alpha))
+          backdrop=Image.alpha_composite(backdrop.convert('RGBA'),canvas).convert('RGB')
+          scene_dest=Path('assets/dashboard-fortress-hires-0146.webp')
+          backdrop.save(scene_dest,'WEBP',quality=92,method=6)
+          print(f'{scene_dest} source={source_size} output={backdrop.size} bytes={scene_dest.stat().st_size}')
+          # Three different genuine 3D game environments, cropped from independent
+          # map splash sources (not from any approved mockup). Artwork is
+          # composed behind its own 1200x600 vector UI foreground, no upscaling.
+          from urllib.error import HTTPError
+          import json
+          def maps_api():
+              try:
+                  req=urllib.request.Request('https://valorant-api.com/v1/maps',headers={'User-Agent':'ValoSensLab/1.0'})
+                  with urllib.request.urlopen(req,timeout=25) as response:
+                      return {m['displayName']:m.get('splash') for m in json.load(response).get('data',[])}
+              except (OSError,ValueError,KeyError) as e:
+                  print('Map list not available, will use known direct map art:',str(e))
+                  return {}
+          catalog=maps_api()
+          candidates={
+              'sens':('Bind','Split','Sunset'),
+              'aim':('The Range','Fracture','Abyss','Haven'),
+              'crosshair':('Sunset','Lotus','Haven')
+          }
+          known={
+             'Bind':'https://media.valorant-api.com/maps/2c9d57ec-4431-9c5e-2939-8f9ef6dd5cba/splash.png',
+             'Haven':'https://media.valorant-api.com/maps/2bee0dc9-4ffe-519b-1cbd-7fbe763a6047/splash.png',
+             'Split':'https://media.valorant-api.com/maps/d960549e-485c-e861-8d71-aa9d1aed12a2/splash.png'
+          }
+          for key,names in candidates.items():
+              raw=None; chosen=None
+              for name in names:
+                  asset=catalog.get(name) or known.get(name)
+                  if not asset: continue
+                  try:
+                      req=urllib.request.Request(asset,headers={'User-Agent':'ValoSensLab/1.0'})
+                      with urllib.request.urlopen(req,timeout=22) as response:
+                          raw=Image.open(io.BytesIO(response.read())).convert('RGB')
+                      if raw.width>=1200: chosen=name;break
+                  except (OSError,ValueError) as e:
+                      print('Skip map',name,str(e))
+                  raw=None
+              if raw is None:
+                  raw=backdrop.copy();chosen='Ascent fallback'
+              target=(1200,600)
+              scale=max(target[0]/raw.width,target[1]/raw.height)
+              sz=(round(raw.width*scale),round(raw.height*scale))
+              photo=raw.resize(sz,Image.Resampling.LANCZOS)
+              offset=((photo.width-1200)//2,max(0,(photo.height-600)//3))
+              photo=photo.crop((offset[0],offset[1],offset[0]+1200,offset[1]+600))
+              photo=ImageEnhance.Contrast(photo).enhance(1.12)
+              photo=ImageEnhance.Brightness(photo).enhance(.8)
+              photo=Image.blend(photo,Image.new('RGB',target,(94,12,37)),.31)
+              dest=Path('assets/dashboard-'+key+'-backdrop-0146.webp')
+              photo.save(dest,'WEBP',quality=91,method=6)
+              print(key,chosen,'source',raw.size,'art',dest.stat().st_size)
+
+          PY
+      - name: Commit generated high-resolution illustration to feature branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/dashboard-reyna-portrait-0146.webp assets/dashboard-fortress-hires-0146.webp assets/dashboard-*-backdrop-0146.webp
+          if ! git diff --cached --quiet; then
+            git commit -m "assets: refresh independent high-resolution Dashboard images"
+            for attempt in 1 2 3 4 5; do
+              git fetch origin feat/dashboard-fidelity-0146
+              git rebase origin/feat/dashboard-fidelity-0146
+              if git push origin HEAD:feat/dashboard-fidelity-0146; then
+                echo "Committed image assets successfully"
+                exit 0
+              fi
+              echo "Branch moved; retrying asset push $attempt"
+              sleep 2
+            done
+            exit 1
+          fi

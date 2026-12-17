@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="750" viewBox="0 0 1920 750" role="img" aria-label="Crimson futuristic fortress at sunset">
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2=".1" y2="1"><stop stop-color="#ff5266"/><stop offset=".24" stop-color="#c42946"/><stop offset=".55" stop-color="#46142c"/><stop offset="1" stop-color="#0c0a17"/></linearGradient>
+ <radialGradient id="sun"><stop stop-color="#ff9f6d" stop-opacity=".78"/><stop offset=".48" stop-color="#fb4553" stop-opacity=".36"/><stop offset="1" stop-color="#f52555" stop-opacity="0"/></radialGradient>
+ <linearGradient id="wall" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#3f2835"/><stop offset=".45" stop-color="#241b2a"/><stop offset="1" stop-color="#0a0b16"/></linearGradient>
+ <linearGradient id="front" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#381c2a"/><stop offset="1" stop-color="#0d0a13"/></linearGradient>
+ <linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff4f59"/><stop offset="1" stop-color="#8c2037"/></linearGradient>
+ <pattern id="bricks" width="108" height="65" patternUnits="userSpaceOnUse"><path d="M0 0H108M0 65H108M54 0V32M0 33H108M0 33V65" stroke="#a25d67" stroke-opacity=".2" stroke-width="2"/></pattern>
+ <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="17"/></filter>
+ <filter id="rough" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".014 .025" numOctaves="3" seed="6" result="noise"/><feColorMatrix in="noise" type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".08"/></feComponentTransfer></filter>
+</defs>
+<rect width="1920" height="750" fill="url(#sky)"/><ellipse cx="1330" cy="205" rx="720" ry="390" fill="url(#sun)"/>
+<path d="M0 280Q130 180 290 230T650 170T980 195T1320 130T1620 190T1920 135L1920 0H0Z" fill="#ff8780" opacity=".07"/>
+<path d="M0 343Q180 283 410 326T860 294T1230 291T1550 247T1920 299" fill="none" stroke="#fc5560" stroke-width="100" opacity=".1"/>
+<g fill="#2e1829" opacity=".74"><path d="M0 380l110-145 84 59 73-90 100 125 80-70 120 157 150-90 98 84 220-116 145 129 122-97 160 116 110-72v370H0Z"/></g>
+<g transform="translate(1135 65)">
+ <path d="M145 150V66h57V0h72v68h72v90h48v335H63V150Z" fill="url(#wall)" stroke="#6f3741" stroke-width="6"/>
+ <path d="M95 150H368v23H95Z" fill="#74505b"/><path d="M141 68H351V92H141Z" fill="#88606a"/>
+ <path d="M207 87V29h57v58" fill="#120f18" stroke="#e05d5f" stroke-opacity=".4" stroke-width="5"/>
+ <path d="M227 89v-58h21v58" fill="#ff7046" opacity=".38" filter="url(#glow)"/>
+ <path d="M149 205h42v93h-42zm85 0h42v93h-42zm80 0h42v93h-42z" fill="#0d0a14" stroke="#8a4454" stroke-width="5"/>
+ <path d="M166 204v92m88-92v92m79-92v92" stroke="#ff5149" stroke-opacity=".35" stroke-width="8"/>
+</g>
+<g>
+ <path d="M0 355l265 38 64 357H0Z" fill="url(#wall)" stroke="#7b4050" stroke-width="6"/>
+ <path d="M0 355l265 38 64 357H0Z" fill="url(#bricks)"/>
+ <path d="M0 342l280 42v32L0 375Z" fill="#70404b"/>
+ <path d="M80 375l64 7v72L80 444Z" fill="#130e1b" stroke="#6a4054" stroke-width="6"/>
+ <path d="M171 389l56 9v64l-56-4Z" fill="#130e1b" stroke="#6a4054" stroke-width="6"/>
+ <path d="M196 435l104 38v188l-49-28-55 24Z" fill="#b71636" stroke="#f24b5c" stroke-width="5"/>
+ <path d="M217 481l35 27 27-21-27 48Z" fill="#ff6775"/>
+ <path d="M264 410l76 350" stroke="#d43f50" stroke-width="4" opacity=".4"/>
+</g>
+<path d="M1370 300l550-78v528h-555Z" fill="url(#front)" stroke="#60303e" stroke-width="8"/>
+<path d="M1370 300l550-78v528h-555Z" fill="url(#bricks)"/>
+<path d="M1365 297l555-84v32l-555 77Z" fill="#714454"/>
+<g stroke="#a4525d" stroke-width="4" fill="#17101b"><path d="M1517 297h76v148h-76zM1670 274h91v185h-91zM1839 248h81v186h-81z"/></g>
+<g fill="#ff5e62" opacity=".65"><path d="M1539 320h12v88h-12zm159-25h15v123h-15zm157-28h12v116h-12z"/></g>
+<g filter="url(#glow)" opacity=".5"><path d="M1550 308v110M1706 280v146M1859 259v132" stroke="#f54152" stroke-width="12"/></g>
+<path d="M1660 350l110-22v260l-56-36-54 55Z" fill="#a7102d" stroke="#fb3456" stroke-width="6"/>
+<path d="M1686 395l25 24 30-31-30 57Z" fill="#ff5970"/>
+<g opacity=".8"><path d="M1512 0l130 108-51-8 53 74-161-113Z" fill="#dc1737"/><path d="M1516 0l55 66-53-18Z" fill="#ff3c58"/></g>
+<path d="M0 710L1920 690v60H0Z" fill="#090910"/>
+<path d="M0 709L1920 689" stroke="#b62b44" opacity=".33" stroke-width="5"/>
+<rect width="1920" height="750" fill="#1a0a21" opacity=".12" filter="url(#rough)"/>
+</svg>
