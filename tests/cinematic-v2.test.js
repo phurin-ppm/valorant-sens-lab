@@ -18,8 +18,8 @@ function setup(){
  return {cin:window.CinematicV2,arena,added,doc};
 }
 test('Original cinematic graphics load locally and game logic remains untouched',()=>{
- assert.match(html,/assets\/cinematic-v2\.css\?v=01\.37/);
- assert.match(html,/assets\/cinematic-v2\.js\?v=01\.37/);
+ assert.match(html,/assets\/cinematic-v2\.css\?v=01\.38/);
+ assert.match(html,/assets\/cinematic-v2\.js\?v=01\.38/);
  assert.match(html,/CinematicV2\.decorate\(page,settings,history\)/);
  assert.match(html,/CinematicV2\.updateInGameWeapon\(run,settings\)/);
  assert.match(html,/CinematicV2\.weaponKick\(\)/);
@@ -63,15 +63,27 @@ test('Original Ghost and Phantom have perspective-projected polygon geometry and
  assert.ok(calls.fill>ghostFaces+90,'Phantom rifle should render distinct, detailed geometry');
  assert.ok(cv.width>0&&cv.height>0);
 });
-test('3D game overlay is cosmetic and restricted to Aim Training and Warm-up',()=>{
- const {cin,added,doc}=setup();
- cin.updateInGameWeapon({mode:'Switching',source:'aim'},{weaponView:1});
- const cv=doc.getElementById('arena')?null:null;
- assert.ok(added.has('cin-procedural-on'));
- cin.updateInGameWeapon({mode:'Micro',source:'aim'},{weaponView:1});
- assert.ok(added.has('cin-procedural-on'));
- cin.updateInGameWeapon({mode:'Flick',source:'finder'},{weaponView:1});
- assert.ok(!added.has('cin-procedural-on'));
- cin.updateInGameWeapon({mode:'Gridshot',source:'warmup'},{weaponView:0});
- assert.ok(!added.has('cin-procedural-on'));
+test('Unpolished 3D cosmetic overlays are disabled, leaving training unobstructed',()=>{
+ const {cin,added}=setup();
+ for(const source of ['aim','warmup','finder']){
+  cin.updateInGameWeapon({mode:'Flick',source},{weaponView:1});
+  assert.ok(!added.has('cin-procedural-on'));
+ }
+ const visualCss=fs.readFileSync('assets/visual-refine.css','utf8');
+ assert.match(visualCss,/#arena #weapon-view,#arena #weapon-procedural\{display:none!important\}/);
+});
+test('Dashboard uses bundled cinematic WebP files instead of flat vector cards',()=>{
+ const visualCss=fs.readFileSync('assets/visual-refine.css','utf8');
+ for(const filename of ['hero-cinematic.webp','card-find-sens.webp','card-aim-training.webp','card-crosshair-studio.webp']){
+  const raw=fs.readFileSync('assets/'+filename);
+  assert.equal(raw.toString('ascii',0,4),'RIFF',filename+' must be a valid RIFF WebP file');
+  assert.equal(raw.toString('ascii',8,12),'WEBP',filename+' must be a WebP image');
+  assert.ok(raw.length>2000,filename+' should contain real raster artwork');
+ }
+ assert.match(visualCss,/url\("hero-cinematic\.webp"\)/);
+ assert.match(js,/assets\/card-find-sens\.webp/);
+ assert.match(js,/assets\/card-aim-training\.webp/);
+ assert.match(js,/assets\/card-crosshair-studio\.webp/);
+ assert.doesNotMatch(js,/id="cin-weapon-preview"/);
+ assert.match(html,/assets\/visual-refine\.css\?v=01\.38/);
 });
