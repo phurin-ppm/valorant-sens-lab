@@ -1,5 +1,15 @@
 # Changelog
 
+## Build 01.20 — Center → side Flick loop (2026-12-17)
+
+- Flick drills now start with one fixed center target. Hitting it reveals a single peripheral target; hitting that returns the center. Repeat center → side → center throughout the active round.
+- Missing a shot keeps the current target and phase. The center always stays at (0, 0, 14) in the original forward-facing room; side targets are drawn at bounded random left/right/up/down positions within the same room and initial FOV, not spawned relative to current camera yaw.
+- Flick targets no longer teleport due to the generic offscreen recovery logic. Turn back toward the target to finish the cycle. Other modes keep their existing target behavior.
+- HUD, practice-card description and pre-round guidance explain the new two-step rhythm. Existing target color, Hit/Miss audio and hit effects remain enabled.
+- Record center shots/hits, peripheral shots/hits, complete cycles and side-only acquisition times separately. The Sens Finder's Flick comparison uses only peripheral precision and throughput, preventing the easier center shot from inflating rankings. Progress & History displays the new Flick details; older saved history remains readable.
+- Added dedicated Node tests for first target, stage transitions, misses, fixed room bounds, lack of camera-following teleport, side-only scoring and round snapshots. Automated tests passed. Real-mouse usability has not yet been verified.
+
+
 ## Build 01.19 — Fixed 180° forward range for Flick (2026-12-17)
 
 - Stop letting mouse rotation carry new Flick target spawns outside the fixed physical training room. The previous logic sampled relative to the current camera and could place targets beyond side/rear scenery despite spawn-time screen checks.
