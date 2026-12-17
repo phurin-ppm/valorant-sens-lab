@@ -33,7 +33,7 @@ test('Concept 01 ships cinematic original art, violet-blue palette and 4 Home en
  assert.match(css, /--lab-purple:#9872ff/);
  assert.match(hero,/^<svg/);
  assert.match(hero,/viewBox="0 0 1440 760"/);
- assert.doesNotMatch(hero,/<image\b|<script\b|xlink:href|https?:\/\//i);
+ assert.doesNotMatch(hero.replace(/xmlns="http:\/\/www.w3.org\/2000\/svg"/,''),/<image\b|<script\b|xlink:href|https?:\/\//i);
 });
 test('Ghost and Phantom are local original SVG illustrations with a gloved grip, not outside assets',()=>{
  for(const [source,label] of [[ghost,'sidearm'],[phantom,'assault rifle']]){
@@ -41,7 +41,7 @@ test('Ghost and Phantom are local original SVG illustrations with a gloved grip,
   assert.match(source,/viewBox="0 0/);
   assert.match(source,/gloved|glove/i);
   assert.match(source,new RegExp(label));
-  assert.doesNotMatch(source,/<image\b|<script\b|xlink:href|https?:\/\//i);
+  assert.doesNotMatch(source.replace(/xmlns="http:\/\/www.w3.org\/2000\/svg"/,''),/<image\b|<script\b|xlink:href|https?:\/\//i);
   assert.ok(source.length>4500);
  }
  assert.match(html,/<img id="weapon-view" alt="" aria-hidden="true">/);
