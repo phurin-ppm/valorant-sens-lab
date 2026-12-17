@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-label="Perspective tactical firing range with glowing target dummy">
 <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ff7680"/><stop offset=".55" stop-color="#ac354b"/><stop offset="1" stop-color="#301725"/></linearGradient><linearGradient id="wall" x2=".2" y2="1"><stop stop-color="#3b2939"/><stop offset="1" stop-color="#10121d"/></linearGradient><linearGradient id="floor" x2="0" y2="1"><stop stop-color="#1c1b2a"/><stop offset="1" stop-color="#070914"/></linearGradient><filter id="neon"><feGaussianBlur stdDeviation="12"/></filter><pattern id="stone" width="96" height="90" patternUnits="userSpaceOnUse"><path d="M0 0H96M0 45H96M48 0V45M0 45V90" stroke="#bf6172" stroke-opacity=".14" stroke-width="3"/></pattern></defs>
-<rect width="1200" height="600" fill="url(#sky)"/><path d="M0 205l130-75 120 82 100-120 100 135 145-95 155 95 132-104 146 108 72-59V430H0Z" fill="#522d41" opacity=".8"/>
-<path d="M0 58l475 188 125 96-600 258Z" fill="url(#wall)"/><path d="M1200 35L739 245 600 342l600 258Z" fill="url(#wall)"/>
+<rect width="1200" height="600" fill="url(#sky)" opacity=".12"/><path d="M0 205l130-75 120 82 100-120 100 135 145-95 155 95 132-104 146 108 72-59V430H0Z" fill="#522d41" opacity=".8"/>
+<path d="M0 58l475 188 125 96-600 258Z" fill="url(#wall)" opacity=".72"/><path d="M1200 35L739 245 600 342l600 258Z" fill="url(#wall)" opacity=".72"/>
 <path d="M0 58l475 188 125 96-600 258Z" fill="url(#stone)"/><path d="M1200 35L739 245 600 342l600 258Z" fill="url(#stone)"/>
 <path d="M0 600l600-258 600 258Z" fill="url(#floor)"/><path d="M0 600l600-258 600 258" stroke="#c34152" stroke-opacity=".36" stroke-width="6" fill="none"/>
 <path d="M146 600l454-258 464 258M320 600l280-258 270 258M0 525h1200M0 465h1200M280 405h620" stroke="#f84c64" stroke-opacity=".11" stroke-width="4"/>
