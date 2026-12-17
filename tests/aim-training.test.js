@@ -26,7 +26,7 @@ function random(seed){
 }
 test('All Aim Training buttons use explicit Aim Training starters',()=>{
  assert.match(js,/function startAimTraining\(mode\)/);
- assert.match(js,/btn\('START',`startAimTraining\('\$\{n\}'\)`\)/);
+ assert.ok(js.includes("startAimTraining('\${d.mode}')"),'Aim Training cards must use the per-drill starter');
  const fn=part('function startAimTraining(mode){','function findSens(kind)');
  const observed=[],s={run:null,start(mode){observed.push(mode);s.run={}},Math};
  vm.createContext(s);vm.runInContext(fn,s);
