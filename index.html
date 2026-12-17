@@ -364,7 +364,7 @@ function render(){ $('nav').innerHTML=names.map(n=>`<button class="${page===n?'a
  ];
  const warmupRuns=history.filter(x=>x.mode==='Gridshot'&&!x.partial&&Number.isFinite(x.score));
  const warmupPB=warmupRuns.length?Math.max(...warmupRuns.map(x=>x.score)):null;
- h+=`<section class="warmup-panel"><div class="warmup-visual">${uiArt('flick')}</div><div class="warmup-content"><span class="report-eyebrow">WARM-UP · 60 SEC</span><h2>Gridshot · 3 Targets</h2><p>ยิงเป้าทั้ง 3 ลูกให้เร็วและแม่น · เปลี่ยนเฉพาะเป้าที่ยิงโดน</p><div class="warmup-rules"><span><b>+100</b> HIT</span><span><b>−25</b> MISS</span><span><b>${warmupPB===null?'—':warmupPB.toLocaleString()}</b> PERSONAL BEST</span></div><button class="primary" onclick="startGridshot()">เริ่ม Warm-up</button></div></section>`;
+ h+=`<section class="warmup-panel"><div class="warmup-visual">${uniqueArt('warmup')}</div><div class="warmup-content"><span class="report-eyebrow">WARM-UP · 60 SEC</span><h2>Gridshot · 3 Targets</h2><p>ยิงเป้าทั้ง 3 ลูกให้เร็วและแม่น · เปลี่ยนเฉพาะเป้าที่ยิงโดน</p><div class="warmup-rules"><span><b>+100</b> HIT</span><span><b>−25</b> MISS</span><span><b>${warmupPB===null?'—':warmupPB.toLocaleString()}</b> PERSONAL BEST</span></div><button class="primary" onclick="startGridshot()">เริ่ม Warm-up</button></div></section>`;
  h+=`<div class="aim-training-intro"><span>4 CORE AIM SKILLS · 60 SEC EACH</span><p>แบบฝึกแนว Aimlabs: เน้นเป้าคงที่ การติดตามเป้า และการเปลี่ยนเป้าที่แม่นยำ</p></div>
  <div class="grid">${drills.map(d=>visualCard(d.name,d.detail,btn('เริ่มฝึก',`startAimTraining('${d.mode}')`),d.mode.toLowerCase())).join('')}</div>
  <p class="muted" style="font-size:12px">ใช้หลักการฝึกเล็งเป็นแนวอ้างอิง · ภาพและระบบเป็นผลงานของ VALORANT SENS LAB ไม่เกี่ยวข้องกับ Aimlabs</p>`
