@@ -1,5 +1,15 @@
 # Changelog
 
+## Build 01.23 — Consistent front-lane boundaries in Aim Training (2026-12-17)
+
+- Explicitly wire Aim Training's four cards through `startAimTraining(mode)` so the standalone 60-second drills follow a clear, testable entry point rather than relying on sensitivity-finder round setup.
+- Fix Micro, Tracking and Switching targets being spawned relative to the mouse's current yaw/pitch (which could place their targets beyond the visible practice-room bay when the player turned). All modes now sample a fixed forward lane aligned with the start of the round (+Z).
+- Add `inFrontStage()` enforcing both physical room-wall containment and a conservative camera-independent stage (within approximately 48% of horizontal/36% of vertical initial half-view, including target radius). Preserve varied depth and target separation for Switching.
+- Keep Tracking's entire moving trajectory within the same stage and original camera frame, instead of allowing movements behind or outside the training environment.
+- Keep Flick's center → side → center interaction, its shot-arming grace period, color/audio effects, sensitivity mapping and hit collision logic unchanged.
+- Add regression tests for actual Aim Training buttons, all four modes, extreme 180-degree camera turns, desktop/mobile aspect ratios, FOV 60/103/120 and full 60-second Tracking motion. GitHub Actions checks pass; real-mouse browser visuals still need confirmation.
+
+
 ## Build 01.22 — Flick center target visible before the first deliberate shot (2026-12-17)
 
 - Follow-up to user screenshot showing HITS 1/1 with the side target on display: a mouse click immediately after entering the active round can hit the automatically centered initial anchor before the player perceives the required center-first step.
