@@ -6,7 +6,7 @@ const dashboard=fs.readFileSync('assets/cinematic-v2.js','utf8');
 const css=fs.readFileSync('assets/dashboard-red-0145.css','utf8');
 const icons=fs.readFileSync('assets/lab-icons.js','utf8');
 test('Crimson dashboard is a last-loaded, dashboard-scoped visual layer',()=>{
- assert.match(html,/assets\/dashboard-red-0145\.css\?v=01\.45/);
+ assert.match(html,/assets\/dashboard-red-0145\.css\?v=01\.45a/);
  assert.match(html,/assets\/cinematic-v2\.js\?v=01\.45/);
  assert.match(html,/assets\/lab-icons\.js\?v=01\.45/);
  assert.match(html,/brand-build">01\.45<\/span>/);
@@ -41,4 +41,12 @@ test('Aim icon is a reticle while Crosshair Studio icon is monitor-based',()=>{
  assert.match(icons,/polishNavigation/);
  assert.match(css,/prefers-reduced-motion:reduce/);
  assert.match(css,/:focus-visible/);
+});
+
+test('Dashboard feature cards have no separate arrow controls or pseudo-element arrows',()=>{
+ assert.equal((dashboard.match(/<a class="cin-feature"/g)||[]).length,3);
+ assert.doesNotMatch(dashboard,/cin-feature-action|cin-feature-arrow/);
+ assert.doesNotMatch(css,/\.cin-feature:after\s*\{|\.cin-feature::after\s*\{/);
+ assert.doesNotMatch(css,/content:\s*["']›["']/);
+ assert.match(css,/\.cin-feature:focus-visible/);
 });

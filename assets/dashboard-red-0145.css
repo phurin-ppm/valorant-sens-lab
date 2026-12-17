@@ -175,16 +175,8 @@ body:has(#page .cin-dashboard) #site-header .header-status:before{
 #page .cin-dashboard .cin-feature-content p{
  color:#f0e5e9!important;font-size:clamp(12px,1.0vw,15px)!important;
  font-weight:450;line-height:1.36!important;max-width:43ch!important;
- padding-right:33px;margin:0;
+ padding-right:0;margin:0;
  text-shadow:0 2px 5px #050408aa;
-}
-#page .cin-dashboard .cin-feature:after{
- content:"›";position:absolute;right:16px;bottom:18px;z-index:5;
- width:36px;height:38px;display:grid;place-items:center;
- border:1px solid #fb4a60;border-radius:8px;
- background:linear-gradient(120deg,#6d1026,#2e101b);
- box-shadow:0 0 11px #f127494b;
- color:white;font-size:28px;line-height:1;pointer-events:none;
 }
 #page .cin-dashboard .cin-progress{
  min-height:145px!important;margin:16px 0 0!important;padding:16px 19px!important;
