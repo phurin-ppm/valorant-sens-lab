@@ -3,11 +3,13 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const read=p=>fs.readFileSync(p,'utf8');
 const html=read('index.html'),app=read('assets/cinematic-v2.js'),css=read('assets/dashboard-fidelity-0146.css');
-test('01.46 loads last in dashboard with cache-busted script',()=>{
+test('01.46 legacy layer remains under reference-locked 01.47 dashboard',()=>{
  assert.match(html,/assets\/dashboard-fidelity-0146\.css\?v=01\.46/);
- assert.match(html,/assets\/cinematic-v2\.js\?v=01\.46/);
- assert.match(html,/brand-build">01\.46<\/span>/);
+ assert.match(html,/assets\/cinematic-v2\.js\?v=01\.47/);
+ assert.match(html,/brand-build">01\.47<\/span>/);
  assert.ok(html.indexOf('dashboard-fidelity-0146.css')>html.indexOf('dashboard-red-0145.css'));
+ assert.ok(html.indexOf('dashboard-reference-0147.css')>html.indexOf('dashboard-fidelity-0146.css'));
+ assert.match(html,/dashboard-reference-0147\.css\?v=01\.47/);
 });
 test('Dashboard art is separately authored and high resolution, not extracted from mockup',()=>{
  const artFiles=['dashboard-hero-scene-0146.svg','dashboard-sens-art-0146.svg','dashboard-aim-art-0146.svg','dashboard-crosshair-art-0146.svg'];
@@ -30,8 +32,10 @@ test('Dashboard art is separately authored and high resolution, not extracted fr
   assert.ok(scene.length>60_000,area+' should not be a low-detail image crop');
   assert.match(css,new RegExp('dashboard-'+area+'-backdrop-0146\\.webp'));
  }
- for(const name of artFiles.slice(1))assert.match(app,new RegExp(name.replaceAll('.','\\.')));
- assert.match(app,/dashboard-reyna-portrait-0146\.webp/);
+ for(const name of ['card-sens-analytics-red.webp','card-aim-range-red.webp','card-crosshair-red.webp'])assert.ok(app.includes('src="assets/'+name+'"'));
+ const current=read('assets/dashboard-reference-0147.css');
+ assert.match(current,/hero-reyna-red\.webp/);
+ assert.match(current,/object-fit:cover!important/);
  assert.match(css,/dashboard-fortress-hires-0146\.webp/);
  assert.match(css,/object-fit:contain!important/);
  assert.match(css,/aspect-ratio:2 \/ 1!important/);
