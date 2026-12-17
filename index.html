@@ -108,8 +108,8 @@
 .coach-modal-card p{color:#b9c6d2;font-size:12px;line-height:1.6}
 .coach-modal-actions{display:flex;flex-wrap:wrap;gap:8px}
 @media(max-width:680px){.coach-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.coach-footer{flex-direction:column;align-items:start}.coach-title h2{font-size:18px}}
-</style><link rel="stylesheet" href="assets/premium-ui.css?v=01.35">
-<aside id="site-header"><button class="site-brand" type="button" onclick="go('Dashboard')" aria-label="VALORANT SENS LAB · Home"><svg class="brand-emblem" viewBox="0 0 40 43" aria-hidden="true"><path d="M2 3 18 18v20L2 22Z" fill="#a890ff"/><path d="M22 18 38 3v19L22 38Z" fill="#6b8aff"/><path d="M20 29 10 20l10 16 10-16Z" fill="#e9d7ff"/></svg><span class="brand-words">VALORANT<small>SENS LAB</small></span><span class="brand-build">01.35</span></button><nav id="nav" aria-label="เมนูหลัก"></nav><details class="nav-more"><summary>เพิ่มเติม <span aria-hidden="true">⌄</span></summary><div class="nav-more-content" id="nav-more-content"></div></details><span class="header-status">LOCAL READY</span></aside>
+</style><link rel="stylesheet" href="assets/premium-ui.css?v=01.36">
+<aside id="site-header"><button class="site-brand" type="button" onclick="go('Dashboard')" aria-label="VALORANT SENS LAB · Home"><svg class="brand-emblem" viewBox="0 0 40 43" aria-hidden="true"><path d="M2 3 18 18v20L2 22Z" fill="#a890ff"/><path d="M22 18 38 3v19L22 38Z" fill="#6b8aff"/><path d="M20 29 10 20l10 16 10-16Z" fill="#e9d7ff"/></svg><span class="brand-words">VALORANT<small>SENS LAB</small></span><span class="brand-build">01.36</span></button><nav id="nav" aria-label="เมนูหลัก"></nav><details class="nav-more"><summary>เพิ่มเติม <span aria-hidden="true">⌄</span></summary><div class="nav-more-content" id="nav-more-content"></div></details><span class="header-status">LOCAL READY</span></aside>
 <main><div class="top"><small>TRAINING / <span id="crumb">Dashboard</span></small><small>● OFFLINE READY</small></div><div id="page"></div></main>
 <div id="arena"><canvas id="cv"></canvas><img id="weapon-view" alt="" aria-hidden="true"><div id="cross"></div><div id="hud"></div><div id="overlay"></div></div>
 <script>
@@ -590,7 +590,7 @@ function updateWeaponView(){
  const visible=!!run&&settings.weaponView!==0&&(run.source==='aim'||run.source==='warmup');
  if(!visible){el.style.display='none';el.className='';return}
  const rifle=run.mode==='Switching'||run.mode==='MovingSwitch';
- const src=rifle?'assets/phantom-first-person.svg?v=01.35':'assets/ghost-first-person.svg?v=01.35';
+ const src=rifle?'assets/phantom-first-person.svg?v=01.36':'assets/ghost-first-person.svg?v=01.36';
  if(el.getAttribute('src')!==src)el.setAttribute('src',src);
  el.className=rifle?'weapon-phantom':'weapon-ghost';
  el.style.display='block';
@@ -604,14 +604,14 @@ function weaponKick(){
  const el=$('weapon-view');
  if(!el||el.style.display==='none'||typeof el.animate!=='function')return;
  const phantom=run.mode==='Switching'||run.mode==='MovingSwitch';
- const angle=phantom?3:4;
+ const angle=1.5;
  el.animate([
   {transform:'translate(0,0) rotate('+angle+'deg)',offset:0},
-  {transform:'translate(9px,'+(phantom?9:15)+'px) rotate('+(angle+3)+'deg)',offset:.23},
+  {transform:'translate(3px,'+(phantom?5:7)+'px) rotate('+(angle+1.2)+'deg)',offset:.28},
   {transform:'translate(0,0) rotate('+angle+'deg)',offset:1}
- ],{duration:140,easing:'cubic-bezier(.18,.68,.35,1)'});
+ ],{duration:115,easing:'cubic-bezier(.18,.68,.35,1)'});
 }
-function render(){renderNav();let h=(page==='Dashboard'||page==='Find Your Sensitivity'||page==='Aim Training')?'':`<div class="page-heading"><div><span class="page-kicker">VALORANT // SENS LAB</span><h1>${page}</h1><p>${page==='Warm-up'?'Gridshot 3 Targets · เตรียมความพร้อมก่อนเริ่มฝึก':page==='Progress & History'?'ดูผลทดสอบ วิเคราะห์การเล็ง และติดตามความก้าวหน้า':page==='Settings'?'ตั้งค่าเมาส์ Sensitivity และมุมมองสนามฝึก':'ปรับแต่งการฝึกให้ตรงกับคุณ'}</p></div><span class="page-heading-mark">✦ BUILD 01.35</span></div>`;if(page==='Dashboard'){
+function render(){renderNav();let h=(page==='Dashboard'||page==='Find Your Sensitivity'||page==='Aim Training')?'':`<div class="page-heading"><div><span class="page-kicker">VALORANT // SENS LAB</span><h1>${page}</h1><p>${page==='Warm-up'?'Gridshot 3 Targets · เตรียมความพร้อมก่อนเริ่มฝึก':page==='Progress & History'?'ดูผลทดสอบ วิเคราะห์การเล็ง และติดตามความก้าวหน้า':page==='Settings'?'ตั้งค่าเมาส์ Sensitivity และมุมมองสนามฝึก':'ปรับแต่งการฝึกให้ตรงกับคุณ'}</p></div><span class="page-heading-mark">✦ BUILD 01.36</span></div>`;if(page==='Dashboard'){
  h+=`<section class="home-hero">
   <div class="hero-copy"><span class="hero-kicker">AIM TRAINING &amp; SENSITIVITY ANALYSIS FOR VALORANT</span>
    <h1>VALORANT<br><span>SENS LAB</span></h1>
