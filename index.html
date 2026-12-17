@@ -74,7 +74,7 @@
 .background-preview.immersive::before{box-shadow:0 0 0 6px #1a243044}
 .background-preview.competitive{background:linear-gradient(#1b2531 0 24%,#293443 25% 76%,#202c39 77%)}
 @media(max-width:1000px){.background-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style><aside><h3><span class="accent">◉</span> VALORANT<br>SENS LAB <small>V2</small></h3><small>PLAYABLE BUILD 01.20</small><nav id="nav"></nav><p class="muted">Guest · Local data</p></aside><main><div class="top"><small>TRAINING / <span id="crumb">Dashboard</span></small><small>● OFFLINE READY</small></div><div id="page"></div></main><div id="arena"><canvas id="cv"></canvas><div id="cross"></div><div id="hud"></div><div id="overlay"></div></div><script>
+</style><aside><h3><span class="accent">◉</span> VALORANT<br>SENS LAB <small>V2</small></h3><small>PLAYABLE BUILD 01.21</small><nav id="nav"></nav><p class="muted">Guest · Local data</p></aside><main><div class="top"><small>TRAINING / <span id="crumb">Dashboard</span></small><small>● OFFLINE READY</small></div><div id="page"></div></main><div id="arena"><canvas id="cv"></canvas><div id="cross"></div><div id="hud"></div><div id="overlay"></div></div><script>
 'use strict';const $=id=>document.getElementById(id), load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};let settings={dpi:800,sens:.32,fov:103,color:'#ff4655',cross:'#63ffb0',length:6,gap:4,thickness:2,volume:.25,hitFx:1,soundFx:1,trainingBackground:'auto',calibration:1,dot:0,outline:1,opacity:1,lines:1,...load('vsl-settings',{})},history=load('vsl-history',[]),page='Dashboard';const names=['Dashboard','Find Your Sensitivity','Aim Training','Valorant Training','Crosshair Studio','Progress & History','Settings'];const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const cm=()=>914.4/(settings.dpi*settings.sens*.07);function rangeHeroArt(){
 return `<svg class="hero-range-art" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Original futuristic tactical FPS training range illustration">
 <defs>
@@ -483,7 +483,7 @@ function hit(){
  let best=-1,depth=Infinity;
  targets.forEach((t,i)=>{
   const q=camera(pos(t));
-  if(q.z>0&&q.x*q.x+q.y*q.y<=t.r*t.r&&q.z<depth){best=i;depth=q.z}
+  if((!isFlick||t.flickRole===(atCenter?'center':'side'))&&q.z>0&&q.x*q.x+q.y*q.y<=t.r*t.r&&q.z<depth){best=i;depth=q.z}
  });
  if(best>=0){
   run.missStreak=0;addHitEffect(targets[best]);run.hits++;
@@ -491,14 +491,16 @@ function hit(){
    if(atCenter){
     run.flickCenterHits++;
     run.flickStage='side';
-    targets=[flickSideTarget(run.random)];
+    // Keep the center as a visible, inactive reference while the side target is live.
+    targets=[targets.find(t=>t.flickRole==='center')||flickCenterTarget(),flickSideTarget(run.random)];
    }else{
     run.flickSideHits++;
     run.flickCycles++;
     // Acquisition measures the actual side flick, not the easy center shot.
     run.times.push(performance.now()-run.spawn);
     run.flickStage='center';
-    targets=[flickCenterTarget()];
+    // Restore the same center anchor; only the side target disappears.
+    targets=targets.filter(t=>t.flickRole==='center');
    }
   }else{
    run.times.push(performance.now()-run.spawn);
@@ -524,7 +526,7 @@ function targetInView(target){
 function recoverOffscreenTargets(now,dt){
  if(!run||run.mode==='Calibration'||!targets.length)return false;
  // Flick must preserve the fixed center and peripheral targets, not teleport them.
- if(run.mode==='Flick'){const missing=targets.some(t=>!targetInView(t));if(missing)run.offscreenSeconds+=Math.max(0,dt||0);return missing}
+ if(run.mode==='Flick'){const active=targets.find(t=>t.flickRole===run.flickStage);const missing=active?!targetInView(active):true;if(missing)run.offscreenSeconds+=Math.max(0,dt||0);return missing}
  // Avoid repeated random sampling when the camera points away from the only
  // permitted (front) hemisphere and no on-screen location can be valid.
  const signedYaw=Math.atan2(Math.sin(yaw),Math.cos(yaw));
@@ -602,7 +604,47 @@ function drawArenaBackground(){
  }
  ctx.fillStyle=backdropCache.vignette;ctx.fillRect(0,0,w,h);
 }
-function frame(now){if(!run)return;const elapsed=run.last?Math.max(0,(now-run.last)/1000):0;let dt=Math.min(.1,elapsed);run.last=now;if(run.locked&&run.phase==='playing'&&elapsed>.25){run.frameStalls++;run.stallMs+=Math.max(0,(elapsed-.1)*1000)}if(run.started&&now-run.wall>=(run.limit||180)*1000){finish(true);return}if(run.locked){if(run.phase==="countdown"){if(now>=run.countdownUntil){run.phase="playing";if(run.active===0)resetTargets();$("overlay").style.display="none";dt=0}else showCountdown(Math.ceil((run.countdownUntil-now)/1000))}else if(run.phase==="playing"){run.active+=dt;const targetOutside=recoverOffscreenTargets(now,dt);if(run.mode==='Tracking'&&!targetOutside){let q=camera(pos(targets[0]));run.trackSum+=Math.atan2(Math.hypot(q.x,q.y),q.z)**2*dt;run.trackN+=dt;if(q.z>0&&Math.hypot(q.x,q.y)<=targets[0].r)run.onTarget+=dt}if(run.mode!=='Calibration'&&run.active>=(run.duration||(run.duel?25:60))){if(run.duel){run.results.push(snapshotRound(run));if(++run.round===run.values.length){finish(false);return}if(run.plan)run.mode=run.plan[run.round].mode;clearRoundData(run);run.phase="ready";run.locked=false;overlay("จบรอบแล้ว · พร้อมเมื่อไหร่กด NEXT ROUND");if(document.pointerLockElement===cv)document.exitPointerLock()}else{finish(false);return}}}}drawArenaBackground();if(run.phase==="playing")targets.map(t=>project(pos(t))).filter(Boolean).sort((a,b)=>b.z-a.z).forEach(p=>{let g=ctx.createRadialGradient(p.x-p.r*.3,p.y-p.r*.3,0,p.x,p.y,p.r);g.addColorStop(0,'#ffffff');g.addColorStop(.25,settings.color);g.addColorStop(1,'#121823');ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()});drawHitEffects(now);$('hud').textContent=run.mode==='Calibration'?`CALIBRATION | ${run.calibClicks===0?"CLICK TO MARK START": "ROTATION "+Math.abs(run.calibSigned/rad).toFixed(1)+"° · CLICK TO SAVE"} | ${run.calibHint||inputMode} | ESC to pause`: `${run.duel?(run.diagnostic?'SENS '+activeSens().toFixed(3)+' · ':'BLIND ' )+'ROUND '+(run.round+1)+'/'+run.values.length+' · '+run.mode:run.mode}   |   ${run.phase!=='playing'?run.phase.toUpperCase():Math.ceil((run.duration||(run.duel?25:60))-run.active)+'s'}   |   ${run.mode==='Tracking'?'ON TARGET '+(100*run.onTarget/Math.max(.001,run.trackN)).toFixed(1)+'%':'HITS '+run.hits+'/'+run.shots}`+(run.mode==='Flick'?'  |  '+(run.flickStage==='center'?'ยิงเป้ากลาง':'FLICK เป้าด้านข้าง')+' · CYCLES '+run.flickCycles:'')+(run.mode==='Flick'&&Math.cos(yaw)<0?'  |  ↶ หันกลับเข้าด้านหน้าสนาม':'');raf=requestAnimationFrame(frame)}
+
+/* Flick center remains visible as a reference throughout the whole round.
+   An outlined aqua anchor is NOT a clickable target during the side phase.
+   Only the currently active role is used by the unchanged aim collision test. */
+function drawArenaTargets(){
+ const flick=run.mode==='Flick';
+ const visible=targets.map(t=>({t,p:project(pos(t))})).filter(item=>item.p&&item.p.r>0).sort((a,b)=>b.p.z-a.p.z);
+ for(const {t,p} of visible){
+  const center=flick&&t.flickRole==='center';
+  const inactive=center&&run.flickStage==='side';
+  const px=devicePixelRatio||1;
+  ctx.save();
+  if(inactive){
+   // Preserve a clear, always-recognizable home target without making it look active.
+   ctx.fillStyle='rgba(42,109,124,.38)';
+   ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+   ctx.strokeStyle='#63dadd';ctx.lineWidth=2*px;
+   ctx.beginPath();ctx.arc(p.x,p.y,p.r*1.18,0,Math.PI*2);ctx.stroke();
+   ctx.fillStyle='#73e9eb';ctx.beginPath();ctx.arc(p.x,p.y,2.4*px,0,Math.PI*2);ctx.fill();
+  }else{
+   const gradient=ctx.createRadialGradient(p.x-p.r*.3,p.y-p.r*.3,0,p.x,p.y,p.r);
+   gradient.addColorStop(0,'#ffffff');gradient.addColorStop(.25,settings.color);gradient.addColorStop(1,'#121823');
+   ctx.fillStyle=gradient;
+   ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+   if(center){
+    ctx.strokeStyle='#7df9f3';ctx.lineWidth=2*px;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r*1.27,0,Math.PI*2);ctx.stroke();
+   }
+  }
+  if(center){
+   // The label distinguishes the permanent center target from the crosshair dot.
+   ctx.font='700 '+Math.round(12*px)+'px system-ui, sans-serif';
+   ctx.textAlign='center';
+   ctx.textBaseline='bottom';
+   ctx.fillStyle=inactive?'#83d8db':'#e2fdfa';
+   ctx.fillText(inactive?'CENTER · NEXT':'CENTER · HIT',p.x,p.y-p.r*1.65);
+  }
+  ctx.restore();
+ }
+}
+function frame(now){if(!run)return;const elapsed=run.last?Math.max(0,(now-run.last)/1000):0;let dt=Math.min(.1,elapsed);run.last=now;if(run.locked&&run.phase==='playing'&&elapsed>.25){run.frameStalls++;run.stallMs+=Math.max(0,(elapsed-.1)*1000)}if(run.started&&now-run.wall>=(run.limit||180)*1000){finish(true);return}if(run.locked){if(run.phase==="countdown"){if(now>=run.countdownUntil){run.phase="playing";if(run.active===0)resetTargets();$("overlay").style.display="none";dt=0}else showCountdown(Math.ceil((run.countdownUntil-now)/1000))}else if(run.phase==="playing"){run.active+=dt;const targetOutside=recoverOffscreenTargets(now,dt);if(run.mode==='Tracking'&&!targetOutside){let q=camera(pos(targets[0]));run.trackSum+=Math.atan2(Math.hypot(q.x,q.y),q.z)**2*dt;run.trackN+=dt;if(q.z>0&&Math.hypot(q.x,q.y)<=targets[0].r)run.onTarget+=dt}if(run.mode!=='Calibration'&&run.active>=(run.duration||(run.duel?25:60))){if(run.duel){run.results.push(snapshotRound(run));if(++run.round===run.values.length){finish(false);return}if(run.plan)run.mode=run.plan[run.round].mode;clearRoundData(run);run.phase="ready";run.locked=false;overlay("จบรอบแล้ว · พร้อมเมื่อไหร่กด NEXT ROUND");if(document.pointerLockElement===cv)document.exitPointerLock()}else{finish(false);return}}}}drawArenaBackground();if(run.phase==="playing")drawArenaTargets();drawHitEffects(now);$('hud').textContent=run.mode==='Calibration'?`CALIBRATION | ${run.calibClicks===0?"CLICK TO MARK START": "ROTATION "+Math.abs(run.calibSigned/rad).toFixed(1)+"° · CLICK TO SAVE"} | ${run.calibHint||inputMode} | ESC to pause`: `${run.duel?(run.diagnostic?'SENS '+activeSens().toFixed(3)+' · ':'BLIND ' )+'ROUND '+(run.round+1)+'/'+run.values.length+' · '+run.mode:run.mode}   |   ${run.phase!=='playing'?run.phase.toUpperCase():Math.ceil((run.duration||(run.duel?25:60))-run.active)+'s'}   |   ${run.mode==='Tracking'?'ON TARGET '+(100*run.onTarget/Math.max(.001,run.trackN)).toFixed(1)+'%':'HITS '+run.hits+'/'+run.shots}`+(run.mode==='Flick'?'  |  '+(run.flickStage==='center'?'ยิงเป้ากลาง':'FLICK เป้าด้านข้าง')+' · CYCLES '+run.flickCycles:'')+(run.mode==='Flick'&&Math.cos(yaw)<0?'  |  ↶ หันกลับเข้าด้านหน้าสนาม':'');raf=requestAnimationFrame(frame)}
 function scoreSensRound(row){
  if(!row||row.complete===false||!(row.seconds>=14)||(row.frameStalls||0)>=2||(row.stallMs||0)>=300||(row.repositions||0)>2||(row.offscreenSeconds||0)>1.4)return null;
  if(row.mode==='Tracking'){
