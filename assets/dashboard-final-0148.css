@@ -291,3 +291,60 @@ body:has(#page .cin-dashboard) #site-header .brand-words small{font-size:14px!im
  #page .cin-dashboard .cin-feature,
  #page .cin-dashboard .cin-feature-art img{transition:none!important;transform:none!important}
 }
+/* QA follow-up: 1100px progress metrics were escaping a fixed-height box.
+   Wrap the chart and metric group into two accessible rows instead. */
+@media(min-width:1100px) and (max-width:1240px){
+ #page .cin-dashboard .cin-progress{
+  height:auto!important;min-height:210px!important;
+  flex-wrap:wrap!important;row-gap:7px!important;
+  padding:14px 17px!important;
+ }
+ #page .cin-dashboard .cin-progress-intro{
+  flex:0 0 175px!important;
+ }
+ #page .cin-dashboard .cin-history-chart{
+  flex:1 1 300px!important;min-width:300px!important;
+  height:91px!important;
+ }
+ #page .cin-dashboard .cin-metrics{
+  flex:1 1 480px!important;min-width:0!important;
+ }
+ #page .cin-dashboard .cin-history-button{
+  flex:0 0 auto!important;margin-left:auto!important;
+ }
+}
+/* Tablet (631–800px) uses a full-width mobile navigation bar. Keeping a
+   76px side rail there produced a squeezed, 189px-tall header. */
+@media(min-width:631px) and (max-width:800px){
+ body:has(#page .cin-dashboard) #site-header{
+  position:sticky!important;inset:0!important;
+  width:100%!important;max-width:100%!important;
+  height:auto!important;min-height:0!important;
+ }
+ body:has(#page .cin-dashboard) #site-header:before,
+ body:has(#page .cin-dashboard) #site-header:after{
+  display:none!important;
+ }
+ body:not(.arena-running):has(#page .cin-dashboard)>main{
+  margin-left:0!important;width:100%!important;
+ }
+ #page .cin-dashboard .cin-hero{
+  height:420px!important;min-height:420px!important;
+  margin-left:-12px!important;margin-right:-12px!important;
+ }
+ #page .cin-dashboard .cin-sens-panel{
+  flex-basis:245px!important;min-width:245px!important;
+ }
+ #page .cin-dashboard .cin-feature-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ }
+}
+/* Smaller portrait composition on narrow phones: reserve copy and panel
+   space; never magnify Reyna's face to fit the full 575px hero height. */
+@media(max-width:630px){
+ #page .cin-dashboard .cin-hero{
+  background-color:#130815!important;
+  background-size:auto 440px!important;
+  background-position:64% 48%!important;
+ }
+}
