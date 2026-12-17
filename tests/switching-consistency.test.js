@@ -10,6 +10,7 @@ function part(a,b){const i=js.indexOf(a),j=js.indexOf(b,i);assert.ok(i>=0&&j>i,a
 const geometry=part('function screenWorld(','function calinfo()')+
  part('function camera(p){',"document.addEventListener('keydown'");
 const holding=part('const SWITCH_HOLD_SECONDS=','function hit(){');
+const snapshot=part('function snapshotRound(r,complete=true){','function roomQuad(');
 function makeRound(duel){
  const s={Math,performance:{now:()=>3000},rad:Math.PI/180,
   cv:{width:1920,height:1080},yaw:0,pitch:0,
@@ -22,7 +23,7 @@ function makeRound(duel){
    switchKills:0,switchEngagements:0,switchHoldTime:0,
    trackN:0,trackSum:0,onTarget:0,frameStalls:0,stallMs:0,
    repositions:0,offscreenSeconds:0}}
- vm.createContext(s);vm.runInContext(geometry+holding,s);
+ vm.createContext(s);vm.runInContext(geometry+holding+snapshot,s);
  s.resetTargets();
  s.face=t=>{s.yaw=Math.atan2(t.x,t.z);s.pitch=Math.atan2(t.y,Math.hypot(t.x,t.z))};
  return s;
@@ -79,7 +80,7 @@ test('Switching input only uses the hold mechanic while other drills retain clic
  assert.match(js,/document\.addEventListener\('mouseup'/);
  assert.match(js,/run\.holding=false/);
  assert.match(js,/if\(run\.mode==='Switching'\)t\.hp=1/);
- assert.match(js,/if\(run\.mode==='Gridshot'\?'SCORE '/);
+ assert.ok(js.includes("run.mode==='Gridshot'?'SCORE '+run.score"),'Gridshot scoring is unchanged');
  assert.match(js,/run\.mode==='Flick'/);
  assert.match(js,/run\.mode==='Tracking'/);
 });
