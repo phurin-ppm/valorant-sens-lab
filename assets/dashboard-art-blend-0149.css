@@ -104,3 +104,29 @@
 @media(prefers-reduced-motion:reduce){
  #page .cin-dashboard .cin-feature-art img{transition:none!important}
 }
+
+/* Ratio-safe exceptions: do not squeeze the cinematic character into a
+   tablet or portrait-phone canvas just to fill every pixel. */
+@media (min-width:631px) and (max-width:1099px){
+ #page .cin-dashboard .cin-hero{
+  background-size:auto 100%!important;
+  background-position:53% center!important;
+ }
+}
+@media (min-width:631px) and (max-width:800px){
+ #page .cin-dashboard .cin-feature:nth-child(3) .cin-feature-art{
+  height:auto!important;
+  aspect-ratio:436 / 220!important;
+  align-self:center!important;
+ }
+ #page .cin-dashboard .cin-feature:nth-child(3) .cin-feature-content{
+  margin-top:0!important;
+  background:linear-gradient(90deg,#130813,#100810)!important;
+ }
+}
+@media (max-width:630px){
+ #page .cin-dashboard .cin-hero{
+  background-size:auto 440px!important;
+  background-position:64% 48%!important;
+ }
+}
