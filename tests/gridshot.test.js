@@ -76,6 +76,7 @@ test('Gridshot summary records points and best combo for History and Progress',(
  s.page='Aim Training';s.go=next=>{s.page=next};
  let saved=null;s.save=(key,data)=>{saved={key,data}};
  vm.runInContext(finish,s);
+ vm.runInContext('finish(false)',s);
  assert.equal(s.history.length,1);
  assert.equal(s.history[0].score,100);
  assert.equal(s.history[0].bestCombo,1);
