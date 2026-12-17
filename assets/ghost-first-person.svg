@@ -1,97 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 510" role="img" aria-label="Original stylized suppressed sidearm held in first-person perspective">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 620" role="img" aria-label="Original Ghost-style first-person silenced sidearm held in a gloved hand">
 <defs>
-<linearGradient id="gun" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8592aa"/><stop offset=".17" stop-color="#3c4a63"/><stop offset=".55" stop-color="#222e45"/><stop offset="1" stop-color="#101a2c"/></linearGradient>
-<linearGradient id="slide" x1=".18" y1="0" x2=".77" y2="1"><stop stop-color="#b4bfd5"/><stop offset=".2" stop-color="#617087"/><stop offset=".56" stop-color="#37445c"/><stop offset="1" stop-color="#172339"/></linearGradient>
-<linearGradient id="suppress" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8795ad"/><stop offset=".25" stop-color="#4b5b72"/><stop offset=".78" stop-color="#1b2a3e"/><stop offset="1" stop-color="#10192c"/></linearGradient>
-<linearGradient id="hand" x1=".15" y1="0" x2=".9" y2="1"><stop stop-color="#75809e"/><stop offset=".28" stop-color="#364259"/><stop offset=".7" stop-color="#1a2539"/><stop offset="1" stop-color="#101728"/></linearGradient>
-<linearGradient id="sleeve" x1=".15" y1="0" x2=".9" y2="1"><stop stop-color="#5c6e8f"/><stop offset=".33" stop-color="#313e5a"/><stop offset=".73" stop-color="#1b2943"/><stop offset="1" stop-color="#0d182b"/></linearGradient>
-<linearGradient id="glass"><stop stop-color="#86cfff"/><stop offset="1" stop-color="#9c84ff"/></linearGradient>
-<filter id="drop" x="-35%" y="-35%" width="180%" height="180%"><feGaussianBlur stdDeviation="10"/></filter>
+<linearGradient id="barrel" x2=".7" y2="1"><stop stop-color="#9fb2ca"/><stop offset=".24" stop-color="#536881"/><stop offset=".75" stop-color="#253850"/><stop offset="1" stop-color="#0c1628"/></linearGradient>
+<linearGradient id="metal" x2=".82" y2="1"><stop stop-color="#c0cada"/><stop offset=".2" stop-color="#69809a"/><stop offset=".5" stop-color="#394c65"/><stop offset="1" stop-color="#111d31"/></linearGradient>
+<linearGradient id="top" x2=".9" y2="1"><stop stop-color="#dce3ee"/><stop offset=".5" stop-color="#8e9db2"/><stop offset="1" stop-color="#344966"/></linearGradient>
+<linearGradient id="grip" x2="1" y2="1"><stop stop-color="#596d87"/><stop offset=".5" stop-color="#293a52"/><stop offset="1" stop-color="#0b192a"/></linearGradient>
+<linearGradient id="glove" x2=".9" y2="1"><stop stop-color="#9aa5b9"/><stop offset=".24" stop-color="#626f8b"/><stop offset=".65" stop-color="#35435c"/><stop offset="1" stop-color="#172239"/></linearGradient>
+<linearGradient id="sleeve" x2=".83" y2="1"><stop stop-color="#72829e"/><stop offset=".34" stop-color="#3a4c68"/><stop offset="1" stop-color="#142037"/></linearGradient>
+<linearGradient id="accent"><stop stop-color="#81eaff"/><stop offset=".6" stop-color="#8f94ff"/><stop offset="1" stop-color="#c7a1ff"/></linearGradient>
 </defs>
-<g transform="rotate(5.5 560 248)">
-<g opacity=".34" transform="translate(10 20)"><path d="M112 128 335 156 545 177 569 218 476 247 432 365 535 480 742 480 662 313 602 268 589 198 521 155 341 121Z" fill="#030815" filter="url(#drop)"/></g>
-<!-- long quiet suppressor pointing toward center-left -->
-<path d="M96 140 329 157 324 199 94 180Z" fill="url(#suppress)" stroke="#0a1221" stroke-width="5"/>
-<path d="M101 142 327 158 318 164 102 152Z" fill="#bdc6d7" opacity=".45"/>
-<path d="M102 167 319 186 318 195 101 177Z" fill="#0b1424" opacity=".68"/>
-<path d="M95 140 109 141 108 181 94 180Z" fill="#121a2b" stroke="#697890" stroke-width="2"/>
-<path d="M130 144 133 181M142 145 146 181M155 147 159 181" stroke="#c5c9d4" opacity=".22" stroke-width="2"/>
-<path d="M315 155 339 157 336 200 314 199Z" fill="#192639" stroke="#7787a2" stroke-width="2"/>
-<!-- slide body perspective -->
-<path d="M335 139 518 154 578 188 567 242 346 226 334 204Z" fill="url(#gun)" stroke="#0b1423" stroke-width="6" stroke-linejoin="round"/>
-<path d="M335 139 511 152 564 175 347 160Z" fill="url(#slide)" stroke="#c2c8d7" stroke-opacity=".44" stroke-width="2"/>
-<path d="M347 162 560 179 561 202 348 185Z" fill="#5b6781" opacity=".72"/>
-<path d="M349 185 561 201 559 217 350 207Z" fill="#293850"/>
-<path d="M347 211 562 228 546 243 357 229Z" fill="#121d30"/>
-<path d="M352 165 357 213M363 165 368 214M376 166 380 214" stroke="#9aabc4" stroke-opacity=".48" stroke-width="2.4"/>
-<path d="M505 170 554 182 572 193 561 202 503 189Z" fill="#18263e" stroke="#8e9ab4" stroke-opacity=".55"/>
-<path d="M414 179 462 185 461 196 415 190Z" fill="#0c172a"/>
-<path d="M422 184 452 188" stroke="url(#glass)" stroke-width="2.2"/>
-<!-- frame and trigger -->
-<path d="M373 226 530 242 525 279 465 281 426 264 386 257Z" fill="url(#gun)" stroke="#131d2e" stroke-width="5"/>
-<path d="M426 262Q440 313 472 317L482 302Q457 290 456 273Z" fill="#131f31" stroke="#65728a" stroke-opacity=".7" stroke-width="5"/>
-<path d="M434 269 449 281 451 301" stroke="#8d9db5" stroke-width="3" fill="none"/>
-<!-- distinctive canted pistol handle -->
-<path d="M463 265 529 276 553 341 526 387 472 361 444 306Z" fill="url(#gun)" stroke="#0d1728" stroke-width="6"/>
-<path d="M474 289 513 296 534 342 513 369 482 352Z" fill="#18243a" stroke="#8794ad" stroke-opacity=".33" stroke-width="2"/>
-<g stroke="#8391aa" stroke-opacity=".3" stroke-width="2">
-<path d="M481 300 514 314M485 310 517 324M488 321 520 334M492 334 523 346M501 348 517 353"/>
-</g>
-<path d="M484 361 522 378 529 392 476 377Z" fill="#121c2f"/>
-<!-- back sight -->
-<path d="M515 150 529 150 535 164 518 164Z" fill="#0c1629"/>
-<path d="M517 152 526 152" stroke="#a1b4d2" stroke-width="3"/>
-<!-- gloved fingers wrap around handle -->
-<path d="M538 286Q568 286 580 311L591 342Q588 361 574 357L550 326 534 319Z" fill="url(#hand)" stroke="#101b2c" stroke-width="6"/>
-<path d="M523 304Q560 306 576 337L590 356Q585 373 572 370L545 341 524 331Z" fill="url(#hand)" stroke="#172136" stroke-width="5"/>
-<path d="M509 324Q545 331 559 359L569 372Q564 389 545 384L511 352Z" fill="url(#hand)" stroke="#141f32" stroke-width="5"/>
-<!-- thumb on rear pistol frame -->
-<path d="M451 286Q426 283 420 299Q415 319 438 336L475 345 485 331 470 305Z" fill="url(#hand)" stroke="#162033" stroke-width="6"/>
-<path d="M427 308Q443 322 467 327" stroke="#99a5bc" stroke-opacity=".55" stroke-width="3" fill="none"/>
-<!-- palm -->
-<path d="M503 335 562 361 616 402 591 479H471L451 428 468 373Z" fill="url(#hand)" stroke="#0e182a" stroke-width="6"/>
-<path d="M483 374 546 394 563 429 534 444 484 418Z" fill="#25334c" opacity=".8"/>
-<path d="M480 391 533 416" stroke="#8191ad" opacity=".27" stroke-width="3"/>
-<!-- wrist + tactical sleeve -->
-<path d="M477 417 586 417 655 480H456Z" fill="url(#sleeve)" stroke="#17233a" stroke-width="5"/>
-<path d="M470 423 588 435 598 450 468 441Z" fill="#71809f" opacity=".4"/>
-<path d="M467 450 598 464" stroke="#96a6c5" stroke-opacity=".23" stroke-width="4"/>
-<path d="M592 442 660 480h-80Z" fill="#18243e"/>
-<path d="M484 434 510 438 507 445 482 442Z" fill="url(#glass)" opacity=".75"/>
-<!-- subtle reflected violet rim lighting -->
-<path d="M96 143 324 159M348 142 506 154M563 187 561 217" stroke="#b6b1ff" stroke-opacity=".33" stroke-width="2.3" fill="none"/>
-
-<!-- Perspective details: muzzle, upper slide and real right-handed glove grip. -->
-<g opacity=".92">
- <path d="M94 142 103 143 104 176 93 176Z" fill="#0b1322" stroke="#bfccdf" stroke-opacity=".55" stroke-width="2"/>
- <path d="M99 146 100 173" stroke="#a6b4cb" stroke-width="1.8"/>
- <path d="M336 148 346 145 352 155 337 164Z" fill="#adbbd4" opacity=".5"/>
- <path d="M376 152 492 160 517 167 389 160Z" fill="#c5ccdb" opacity=".23"/>
- <path d="M397 192 422 195" stroke="#98a4ca" stroke-opacity=".4" stroke-width="3"/>
- <path d="M519 181 551 187 549 193 521 188Z" fill="#111c2e"/>
- <path d="M543 191 561 194" stroke="#c3b9ff" stroke-width="1.6" opacity=".7"/>
- <path d="M463 237 499 240 493 253 461 249Z" fill="#121d2c" stroke="#8c9cbc" stroke-opacity=".36" stroke-width="2"/>
-</g>
-<!-- index finger rests along trigger guard; articulated fingers and knuckles -->
-<path d="M452 287 C463 279 482 282 489 293L498 314 489 326 478 320 470 302Z"
- fill="url(#hand)" stroke="#182437" stroke-width="5"/>
-<path d="M459 289C469 293 476 299 480 310" stroke="#a8b3ce" stroke-opacity=".43" stroke-width="2" fill="none"/>
-<path d="M533 293C554 298 570 314 578 338" stroke="#bdc7d9" stroke-opacity=".25" stroke-width="3" fill="none"/>
-<path d="M522 316C545 322 558 335 567 357" stroke="#aebbd4" stroke-opacity=".21" stroke-width="3" fill="none"/>
-<path d="M507 339C532 343 544 355 554 375" stroke="#8da0bd" stroke-opacity=".24" stroke-width="3" fill="none"/>
-<g stroke="#131e32" stroke-width="2.5" opacity=".85">
- <path d="M546 319 571 330M533 340 557 349M516 356 540 365"/>
-</g>
-<!-- extended cuff and lower arm remain visible at the edge of the viewport -->
-<path d="M553 414 621 416 712 482 763 506 659 506 593 467 550 460Z"
- fill="url(#sleeve)" stroke="#121a2d" stroke-width="7"/>
-<path d="M567 432 625 438 662 462 574 449Z" fill="#7484a8" opacity=".35"/>
-<path d="M632 443 740 505" stroke="#b1c0dd" stroke-opacity=".15" stroke-width="4"/>
-<path d="M566 444 620 452" stroke="#9e8aff" stroke-opacity=".58" stroke-width="3"/>
-<path d="M590 456 617 460 615 469 588 466Z" fill="#a391ed" opacity=".55"/>
-<path d="M535 383 562 405 555 432 525 407Z" fill="#25334f" opacity=".94"/>
-<!-- tiny violet highlights give visual identity without pretending to be a game asset -->
-<path d="M331 144 509 156" stroke="#c5b2ff" opacity=".42" stroke-width="2.4"/>
-<path d="M483 376 522 391" stroke="#c6a8ff" opacity=".3" stroke-width="2"/>
-</g>
+<!-- Perspective: the suppressed muzzle is smaller than the receiver, the firing hand leads naturally to the sleeve. -->
+<!-- Tapered forward suppressor, visually shortened for the Aimlabs-like compact first-person pose -->
+<path d="M191 206 210 197 285 250 303 286 282 314 198 252Z" fill="url(#barrel)" stroke="#0c1728" stroke-width="5" stroke-linejoin="round"/>
+<path d="M198 204 212 201 284 253 290 264 213 219Z" fill="#d3dfeb" opacity=".42"/>
+<path d="M198 239 283 300 294 290 285 314 198 252Z" fill="#0a1425" opacity=".67"/>
+<path d="M190 207 199 201 207 204 208 250 198 256 189 246Z" fill="#2b3950" stroke="#8b9eb7" stroke-width="2.5"/>
+<ellipse cx="195" cy="229" rx="10" ry="22" transform="rotate(-8 195 229)" fill="#131e30" stroke="#a4b9d0" stroke-width="3"/>
+<ellipse cx="193" cy="229" rx="5" ry="13" fill="#070d17"/>
+<path d="M228 216 225 268M237 222 235 272" stroke="#b3bfce" stroke-opacity=".23" stroke-width="2"/>
+<path d="M277 251 303 260 318 294 294 316 280 310Z" fill="#1c2a3f" stroke="#8294aa" stroke-width="2.7"/>
+<!-- Foreshortened polygonal slide; barrel vanishes under the front of the receiver -->
+<path d="M290 245 348 247 416 281 442 322 433 367 331 343 282 308Z" fill="url(#metal)" stroke="#0d182b" stroke-width="6" stroke-linejoin="round"/>
+<path d="M292 246 349 244 406 269 420 286 326 279Z" fill="url(#top)" stroke="#c2cede" stroke-opacity=".45" stroke-width="2"/>
+<path d="M312 284 420 311 428 340 328 321 298 306Z" fill="#344862" opacity=".86"/>
+<path d="M326 323 435 348 425 364 327 345 297 326Z" fill="#111e31"/>
+<path d="M319 289 329 338M337 294 345 341M354 300 362 345" stroke="#bbcadb" stroke-opacity=".53" stroke-width="3.2"/>
+<path d="M340 267 401 288" stroke="#e1eaf4" stroke-opacity=".25" stroke-width="3.5"/>
+<path d="M368 303 405 314 408 326 367 316Z" fill="#0a192a"/>
+<path d="M374 307 399 313" stroke="url(#accent)" stroke-width="3"/>
+<path d="M409 289 421 286 435 312 420 312Z" fill="#1b2a40" stroke="#91a5bc" stroke-width="2"/>
+<path d="M414 292 427 303" stroke="#d4e2f3" opacity=".7" stroke-width="2"/>
+<!-- Pistol frame, trigger guard and grip -->
+<path d="M316 345 426 368 435 393 388 406 345 390 316 367Z" fill="url(#metal)" stroke="#121d2c" stroke-width="5"/>
+<path d="M354 382Q353 430 385 440L403 419Q381 416 378 390" fill="none" stroke="#101b2e" stroke-width="11"/>
+<path d="M358 387Q357 419 383 426" fill="none" stroke="#8298b2" stroke-opacity=".68" stroke-width="2.7"/>
+<path d="M382 392 433 390 456 471 428 510 373 474 361 421Z" fill="url(#grip)" stroke="#0f192c" stroke-width="6"/>
+<path d="M392 415 420 411 444 466 426 493 384 466Z" fill="#26364e" stroke="#8196b2" stroke-opacity=".38" stroke-width="2"/>
+<path d="M390 426 425 440M395 442 430 454M401 455 433 468M408 468 435 481" stroke="#b1bed3" opacity=".23" stroke-width="2"/>
+<path d="M369 473 431 505 431 516 364 484Z" fill="#101929"/>
+<!-- Articulated gloved trigger finger along the guard -->
+<path d="M403 383Q421 382 433 393L448 415Q448 432 435 435L421 419 391 408Z" fill="url(#glove)" stroke="#18263d" stroke-width="5.8"/>
+<path d="M411 389 429 403 434 415" stroke="#b7c6d9" opacity=".39" stroke-width="2.4" fill="none"/>
+<!-- Three glove fingers and anatomical thumb wrap the grip -->
+<path d="M438 411Q457 405 473 426L489 452Q485 467 471 466L444 447 425 433Z" fill="url(#glove)" stroke="#131d32" stroke-width="5"/>
+<path d="M431 437Q456 432 476 453L487 473Q484 488 468 487L429 461 418 448Z" fill="url(#glove)" stroke="#141f35" stroke-width="5"/>
+<path d="M419 460Q445 454 460 473L471 490Q469 505 453 501L420 485 401 470Z" fill="url(#glove)" stroke="#152037" stroke-width="5"/>
+<path d="M371 383Q350 377 347 397Q346 413 370 430L396 429 406 415 383 395Z" fill="url(#glove)" stroke="#18273c" stroke-width="5"/>
+<path d="M355 398Q374 416 391 413" fill="none" stroke="#b9c7da" stroke-opacity=".44" stroke-width="2.6"/>
+<path d="M447 423 462 438M437 449 458 465M427 471 449 485" stroke="#b9c5db" stroke-opacity=".26" stroke-width="2.2"/>
+<!-- palm, wrist and glove cuff -->
+<path d="M393 463Q436 457 469 488L497 525 470 574 392 553 364 498Z" fill="url(#glove)" stroke="#121d34" stroke-width="6"/>
+<path d="M396 487 450 487 470 512 454 534 400 520Z" fill="#43536d" opacity=".7"/>
+<path d="M395 509 453 530" stroke="#c0cce0" opacity=".26" stroke-width="3"/>
+<path d="M377 523 471 551 459 575 376 543Z" fill="#25334d" stroke="#0c182b" stroke-width="3"/>
+<path d="M405 545 444 557 436 565 403 552Z" fill="url(#accent)" opacity=".66"/>
+<!-- forearm attached to the cuff; cropped into the lower-right of the viewport -->
+<path d="M382 549 476 552 530 605 550 670 391 670 358 599Z" fill="url(#sleeve)" stroke="#111d31" stroke-width="6.5"/>
+<path d="M377 562 470 570 496 593 373 582Z" fill="#94a4c0" opacity=".33"/>
+<path d="M369 588 496 601" stroke="#b4c7dc" opacity=".2" stroke-width="3"/>
+<path d="M379 611 529 637" stroke="#101b2d" opacity=".75" stroke-width="9"/>
+<path d="M412 571 454 582 450 590 409 579Z" fill="#1a263a" stroke="#a8bcd2" stroke-width="1.7"/>
 </svg>
