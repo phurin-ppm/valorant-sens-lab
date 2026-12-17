@@ -1,5 +1,16 @@
 # Changelog
 
+## Build 01.17 — FOV-safe targets and a bounded 3D training lane (2026-12-17)
+
+- Replace world-angle target spawning with inverse-camera projection into the current viewport. Target circles (including their visible radius) initially spawn inside roughly 78% of horizontal and 70% of vertical screen half-extent, accounting for actual configured horizontal FOV, canvas aspect ratio, distance and target size.
+- Tracking target movement remains in the same safe angular sector relative to its original spawn view. Normal camera movement is still free; turning away can naturally take a world-fixed target offscreen.
+- Recenter newly spawned targets around the current camera direction; space out initial Target Switching targets so they do not overlap. Ensure canvas resize occurs before initial spawn projection.
+- Replace the unbounded flat background with a neutral, low-contrast 3D training enclosure: far wall, side walls, ceiling and floor. Keep targets red/purple/yellow/cyan legible without bright red background clutter.
+- Settings background presets: Auto, Competitive, Range, Immersive. Auto uses Competitive for Sens Finder/Calibration and Range for ordinary Aim Training; older Minimal/Standard values remain supported via fallback mapping.
+- No changes to yaw, sensitivity scaling, shooting collision checks or how hits are counted. Room geometry is decorative; it does not block aim shots.
+- Added regression coverage for multiple viewports, FOV values, tracking movement, target separation, and background auto-mapping. On-device gameplay and visual evaluation still needed.
+
+
 ## Build 01.16 — Focused training background (2026-12-17)
 
 - Make Minimal Dark the default arena background: soft dark gradient, subtle vignette and **no perspective grid lines**. Targets and crosshair draw above the backdrop without altering scoring.
