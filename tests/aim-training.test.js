@@ -166,8 +166,9 @@ test('Tracking visibly changes to green only on crosshair contact',()=>{
   save(){},restore(){},beginPath(){},arc(){},fill(){},stroke(){},fillText(){},
   createRadialGradient(){return{addColorStop(offset,color){stops.push(color)}}}
  };
- s.yaw=Math.atan2(target.x,target.z);
- s.pitch=Math.atan2(target.y,Math.hypot(target.x,target.z));
+ const moving=s.pos(target);
+ s.yaw=Math.atan2(moving.x,moving.z);
+ s.pitch=Math.atan2(moving.y,Math.hypot(moving.x,moving.z));
  assert.equal(s.trackingContact(target),true);
  s.drawArenaTargets();
  assert.ok(stops.includes('#45ffad'),'tracking on-target color should be green');
