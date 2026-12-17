@@ -6,7 +6,7 @@ const html=read('index.html'),app=read('assets/cinematic-v2.js'),css=read('asset
 test('01.46 legacy layer remains under reference-locked 01.47 dashboard',()=>{
  assert.match(html,/assets\/dashboard-fidelity-0146\.css\?v=01\.46/);
  assert.match(html,/assets\/cinematic-v2\.js\?v=01\.48/);
- assert.match(html,/brand-build">01\.50<\/span>/);
+ assert.match(html,/brand-build">01\.51<\/span>/);
  assert.ok(html.indexOf('dashboard-fidelity-0146.css')>html.indexOf('dashboard-red-0145.css'));
  assert.ok(html.indexOf('dashboard-reference-0147.css')>html.indexOf('dashboard-fidelity-0146.css'));
  assert.match(html,/dashboard-reference-0147\.css\?v=01\.47/);
