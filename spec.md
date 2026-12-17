@@ -166,3 +166,12 @@ All finder modes use Flick, Micro, Tracking, Switching. Quick 3 candidates x 4 x
 - Settings exposes three saved background styles: Minimal (no grid), Standard (faint horizon/floor), Immersive (very low-opacity perspective grid). This is a cosmetic setting and must not change target size/position, sensitivity, input telemetry, or scoring.
 - Canvas gradients are cached and invalidated on resize or mode change. Any unknown persisted preset defaults to Minimal.
 - Verify visual contrast and frame latency on the user's hardware. Sens movement calibration remains independent from backgrounds.
+
+
+## Build 01.17 — FOV-safe spawning and bounded target range
+- Spawn target centers using viewport-normalized coordinates and inverse camera projection for the current horizontal FOV and aspect ratio. Limit complete target circles at spawn to within approximately 78% horizontal / 70% vertical screen-half extents. Preserve varied target distances and distinct movement/size for Flick, Micro, Tracking and Switching.
+- Tracking is animated within the safe sector relative to the view at which it spawned, independent of current player aim rotation. The camera is NOT forcibly clamped and a player can intentionally turn away from stationary world targets.
+- New hit targets spawn in the current camera's field of view, with initial Switching targets separated. Resize canvas before spawning a session.
+- Display neutral room walls, floor, ceiling, far training bay using camera-projected quads. Environmental shapes are visual only, not physical blockers, and are deliberately low-contrast relative to target colors.
+- Auto background selection: Competitive for Sens Finder / calibration, Range for Aim Training; manual Competitive, Range, Immersive options. Previous Minimal maps to Auto, Standard maps to Range, and legacy Immersive remains recognized.
+- Add automated Node tests for FOV/spawn calculations over multiple window ratios and FOVs. Validate visually on actual desktop hardware before asserting final comfort or performance.
