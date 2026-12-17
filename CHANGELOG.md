@@ -1,5 +1,16 @@
 # Changelog
 
+## Build 01.15 — Input quality and conservative Sens analysis (2026-12-17)
+
+- When pointer lock is lost or the tab is hidden during an active round, discard that incomplete round's counters and require a new Ready/countdown, preserving the session's wall-clock cap.
+- Track severe frame stalls per round and exclude those trials from recommendations; mark incomplete and insufficient sample groups rather than silently scoring them.
+- Reject 360-degree Calibration results with substantial opposite-direction mouse travel; present raw-input mode as requested rather than guaranteed.
+- Use matched mode-and-repeat blocks for candidate scores. Shooting score uses hit rate, hit throughput, and active time; Tracking uses time on target and angular RMS. Normalize candidate scores within the same task and repetition, not across different tasks.
+- Quick Test and Compare 2 Sens remain exploratory only. For Beginner/Advanced, a provisional candidate requires two repeats, all four skills, valid trial samples, consistent advantage over the current setting in multiple skills/repeats, and separation from the runner-up; otherwise preserve existing sensitivity.
+- Persist the measured candidate comparison and explanatory warnings in Progress & History. Never label normalized scores as confidence percentages.
+- Add dependency-free Node regression tests at `tests/core.test.js` (run `node --test tests/core.test.js`). Analyzer functions checked with synthetic complete, quick, partial, frame-stall, equal-score, and insufficient cases. Full on-device browser parity and real-player statistical validation remain outstanding.
+
+
 ## Build 01.14 — New tactical practice range hero (2026-12-17)
 
 - Replace the repeated large dashboard mouse artwork with an original futuristic tactical FPS practice-range scene inspired by VALORANT's angular architecture and red/black palette (not Riot game assets).
