@@ -1,8 +1,18 @@
 > **Dashboard-only visual QA candidate (2026-12-17, draft PR #6, NOT MERGED).** Branch `fix/dashboard-visual-fidelity-0142` contains `assets/dashboard-0142.css` and `.github/workflows/dashboard-qa.yml`. Automated Node regression checks passed and genuine headless Chrome Dashboard captures were collected at 1100×740, 1440×810 and 1649×820; the second iteration fits the Progress & History section in-frame at 1440×810 and 1649×820. **However the artwork itself is still below the user's cinematic reference. Do NOT call this release complete or merge by default.** Existing 2600×1000 hero ratio ≈2.6:1, while a typical dashboard hero viewport is roughly 3.5–4:1; `background-size: cover` necessarily crops a large vertical portion. Replacing the source with a genuinely high-detail, correctly composed, wide-aspect hero and properly framed card artwork is the remaining visual gate. Do not try to fix missing source detail by multiplying CSS filters or endlessly tweaking `object-position`. The user's explicit instruction is to perfect **Dashboard only** before continuing other pages.
 
-> **Handoff / Continuation (updated 2026-12-17, UI Build 01.43).** Start here when a chat reaches its limit. This file distinguishes the existing implementation from the long-term product specification below. The older V2 requirements remain preserved; they are *not* all implemented.
+> **Handoff / Continuation (updated 2026-12-17, UI Build 01.44).** Start here when a chat reaches its limit. This file distinguishes the existing implementation from the long-term product specification below. The older V2 requirements remain preserved; they are *not* all implemented.
 
 # CURRENT PROJECT HANDOFF — READ FIRST
+
+## Build 01.44 — Find Your Sens matches approved Dashboard (2026-12-17)
+
+- **User feedback:** Dashboard 01.43 is approved as beautiful and clean. The Find Your Sens route looked like a different product because Finder typography was reduced to 8–11px in several controls, while Dashboard uses clear cinematic hierarchy and premium violet glass styling.
+- **Design rule:** Dashboard 01.43 remains the visual source of truth. Keep the same font family (Inter/Segoe UI/Noto Sans Thai), 11px uppercase kicker, 34–45px Finder page heading, ~20px panel headers, ~16px test-mode titles, 13px labels, 16px input values and 15px primary action.
+- **Implemented:** assets/finder-0144.css, loaded after approved Dashboard CSS, scopes all layout changes to Finder. It top-aligns the view to eliminate oversized blank header, balances DPI/Sens controls with the 3 mode cards, adds clear active states and readable Compare, settings and action controls, and keeps the substantive four-step explanation at the bottom. Desktop uses two columns; tablet/mobile stack.
+- **Critical functionality unchanged:** selectFinderMode(), startFinderChoice(), duel(), compareSens(), update('dpi',this), update('sens',this), and the aim engine/telemetry remain untouched. No fake measurements; eDPI is derived from inputs.
+- **QA:** tests/finder-0144.test.js plus .github/workflows/finder-qa.yml generate screenshots from an actual Chromium-loaded copy of the site navigated to Finder at 1649×927, 1366×768 and 1100×740; workflow also checks the unchanged Dashboard. It installs Thai font packages on the CI runner so Thai content renders, not square tofu glyphs. Check CTA visibility and horizontal overflow.
+- **Acceptance:** user should visually inspect actual Finder browser capture and navigation, then decide if this matches approved Dashboard quality. If not, adjust Finder only; do not redesign approved Dashboard. Do not claim success based on unit tests alone.
+
 
 ## Dashboard-only Build 01.43 — original graphics and screenshot acceptance (2026-12-17)
 
