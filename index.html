@@ -1211,7 +1211,7 @@ function drawRangeDetails(mode){
     {x:x+(x<0?.07:-.07),y:3.36,z:z-.48}],accent,null);
   }
  }
- const mark=project({x:0,y:7.55,z:37.3,r:.07});
+ const mark=typeof project==='function'?project({x:0,y:7.55,z:37.3,r:.07}):null;
  if(mark){
   ctx.save();ctx.globalAlpha=.19;
   ctx.fillStyle='#c9c2ff';ctx.textAlign='center';
