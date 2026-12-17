@@ -1,5 +1,15 @@
 # Changelog
 
+## Build 01.25 — Aimlabs-inspired foundational drills and stable targets (2026-12-17)
+
+- Adopt training design patterns from Aimlabs' general Flicking, Precision/Micro, Tracking, and Switching categories while retaining original graphics, names, code and VALORANT SENS LAB branding. No Aimlabs proprietary game assets are copied and the project is not affiliated.
+- Update Aim Training cards with distinct, concise drills: Center Flick (return to fixed center between targets), Micro Precision (small targets inside the permanent forward arena), Smooth Tracking (moving target switches to green when precisely under crosshair), and Static Switching (three simultaneous targets; only the successfully shot target is replaced).
+- Fix Micro/Switching camera-following behavior by eliminating offscreen target relocation. Extend the same world-fixed discipline to Tracking: moving target continues from its existing world anchor, without surprise teleporting when the player turns away. Shots, hits, mouse yaw and calibration remain unchanged.
+- Make green Tracking contact feedback use exactly the same angular sphere-overlap logic as the on-target tracking metric, without needing sound.
+- Expand CI to run ALL Node test files (`node --test tests/*.test.js`), including dedicated Aim Training geometry, persistent targets, Switching hit identity, Tracking visual contact, Flick behavior and Sens analysis. Update obsolete FOV recovery tests to reflect the new fixed-world training contract. Full suite passed in GitHub Actions.
+- Real mouse input feel and rendered browser visuals on the user's PC remain to be validated.
+
+
 ## Build 01.23 — Consistent front-lane boundaries in Aim Training (2026-12-17)
 
 - Explicitly wire Aim Training's four cards through `startAimTraining(mode)` so the standalone 60-second drills follow a clear, testable entry point rather than relying on sensitivity-finder round setup.
