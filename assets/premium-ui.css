@@ -298,9 +298,9 @@ body.arena-running #site-header,body.arena-running main{pointer-events:none}
  filter:drop-shadow(-17px 17px 18px #020817a6) drop-shadow(0 0 7px #7964cd2e);
  will-change:transform}
 #arena #weapon-view.weapon-ghost{width:clamp(470px,53vw,900px);
- right:-4.5vw;bottom:-5vh;transform:rotate(4deg)}
+ right:-4.5vw;bottom:-13vh;transform:rotate(4deg)}
 #arena #weapon-view.weapon-phantom{width:clamp(540px,59vw,980px);
- right:-4.5vw;bottom:-5vh;transform:rotate(3deg)}
+ right:-4.5vw;bottom:-13vh;transform:rotate(3deg)}
 #arena #weapon-view.weapon-recoil{animation:gun-recoil .13s cubic-bezier(.15,.7,.3,1) 1}
 @keyframes gun-recoil{
  0%{transform:translate(0,0) rotate(4deg)}
