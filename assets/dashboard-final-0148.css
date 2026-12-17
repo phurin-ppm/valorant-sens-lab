@@ -348,3 +348,46 @@ body:has(#page .cin-dashboard) #site-header .brand-words small{font-size:14px!im
   background-position:64% 48%!important;
  }
 }
+
+/* Tablet finishing pass: one-row nav, not a three-row stretched menu.
+   Keep the toggle and the "More" menu reachable in every viewport. */
+@media(min-width:631px) and (max-width:800px){
+ body:has(#page .cin-dashboard) #site-header{
+  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+  align-items:center!important;gap:10px!important;min-height:68px!important;
+  padding:10px 14px!important;
+ }
+ body:has(#page .cin-dashboard) #site-header .site-brand{
+  width:auto!important;min-width:145px!important;
+  flex:1 1 auto!important;padding:0!important;margin:0!important;
+ }
+ body:has(#page .cin-dashboard) #site-header .ux-mobile-menu{
+  flex:0 0 100px!important;width:100px!important;
+  min-width:100px!important;max-width:100px!important;
+  margin:0!important;order:1!important;
+ }
+ body:has(#page .cin-dashboard) #site-header .nav-more{
+  flex:0 0 78px!important;width:78px!important;max-width:78px!important;
+  margin:0!important;order:2!important;
+ }
+ body:has(#page .cin-dashboard) #site-header nav{
+  position:absolute!important;top:100%!important;left:0!important;right:0!important;
+  width:100%!important;max-height:60dvh!important;
+  overflow-y:auto!important;padding:10px!important;
+  background:#140912f5!important;border:1px solid #7b293c!important;
+  box-shadow:0 12px 25px #06040dc7!important;
+  z-index:60!important;
+ }
+ #page .cin-dashboard .cin-feature:nth-child(3){
+  display:grid!important;grid-template-columns:55% 45%!important;
+  align-items:center!important;min-height:235px!important;
+ }
+ #page .cin-dashboard .cin-feature:nth-child(3) .cin-feature-art{
+  width:100%!important;height:210px!important;aspect-ratio:auto!important;
+  align-self:stretch!important;
+ }
+ #page .cin-dashboard .cin-feature:nth-child(3) .cin-feature-content{
+  height:auto!important;min-height:0!important;padding:18px 17px!important;
+  background:linear-gradient(90deg,#160a12,#100811)!important;
+ }
+}
