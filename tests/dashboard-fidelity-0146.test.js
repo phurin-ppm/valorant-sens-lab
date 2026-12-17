@@ -24,6 +24,12 @@ test('Dashboard art is separately authored and high resolution, not extracted fr
  const backdrop=fs.readFileSync('assets/dashboard-fortress-hires-0146.webp');
  assert.equal(backdrop.toString('ascii',0,4),'RIFF');
  assert.ok(backdrop.length>100_000,'cinematic map art should be a meaningful separate source');
+ for(const area of ['sens','aim','crosshair']){
+  const scene=fs.readFileSync('assets/dashboard-'+area+'-backdrop-0146.webp');
+  assert.equal(scene.toString('ascii',0,4),'RIFF',area+' independent photo');
+  assert.ok(scene.length>60_000,area+' should not be a low-detail image crop');
+  assert.match(css,new RegExp('dashboard-'+area+'-backdrop-0146\\.webp'));
+ }
  for(const name of artFiles.slice(1))assert.match(app,new RegExp(name.replaceAll('.','\\.')));
  assert.match(app,/dashboard-reyna-portrait-0146\.webp/);
  assert.match(css,/dashboard-fortress-hires-0146\.webp/);
