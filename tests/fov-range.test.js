@@ -203,3 +203,18 @@ test('Tracking positions never cross the physical room as the target oscillates'
   }
  }
 });
+
+test('No random sampling is performed while the player faces behind the fixed arena',()=>{
+ const s=makeArena(),first=seeded(31);s.yaw=0;
+ const target=s.spawn('Flick',first);
+ let count=0;const rng=()=>{count++;return .5};
+ s.run={mode:'Flick',random:rng,repositions:0,offscreenSeconds:0,active:0,spawn:0};
+ s.targets=[target];
+ const begin=js.indexOf('function targetInView(target){');
+ const end=js.indexOf('function clearRoundData(r){',begin);
+ vm.runInContext(js.slice(begin,end),s);
+ s.yaw=Math.PI;s.recoverOffscreenTargets(1000,.016);
+ for(let t=1400;t<=3000;t+=50)s.recoverOffscreenTargets(t,.016);
+ assert.equal(count,0,'do not consume RNG when the camera cannot see the permitted hemisphere');
+ assert.equal(s.run.repositions,0);
+});
