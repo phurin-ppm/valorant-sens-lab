@@ -30,6 +30,12 @@ async function run(){
     return {
      scrollWidth:document.documentElement.scrollWidth,innerWidth,
      hero:rect(hero),heroSize:style(hero).backgroundSize,
+     heroArtworkSize:getComputedStyle(hero,'::before').backgroundSize,
+     heroArtworkMask:getComputedStyle(hero,'::before').maskImage,
+     heroFadeHeight:parseFloat(getComputedStyle(hero,'::after').height),
+     heroBottomBorder:parseFloat(style(hero).borderBottomWidth),
+     grid:rect(document.querySelector('.cin-feature-grid')),
+     pageBackground:style(document.querySelector('.cin-dashboard')).backgroundImage,
      sens:rect(sens),progress:rect(progress),
      cards:cards.map(c=>{
       const art=c.querySelector('.cin-feature-art'),img=art.querySelector('img');
@@ -49,11 +55,16 @@ async function run(){
    });
    assert.deepEqual(errors,[],size.width+'x'+size.height+' console errors');
    assert.equal(data.cards.length,3,'Three clickable feature cards');
+   assert.equal(data.heroBottomBorder,0,'No hard hero/card border');
+   assert.ok(data.heroFadeHeight>=90,'Hero-to-page fade must have real depth');
+   assert.ok(data.pageBackground.includes('gradient'),'Dashboard needs continuous background');
    assert.ok(data.scrollWidth<=data.innerWidth+2,'Horizontal overflow '+JSON.stringify({size,data}));
    if(size.width>=1100){
-    assert.equal(data.heroSize,'auto 100%','Reyna must retain original aspect ratio (no 100% 100% stretching)');
+    assert.ok(data.heroArtworkSize.includes('auto 100%'),'Reyna artwork must keep its source aspect ratio');
+    assert.notEqual(data.heroArtworkMask,'none','Reyna layer needs a gradient fade into the cards');
     assert.ok(data.hero.height>=330,'Desktop hero must not shrink with viewport height');
     assert.ok(data.sens.right<=data.hero.right+2,'Sensitivity panel must remain in hero');
+    assert.ok(data.cards[0].box.width<=430,'Desktop tiles must be centered and compact');
    }
    for(const [i,c] of data.cards.entries()){
     assert.equal(c.tag,'A','whole card should be link');
@@ -75,7 +86,8 @@ async function run(){
    }
    if(size.width>=1100){
     for(let i=0;i<2;i++)assert.ok(data.cards[i].box.right<data.cards[i+1].box.x-7,'Cards have no separation');
-    assert.ok(data.cards[0].box.height>=(size.width<=1240?240:265),'Cards too shallow for imagery and copy');
+    assert.ok(data.cards[0].box.height>=(size.width<=1240?210:240),'Cards too shallow for imagery and copy');
+    if(size.width===1672)assert.ok(data.cards[0].box.height<310,'Card should be shorter than Build 01.50');
    }
    for(const c of data.progressChildren){
     assert.ok(c.bottom<=data.progress.bottom+3,'Progress child below panel');
@@ -84,7 +96,7 @@ async function run(){
    fs.writeFileSync(DIR+'/'+size.width+'x'+size.height+'.json',JSON.stringify(data,null,2));
    await page.screenshot({path:DIR+'/'+size.width+'x'+size.height+'.png',fullPage:size.width<=1100});
    if(process.env.VSL_PRINT_PREVIEW==='1'&&
-     ((size.width===1672&&(size.height===812||size.height===941))||size.width===390)){
+     ((size.width===1672&&(size.height===812||size.height===941))||size.width===768||size.width===390)){
      const jpeg=await page.screenshot({type:'jpeg',quality:47,fullPage:size.width===390,animations:'disabled'});
      console.log('VSL_QA_PREVIEW_'+size.width+'x'+size.height+':'+jpeg.toString('base64'));
    }
@@ -97,7 +109,7 @@ async function run(){
     assert.equal((await page.locator('#crumb').textContent()).trim(),'Aim Training','Keyboard Enter navigates');
    }
    console.log('DESIGN_QA_PASS '+size.width+'x'+size.height+' '+data.cards.map(c=>Math.round(c.box.width)+'x'+Math.round(c.box.height)).join(',')+
-      ' title='+data.cards[0].titlePx+' copy='+data.cards[0].descPx+' hero='+data.heroSize);
+      ' title='+data.cards[0].titlePx+' copy='+data.cards[0].descPx+' heroArt='+data.heroArtworkSize);
    await page.close();
   }
  }finally{await browser.close()}

@@ -11,6 +11,7 @@ on:
       - 'assets/dashboard-final-0148.css'
       - 'assets/dashboard-art-blend-0149.css'
       - 'assets/dashboard-polish-0150.css'
+      - 'assets/dashboard-unified-0151.css'
       - 'assets/*ref-0148.webp'
       - 'assets/dashboard-*-0146.svg'
       - 'assets/dashboard-reyna-portrait-0146.webp'
@@ -84,10 +85,10 @@ jobs:
           path: qa/dashboard-0149/*
           if-no-files-found: warn
 
-      - name: Save 01.50 readable dashboard visual QA
+      - name: Save 01.51 compact seamless visual QA
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: dashboard-0150-browser-legibility
+          name: dashboard-0151-seamless-card-qa
           path: qa/dashboard-0150/*
           if-no-files-found: warn
