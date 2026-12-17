@@ -8,11 +8,11 @@ test('01.51 is kept as source history but is NOT loaded onto the live dashboard'
  assert.ok(retired.includes('max-width:1288px!important'));
  assert.ok(retired.includes('card-aim-ref-0148.webp'));
  assert.ok(!html.includes('dashboard-unified-0151.css?v=01.51'));
- assert.ok(html.includes('dashboard-recovery-0152.css?v=01.53'));
- assert.match(html,/brand-build">01\.53<\/span>/);
+ assert.ok(html.includes('dashboard-recovery-0152.css?v=01.54'));
+ assert.match(html,/brand-build">01\.54<\/span>/);
 });
-test('01.53 restores the good 01.50 layout with only targeted refinements',()=>{
- assert.ok(html.indexOf('dashboard-recovery-0152.css?v=01.53')>html.indexOf('dashboard-polish-0150.css?v=01.50'));
+test('01.54 restores the good 01.50 layout with only targeted refinements',()=>{
+ assert.ok(html.indexOf('dashboard-recovery-0152.css?v=01.54')>html.indexOf('dashboard-polish-0150.css?v=01.50'));
  assert.match(repair,/max-width:none!important/);
  assert.match(repair,/background-image:radial-gradient/);
  assert.match(repair,/margin-top:-33px!important/);
