@@ -1,5 +1,16 @@
 # Changelog
 
+## Build 01.33 — AI Aim Coach beta and short replay videos (2026-12-17)
+
+- Add an **on-device, explainable Aim Coach prototype** that samples angular mouse movement versus each real world-fixed or moving target during gameplay. Existing mouse input, scoring, calibration, reaction timing and Sens Finder task sequence remain unchanged; gameplay receives no aim assistance.
+- Stream bounded 40ms samples during a round and aggregate angular RMS error, on-target ratio, horizontally signed overshoots, near-target directional corrections, near-target jitter, and accumulated mouse angular travel. The report gives preliminary practice feedback without claiming that any individual behavior diagnoses a specific optimal Sens value.
+- Capture one compact schematic cursor-to-target trace per round (at most 90 samples), choose at most six stored clips per session, and preserve only summarized metrics + selected clips in local browser History. No full raw mouse stream, screen recording, video file or biometric data is transmitted to a server.
+- Progress & History includes a new **AI Aim Coach · Beta** panel explaining the current key issue, suggested correction, sample quality, and key metrics. Users can open a short animated replay of their own angular path; previous History items with a saved trace have a Replay button.
+- The replay displays a fixed target and relative angular crosshair path with labels, not actual rendered gameplay footage. On browsers supporting Canvas `captureStream()` and `MediaRecorder`, users may export the generated schematic replay as a local WebM video. Unsupported browsers retain animated replay without export.
+- Rules are an experimental on-device statistical pattern detector, **not a trained AI model**, externally hosted LLM, calibrated neuroscience instrument, verified mouse-tracking dataset, or automatic diagnosis of high/low Sens. No extra dependencies or user accounts. Explicitly note that precision and replay behavior need validation on a real mouse/browser.
+- Add dedicated tests for sampled angle paths, overshoot analysis, local serialization, bounded traces, graceful handling of old History, distinct existing task modes, replay rendering and WebM export capability checks.
+
+
 ## Build 01.32 — Moving Switching · X as fifth Aim Training drill (2026-12-17)
 
 - Add **Moving Switching · X** as the fifth selectable card in Aim Training, with a distinct horizontally moving three-target illustration and a normal 60-second round. The separate Gridshot Warm-up card is unchanged.
