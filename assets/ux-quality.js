@@ -53,5 +53,18 @@ const cards=doc.querySelector('.cin-feature-grid');if(cards)cards.setAttribute('
 const button=doc.querySelector('.cin-cta');
 if(button){const spans=button.querySelectorAll('span');const last=spans[spans.length-1];if(last&&last.textContent.trim()==='→')last.remove();}
 }
-global.UxQuality={decorate(page){if(page==='Aim Training')decorateDrills();if(page==='Find Your Sensitivity')decorateFinder();if(page==='Dashboard')decorateDashboard();},drillSvg};
+function ensureMobileMenu(){
+ const header=doc.getElementById('site-header');
+ if(!header)return;
+ let control=doc.getElementById('ux-mobile-menu');
+ if(!control){
+  control=doc.createElement('button');control.id='ux-mobile-menu';control.type='button';control.className='ux-mobile-menu';
+  control.textContent='☰  เมนู';control.setAttribute('aria-controls','nav');control.setAttribute('aria-expanded','false');
+  const brand=header.querySelector('.site-brand');
+  if(brand&&brand.nextSibling)header.insertBefore(control,brand.nextSibling);else header.appendChild(control);
+  control.addEventListener('click',()=>{const open=header.classList.toggle('ux-nav-open');control.setAttribute('aria-expanded',String(open));});
+ }
+ header.classList.remove('ux-nav-open');control.setAttribute('aria-expanded','false');
+}
+global.UxQuality={decorate(page){ensureMobileMenu();if(page==='Aim Training')decorateDrills();if(page==='Find Your Sensitivity')decorateFinder();if(page==='Dashboard')decorateDashboard();},drillSvg};
 })(window);
