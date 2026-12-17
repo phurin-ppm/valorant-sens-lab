@@ -52,10 +52,10 @@ body:not(.arena-running)>main{margin:0 0 0 244px;width:calc(100% - 244px);max-wi
 .cin-feature-art{height:165px;position:relative;overflow:hidden;background:#14172f}
 .cin-feature-art:after{content:"";position:absolute;inset:45% 0 0;pointer-events:none;background:linear-gradient(transparent,#1a1c3bd9)}
 .cin-feature-art img{width:100%;height:100%;object-fit:cover;display:block}
-.cin-feature-content{display:flex;flex:1;flex-direction:column;align-items:flex-start;position:relative;padding:13px 55px 18px 17px;gap:5px;min-height:114px}
+.cin-feature-content{display:flex;flex:1;flex-direction:column;align-items:flex-start;position:relative;padding:16px 19px 22px 19px;gap:7px;min-height:114px}
 .cin-feature-content h2{font-size:17px;line-height:1.25;margin:0;color:#f7f1ff}
 .cin-feature-content p{font-size:11px;color:#c7bfda;line-height:1.55;margin:0}
-.cin-feature-action{position:absolute;bottom:15px;right:13px;padding:4px 11px!important;font-size:22px!important;min-width:38px;height:34px;background:#62518973;border-color:#8063b4;color:#e8d7ff}
+
 .cin-weapon-stage{height:165px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 57% 74%,#7846ad70,transparent 60%),linear-gradient(120deg,#131b38,#2e2353 58%,#17152f)}
 .cin-weapon-stage:before{content:"";position:absolute;bottom:7px;left:20%;right:8%;height:24px;border:1px solid #b176df;border-radius:50%;box-shadow:0 0 16px #d770fc,0 4px 40px #e265fa8c;background:#b76beb20}
 .cin-weapon-stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
@@ -86,3 +86,17 @@ body:not(.arena-running)>main{margin:0 0 0 244px;width:calc(100% - 244px);max-wi
 @media(max-width:800px){#site-header{position:sticky;inset:0;width:100%;height:auto;min-height:0;flex-direction:row;flex-wrap:wrap;padding:10px 14px;gap:6px;overflow:visible;background:#100f29f2}#site-header:after,#site-header:before{display:none}#site-header .site-brand{width:auto!important;flex:1!important;min-height:0!important;padding:0!important}#site-header .brand-emblem{width:31px;height:32px}#site-header nav{order:3;flex:1 1 100%;width:100%;flex-direction:row;gap:3px;padding:1px 0 0;overflow-x:auto;scrollbar-width:thin}#site-header nav button{width:auto;min-width:max-content;flex:none;height:36px;min-height:36px;font-size:10px;padding:8px 9px}#site-header .nav-glyph{font-size:14px;width:15px}#site-header nav button:has([data-cin-separator]){margin-top:0}#site-header nav button:has([data-cin-separator]):before{display:none}#site-header .nav-more{display:block;order:2;flex:0 0 auto;max-width:78px}#site-header .nav-more>summary{font-size:10px;padding:6px 8px}#site-header .nav-more-content{left:auto;right:0;top:calc(100% + 6px);bottom:auto;width:190px}#site-header .header-status{display:none}body:not(.arena-running)>main{width:100%;margin:0;padding:0 12px 25px}#page .cin-hero{margin:0 -12px 8px;padding:47px 25px 23px;min-height:380px}#page .cin-hero h1{font-size:clamp(40px,6.5vw,55px)}.cin-feature-grid{gap:9px}.cin-feature-art,.cin-weapon-stage{height:135px}.cin-feature-content{padding:11px 36px 13px 12px}.cin-feature-content h2{font-size:14px}.cin-feature-content p{font-size:10px}.cin-feature-action{right:7px;bottom:10px}.cin-progress{margin-top:12px}}
 @media(max-width:630px){#page .cin-hero{min-height:480px;display:block;padding:29px 18px}#page .cin-hero h1{font-size:43px;margin-top:16px}.cin-hero-copy p{max-width:320px;font-size:12px}.cin-sens-panel{position:relative;width:205px;margin:16px 0 0 auto;padding:10px 12px}.cin-sens-heading{font-size:12px}.cin-sens-value{font-size:36px;margin:6px 0 0}.cin-sens-stats{margin-top:6px;padding-top:6px}.cin-sens-stats span{font-size:9px;padding:5px 4px}.cin-sens-stats strong{font-size:10px}.cin-feature-grid{grid-template-columns:1fr}.cin-feature-art,.cin-weapon-stage{height:170px}.cin-feature-content{min-height:90px;padding:12px 60px 16px 15px}.cin-feature-content h2{font-size:16px}.cin-feature-content p{font-size:11px}.cin-progress-intro{flex-basis:100%}.cin-history-chart{flex-basis:100%}.cin-metrics{flex-basis:100%}.cin-history-button{width:100%}#arena #weapon-procedural{width:58vw;height:57vw;right:-4vw;bottom:-3vh}#arena #weapon-procedural.phantom{width:65vw;height:62vw}}
 @media(prefers-reduced-motion:reduce){.cin-feature,.cin-cta{transition:none!important}.cin-feature:hover{transform:none}}
+
+/* Entire feature tile is now the navigation link: no nested arrow button. */
+.cin-feature{color:inherit!important;text-decoration:none!important;cursor:pointer}
+.cin-feature:focus-visible{outline:3px solid #d8b3ff;outline-offset:4px;border-color:#cf9cff;box-shadow:0 0 0 4px #ae75ef37,0 15px 38px #7940cc55}
+.cin-feature:active{transform:translateY(0);box-shadow:0 5px 18px #381c6055}
+.cin-feature-art img{transition:transform .24s ease}
+.cin-feature:hover .cin-feature-art img,.cin-feature:focus-visible .cin-feature-art img{transform:scale(1.025)}
+#site-header{scrollbar-color:#665080 #15112d;scrollbar-width:thin}
+#site-header::-webkit-scrollbar{width:5px}
+#site-header::-webkit-scrollbar-thumb{background:#665080;border-radius:8px}
+#site-header::-webkit-scrollbar-track{background:#15112d}
+@media(max-width:800px){.cin-feature-content{padding:14px 15px 19px}}
+@media(max-width:630px){.cin-feature-content{padding:14px 16px 18px}}
+@media(prefers-reduced-motion:reduce){.cin-feature-art img{transition:none!important}}
