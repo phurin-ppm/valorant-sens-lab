@@ -90,7 +90,7 @@ async function run(){
     assert.ok(c.desc.right<=c.box.right-8,'Text cut at right border '+i);
     if(size.width>=1100){
      assert.ok(c.title.y>=c.art.bottom-36,'Heading overlaps art subject '+i);
-     assert.ok(c.desc.y>=c.art.bottom+5,'Description covers photograph '+i);
+     assert.ok(c.desc.y>=c.art.bottom+(size.width>=1250?7:5),'Description covers photograph '+i);
     }
     assert.ok(c.title.y>=c.box.y&&c.title.bottom<=c.box.bottom-18,'Title clipped '+i);
     assert.ok(c.descPx>=(size.width>=1250?14:13.4),'Card descriptive copy too small '+i);

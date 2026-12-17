@@ -1,7 +1,8 @@
 /* VALO // SENS LAB | Dashboard 01.52: surgical recovery from 01.51
    Source of truth: approved-near-final 01.50 visual proportions.
    Change ONLY the three feature cards + the hero's bottom seam.
-   01.53 follow-up: eliminate OUTER gutters and blur inner image/text seam without duplicating imagery.
+   01.53 correction: eliminate OUTER gutters and blur the inner image/text seam.
+   Keep heading and Thai description out of important illustration areas at 1100–1672px.
    Never load dashboard-unified-0151.css with this file.
    No alterations to Reyna scale, sensitivity panel, history, sidebar,
    Finder, exercises, crosshair tools, or JavaScript calculations. */
@@ -53,7 +54,7 @@
  }
  #page .cin-dashboard .cin-feature-art::after {
   height:42%!important;
-  background:linear-gradient(180deg,transparent 0%,rgba(23,8,21,.06) 24%,rgba(23,8,21,.28) 65%,rgba(23,8,21,.48) 100%)!important;
+  background:linear-gradient(180deg,transparent 0%,rgba(23,8,21,.05) 24%,rgba(23,8,21,.14) 65%,rgba(23,8,21,.22) 100%)!important;
  }
  /* Single photographic img fades gradually into a dark-crimson glass layer.
     Heading overlaps only the image's fade tail, not the center subjects.
@@ -62,10 +63,10 @@
   box-sizing:border-box!important;
   height:auto!important;
   min-height:110px!important;
-  margin-top:-38px!important;
+  margin-top:-33px!important;
   padding:12px 15px 13px!important;
   gap:6px!important;
-  background:linear-gradient(180deg,rgba(23,8,21,0) 0%,rgba(23,8,21,.17) 32%,rgba(23,8,21,.42) 65%,rgba(23,8,21,.57) 100%)!important;
+  background:linear-gradient(180deg,rgba(23,8,21,0) 0%,rgba(23,8,21,.16) 32%,rgba(23,8,21,.31) 65%,rgba(23,8,21,.42) 100%)!important;
  }
  #page .cin-dashboard .cin-feature-content h2 {
   font-size:clamp(23px,1.64vw,27px)!important;

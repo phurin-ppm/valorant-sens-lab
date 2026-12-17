@@ -21,7 +21,7 @@ test('No duplicate cover photo beneath menu text; one original image per card',(
  assert.match(css,/object-fit:contain!important/);
  assert.doesNotMatch(css,/url\(["']card-(?:aim|sens|crosshair)-ref-0148\.webp/);
  assert.doesNotMatch(css,/background-size:\s*cover/);
- assert.match(css,/margin-top:-38px!important/);
+ assert.match(css,/margin-top:-33px!important/);
 });
 
 test('Local card spacing and hero border only, no global page or data edits',()=>{
