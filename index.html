@@ -780,7 +780,7 @@ function drawArenaTargets(){
     ctx.strokeStyle='#a7ffcf';ctx.lineWidth=Math.max(1,devicePixelRatio);
     ctx.beginPath();ctx.arc(p.x,p.y,p.r*1.13,0,Math.PI*2);ctx.stroke();
    }
-   if(isHoldSwitching()){
+   if(run.mode==='Switching'||run.mode==='MovingSwitch'){
     const px2=devicePixelRatio||1;
     const bw=Math.max(18*px2,p.r*2.15),bh=4.5*px2;
     const bx=p.x-bw/2,by=p.y-p.r-14*px2;
