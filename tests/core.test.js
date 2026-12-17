@@ -64,36 +64,30 @@ test('report keeps calibration explicitly unverified',()=>{
 });
 
 
-test('Minimal training background draws zero world-grid lines and preserves target contrast',()=>{
- const start=script.indexOf('function drawArenaBackground(){');
+
+test('Competitive range renders bounded room polygons without the old world grid',()=>{
+ const start=script.indexOf('function roomQuad(');
  const end=script.indexOf('function frame(now){',start);
- assert.ok(start>=0&&end>start,'background renderer found');
- const trace=[],gradient={addColorStop(){}};
- const ctx={
+ assert.ok(start>=0&&end>start);
+ const trace=[],gradient={addColorStop(){}},settings={fov:103};
+ const canvas={
+  fillRect(){trace.push('background')},fill(){trace.push('room')},
   createLinearGradient(){return gradient},createRadialGradient(){return gradient},
-  fillRect(){trace.push('fill')},beginPath(){},moveTo(){},lineTo(){},stroke(){trace.push('horizon')},
-  save(){},restore(){}
+  beginPath(){},moveTo(){},lineTo(){},closePath(){},stroke(){},
  };
- const settings={trainingBackground:'minimal'};
- const sandbox={settings,cv:{width:1920,height:1080},ctx,devicePixelRatio:1,
-  backdropCache:null,Math,line(){trace.push('grid')},
-  backgroundMode(){return ['minimal','standard','immersive'].includes(settings.trainingBackground)?settings.trainingBackground:'minimal'}};
- vm.runInNewContext(script.slice(start,end),sandbox);
- sandbox.drawArenaBackground();
- assert.equal(trace.filter(x=>x==='grid').length,0);
- assert.equal(trace.filter(x=>x==='fill').length,2);
- trace.length=0;settings.trainingBackground='standard';sandbox.drawArenaBackground();
- assert.equal(trace.filter(x=>x==='grid').length,0);
- trace.length=0;settings.trainingBackground='immersive';sandbox.drawArenaBackground();
- assert.ok(trace.filter(x=>x==='grid').length>0);
- trace.length=0;settings.trainingBackground='invalid';sandbox.drawArenaBackground();
- assert.equal(trace.filter(x=>x==='grid').length,0);
+ const sb={settings,cv:{width:1920,height:1080},ctx:canvas,devicePixelRatio:1,rad:Math.PI/180,backdropCache:null,Math,
+  camera:p=>p,backgroundMode:()=>sb.mode,mode:'competitive'};
+ vm.runInNewContext(script.slice(start,end),sb);
+ sb.drawArenaBackground();
+ assert.ok(trace.filter(x=>x==='room').length>=5,'a room with visible surfaces');
+ trace.length=0;sb.mode='range';sb.drawArenaBackground();
+ assert.ok(trace.filter(x=>x==='room').length>=6);
+ trace.length=0;sb.mode='immersive';sb.drawArenaBackground();
+ assert.ok(trace.filter(x=>x==='room').length>=8);
 });
-test('Training background presets are visible and Minimal is the default',()=>{
- assert.match(script,/trainingBackground:'minimal'/);
+test('Auto/Competitive/Range/Immersive backgrounds are selectable',()=>{
+ assert.match(script,/trainingBackground:'auto'/);
  assert.match(script,/Training Background/);
  assert.match(script,/aria-pressed/);
- assert.match(script,/Minimal/);
- assert.match(script,/Standard/);
- assert.match(script,/Immersive/);
+ for(const name of ['Competitive','Range','Immersive'])assert.ok(script.includes(name));
 });
