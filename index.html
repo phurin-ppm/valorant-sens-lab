@@ -934,7 +934,7 @@ function updateHoldSwitching(dt){
  target.hp=Math.max(0,(target.hp??1)-damage/SWITCH_HOLD_SECONDS);
  run.switchHoldTime+=damage;
  if(target.hp>1e-5)return;
- coachEvent('clear');addHitEffect(target);shotAudio(true);run.hits++;run.switchKills++;
+ if(run.coach)coachEvent('clear');addHitEffect(target);shotAudio(true);run.hits++;run.switchKills++;
  run.missStreak=0;run.times.push(performance.now()-run.spawn);
  const replacement=spawn(run.mode,run.random,targets.filter((_,i)=>i!==best));
  replacement.hp=1;targets[best]=replacement;
@@ -954,7 +954,7 @@ function hit(){
   if((!isFlick||t.flickRole===(atCenter?'center':'side'))&&q.z>0&&q.x*q.x+q.y*q.y<=t.r*t.r&&q.z<depth){best=i;depth=q.z}
  });
  if(best>=0){
-  coachEvent('hit');run.missStreak=0;addHitEffect(targets[best]);run.hits++;
+  if(run.coach)coachEvent('hit');run.missStreak=0;addHitEffect(targets[best]);run.hits++;
   if(isGridshot){run.combo++;run.bestCombo=Math.max(run.bestCombo,run.combo);run.score+=100}
   if(isFlick){
    if(atCenter){
@@ -977,7 +977,7 @@ function hit(){
   }
   run.spawn=performance.now();
  }else{
-  coachEvent('miss');run.missStreak++;
+  if(run.coach)coachEvent('miss');run.missStreak++;
   run.longestMissStreak=Math.max(run.longestMissStreak,run.missStreak);
   if(isGridshot){run.combo=0;run.score=Math.max(0,run.score-25)}
  }
@@ -1008,7 +1008,7 @@ function snapshotRound(r,complete=true){
  const times=Array.isArray(r.times)?r.times.filter(v=>Number.isFinite(v)&&v>=0):[];
  return {
   mode:r.mode,sens:r.duel?r.values[r.round]:settings.sens,rep:r.plan?.[r.round]?.rep||0,seed:r.plan?.[r.round]?.seed??null,hits:r.hits,shots:r.shots,seconds:Number(r.active.toFixed(2)),complete,
-  trackSum:r.trackSum,trackN:Number(r.trackN.toFixed(3)),onTarget:Number(r.onTarget.toFixed(3)),score:r.mode==='Gridshot'?r.score:null,bestCombo:r.mode==='Gridshot'?r.bestCombo:null,switchHoldMode:r.mode==='Switching'||r.mode==='MovingSwitch',switchKills:(r.mode==='Switching'||r.mode==='MovingSwitch')?r.switchKills:null,switchEngagements:(r.mode==='Switching'||r.mode==='MovingSwitch')?r.switchEngagements:null,switchHoldTime:(r.mode==='Switching'||r.mode==='MovingSwitch')?Number(r.switchHoldTime.toFixed(2)):null,switchHoldSeconds:(r.mode==='Switching'||r.mode==='MovingSwitch')?SWITCH_HOLD_SECONDS:null,movingAxis:r.mode==='MovingSwitch'?'x':null,coach:coachRound(r),
+  trackSum:r.trackSum,trackN:Number(r.trackN.toFixed(3)),onTarget:Number(r.onTarget.toFixed(3)),score:r.mode==='Gridshot'?r.score:null,bestCombo:r.mode==='Gridshot'?r.bestCombo:null,switchHoldMode:r.mode==='Switching'||r.mode==='MovingSwitch',switchKills:(r.mode==='Switching'||r.mode==='MovingSwitch')?r.switchKills:null,switchEngagements:(r.mode==='Switching'||r.mode==='MovingSwitch')?r.switchEngagements:null,switchHoldTime:(r.mode==='Switching'||r.mode==='MovingSwitch')?Number(r.switchHoldTime.toFixed(2)):null,switchHoldSeconds:(r.mode==='Switching'||r.mode==='MovingSwitch')?SWITCH_HOLD_SECONDS:null,movingAxis:r.mode==='MovingSwitch'?'x':null,coach:r.coach?coachRound(r):null,
   avgAcquireMs:times.length?Math.round(times.reduce((a,b)=>a+b,0)/times.length):null,
   longestMissStreak:r.longestMissStreak,frameStalls:r.frameStalls,stallMs:Math.round(r.stallMs),roundRestarts:r.roundRestarts,repositions:r.repositions,offscreenSeconds:Number((r.offscreenSeconds||0).toFixed(2)),flickCenterShots:r.mode==='Flick'?r.flickCenterShots:null,flickCenterHits:r.mode==='Flick'?r.flickCenterHits:null,flickSideShots:r.mode==='Flick'?r.flickSideShots:null,flickSideHits:r.mode==='Flick'?r.flickSideHits:null,flickCycles:r.mode==='Flick'?r.flickCycles:null
  };
