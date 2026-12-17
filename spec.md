@@ -200,3 +200,10 @@ All finder modes use Flick, Micro, Tracking, Switching. Quick 3 candidates x 4 x
 - Store center hits/shots, peripheral hits/shots and completed center→side cycles separately. Capture acquisition time on peripheral hits only. Overall session Hit/Shot totals still count both genuine targets, but Flick sensitivity ranking and per-skill accuracy are based on peripheral shots and time; require sufficient peripheral attempts before making a recommendation.
 - Keep current pointer-lock/yaw mapping, existing FOV setup, hit collision logic, target colors, audio and visual feedback. Explain step order in HUD and Ready overlay. No automatic firing or fake hits. Old local history remains readable.
 - Regression-test loop transitions, missing, physical bounds, fixed target persistence, per-round telemetry and side-only sensitivity scoring. Validate by playing with real mouse before claiming finished UX.
+
+
+## Build 01.22 — Clearly visible Flick center and countdown click safety
+- The initial Flick target must be a clearly outlined world-fixed center target at (0,0,14), visually distinct from the crosshair. Center remains visible as a non-clickable reference during the side-target phase and returns to active after the side is hit.
+- On transitioning from the 5-second READY countdown to active Flick gameplay, ignore firing input during the first 700 ms (no Hit/Shot/Miss) so an accidental mouse-capture/start click cannot instantly advance to a side target. Other drills and calibration remain unchanged.
+- Explicit READY guidance and in-game CENTER · HIT / CENTER · NEXT labels clarify which stage is active; role-gated collision means shooting the inactive anchor cannot award a hit.
+- Add tests to verify center-first start, input-arming grace interval and subsequent intentional transition. Requires a real-browser usability check on user's machine.
