@@ -7,9 +7,9 @@ const css=fs.readFileSync('assets/dashboard-red-0145.css','utf8');
 const icons=fs.readFileSync('assets/lab-icons.js','utf8');
 test('Crimson dashboard is a last-loaded, dashboard-scoped visual layer',()=>{
  assert.match(html,/assets\/dashboard-red-0145\.css\?v=01\.45a/);
- assert.match(html,/assets\/cinematic-v2\.js\?v=01\.47/);
+ assert.match(html,/assets\/cinematic-v2\.js\?v=01\.48/);
  assert.match(html,/assets\/lab-icons\.js\?v=01\.45/);
- assert.match(html,/brand-build">01\.47<\/span>/);
+ assert.match(html,/brand-build">01\.48<\/span>/);
  assert.ok(html.indexOf('finder-0144.css')<html.indexOf('dashboard-red-0145.css'));
  assert.match(css,/#page \.cin-dashboard \.cin-hero/);
  assert.match(css,/body:has\(#page \.cin-dashboard\)/);
