@@ -1,9 +1,6 @@
-name: Build independent hi-res Dashboard source art (01.46)
+name: Manual build of independent Dashboard artwork (01.46)
 on:
-  push:
-    branches: [feat/dashboard-fidelity-0146]
-    paths:
-      - '.github/workflows/dashboard-art-0146.yml'
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
