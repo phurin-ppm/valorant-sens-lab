@@ -1,0 +1,106 @@
+/* Dashboard 01.49: repair visible crop and hard image/text seam in 01.48.
+   Verified source dimensions: hero 1422x356, cards 436x220.
+   Use source-matched ratios; do not trade reference fidelity for one-screen fit.
+   Scoped to Dashboard. Gameplay, routing, metrics, accessibility unchanged. */
+#page .cin-dashboard .cin-hero {
+ /* Source includes Reyna hair and shoulders. Never crop its top 24px because
+    the viewport has a short browser content area. */
+ background-size:100% 100%!important;
+ background-position:center center!important;
+}
+#page .cin-dashboard .cin-feature {
+ position:relative!important;
+ overflow:hidden!important;
+}
+#page .cin-dashboard .cin-feature-art{
+ position:relative!important;
+ width:100%!important;
+ height:auto!important;
+ flex:0 0 auto!important;
+ aspect-ratio:436 / 220!important;
+ overflow:hidden!important;
+ background:#150811!important;
+}
+#page .cin-dashboard .cin-feature:nth-child(1) .cin-feature-art,
+#page .cin-dashboard .cin-feature:nth-child(2) .cin-feature-art,
+#page .cin-dashboard .cin-feature:nth-child(3) .cin-feature-art{
+ background-image:none!important;
+}
+#page .cin-dashboard .cin-feature-art img{
+ display:block!important;
+ width:100%!important;
+ height:100%!important;
+ object-fit:contain!important;
+ object-position:center!important;
+ transform:none!important;
+ filter:none!important;
+ /* The art itself fades into the card's real HTML content rather
+    than ending as a rectangular image above an unrelated text band. */
+ -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 75%,rgba(0,0,0,.94) 83%,rgba(0,0,0,.45) 94%,transparent 100%)!important;
+ mask-image:linear-gradient(to bottom,#000 0%,#000 75%,rgba(0,0,0,.94) 83%,rgba(0,0,0,.45) 94%,transparent 100%)!important;
+}
+#page .cin-dashboard .cin-feature-art::after{
+ content:""!important;
+ position:absolute!important;
+ inset:auto 0 0!important;
+ height:44%!important;
+ background:linear-gradient(to bottom,transparent 0%,#12071127 46%,#140812a6 79%,#140812 100%)!important;
+ pointer-events:none!important;
+}
+#page .cin-dashboard .cin-feature-content{
+ position:relative!important;
+ z-index:2!important;
+ flex:1 1 auto!important;
+ margin-top:-36px!important;
+ min-height:118px!important;
+ padding:14px 19px 16px!important;
+ display:flex!important;
+ flex-direction:column!important;
+ justify-content:flex-start!important;
+ gap:7px!important;
+ background:linear-gradient(to bottom,rgba(19,8,18,0) 0%,rgba(18,7,16,.70) 30%,#120810 82%)!important;
+ pointer-events:none!important;
+}
+#page .cin-dashboard .cin-feature-content h2{
+ margin:0!important;
+ text-shadow:0 2px 9px #050208,0 0 5px #09040a!important;
+}
+#page .cin-dashboard .cin-feature-content p{
+ margin:0!important;
+ text-shadow:0 1px 7px #040207!important;
+}
+/* A shorter browser window is NOT a smaller monitor. The reference
+   was designed with a 356px hero; don't zoom/crop Reyna or squeeze
+   mouse imagery at 768–820px viewport heights just to avoid scrolling. */
+@media(min-width:1500px){
+ #page .cin-dashboard .cin-hero{height:356px!important;min-height:356px!important}
+ #page .cin-dashboard .cin-feature{height:322px!important;min-height:322px!important}
+ #page .cin-dashboard .cin-progress{height:164px!important;min-height:164px!important}
+}
+@media(min-width:1100px) and (max-width:1499px){
+ #page .cin-dashboard .cin-hero{height:334px!important;min-height:334px!important}
+ #page .cin-dashboard .cin-feature{height:297px!important;min-height:297px!important}
+ #page .cin-dashboard .cin-progress{height:143px!important;min-height:143px!important}
+}
+@media(min-width:1100px) and (max-width:1240px){
+ #page .cin-dashboard .cin-progress{height:auto!important;min-height:210px!important}
+}
+@media(min-width:631px) and (max-width:1099px){
+ /* Tablet feature art is still one cohesive card and uses the same 436:220 native crop. */
+ #page .cin-dashboard .cin-feature-art{aspect-ratio:436 / 220!important}
+ #page .cin-dashboard .cin-feature:nth-child(3) .cin-feature-art{aspect-ratio:436 / 220!important}
+ #page .cin-dashboard .cin-feature-content{margin-top:-35px!important;min-height:130px!important}
+}
+@media(max-width:630px){
+ /* Keep a sensible illustration crop on portrait phones but do not leave
+    hard inner rectangles on any of the three cards. */
+ #page .cin-dashboard .cin-feature-art{aspect-ratio:436 / 220!important}
+ #page .cin-dashboard .cin-feature-content{
+  margin-top:-32px!important;
+  min-height:120px!important;
+  padding:15px 16px 16px!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ #page .cin-dashboard .cin-feature-art img{transition:none!important}
+}
