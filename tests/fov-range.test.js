@@ -1,0 +1,98 @@
+// node --test tests/fov-range.test.js
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const html=fs.readFileSync('index.html','utf8');
+const js=(html.match(/<script>([\s\S]*?)<\/script>/)||[])[1];
+assert.ok(js);
+const start=js.indexOf('function screenWorld(');
+const beforeRng=js.indexOf('function rng(seed){',start);
+const cameraAt=js.indexOf('function camera(p){');
+const cameraEnd=js.indexOf("document.addEventListener('keydown'",cameraAt);
+assert.ok(start>=0&&beforeRng>start&&cameraAt>=0&&cameraEnd>cameraAt);
+const code=js.slice(start,beforeRng)+'\n'+js.slice(cameraAt,cameraEnd);
+function makeArena(){
+ const state={
+  settings:{fov:103},cv:{width:1920,height:1080},yaw:0.27,pitch:-0.14,rad:Math.PI/180,
+  Math,run:{mode:'Flick',active:0}
+ };
+ vm.createContext(state);
+ vm.runInContext(code,state);
+ return state;
+}
+function seeded(n){
+ let seed=n>>>0;
+ return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+}
+function withinSafeFov(s,target){
+ const p=s.project(target);
+ assert.ok(p,'target must be in front of camera');
+ const radius=s.screenRadius(target.d,target.r);
+ const nx=Math.abs(p.x-s.cv.width/2)/(s.cv.width/2)+radius.x;
+ const ny=Math.abs(p.y-s.cv.height/2)/(s.cv.height/2)+radius.y;
+ assert.ok(nx<=.781,'target edge outside 78% of horizontal half FOV: '+nx);
+ assert.ok(ny<=.701,'target edge outside 70% of vertical half FOV: '+ny);
+}
+test('Flick, Micro, Tracking, and Switching spawns stay inside visible FOV across aspect ratios',()=>{
+ const s=makeArena();
+ const screens=[[1920,1080],[3440,1440],[1080,1920],[1280,800]];
+ for(const [w,h] of screens)for(const fov of [60,103,120]){
+  s.cv.width=w;s.cv.height=h;s.settings.fov=fov;
+  for(const mode of ['Flick','Micro','Tracking','Switching']){
+   s.run.mode=mode;
+   const rng=seeded(123456),existing=[];
+   for(let i=0;i<100;i++){
+    if(mode==='Switching'&&i%3===0)existing.length=0;
+    const target=s.spawn(mode,rng,existing);
+    withinSafeFov(s,target);
+    if(mode==='Switching')existing.push(target);
+   }
+  }
+ }
+});
+test('Tracking target movement stays in a safe FOV area relative to its spawn camera',()=>{
+ const s=makeArena();s.run.mode='Tracking';const rng=seeded(947);
+ for(let n=0;n<16;n++){
+  const target=s.spawn('Tracking',rng);
+  for(let t=0;t<=60;t+=.5){
+   s.run.active=t;
+   withinSafeFov(s,s.pos(target));
+  }
+ }
+});
+test('Target spawns re-center around current aim direction, not the initial world forward axis',()=>{
+ const s=makeArena();s.yaw=0.68;s.pitch=.26;
+ const t=s.spawn('Flick',seeded(100));
+ withinSafeFov(s,t);
+ s.yaw=-.58;s.pitch=-.24;
+ const t2=s.spawn('Micro',seeded(112));
+ withinSafeFov(s,t2);
+});
+test('Switching targets are separated to avoid stacking at the same screen location',()=>{
+ const s=makeArena();s.run.mode='Switching';const rng=seeded(55),targets=[];
+ for(let i=0;i<3;i++)targets.push(s.spawn('Switching',rng,targets));
+ for(let i=0;i<targets.length;i++)for(let j=i+1;j<targets.length;j++){
+  const a=targets[i],b=targets[j];
+  assert.ok(Math.hypot((a.nx-b.nx)*.9,a.ny-b.ny)>.28);
+ }
+});
+test('Auto uses Competitive in Sens Finder and Range in Aim Training, including legacy backgrounds',()=>{
+ const start=js.indexOf('const BACKGROUND_PRESETS=[');
+ const end=js.indexOf("function card(title,desc,button='')",start);
+ assert.ok(start>=0&&end>start);
+ const s={settings:{trainingBackground:'auto'},run:{duel:true,mode:'Flick'},Math};
+ vm.createContext(s);
+ vm.runInContext(js.slice(start,end),s);
+ assert.equal(s.backgroundMode(),'competitive');
+ s.run={duel:false,mode:'Micro'};
+ assert.equal(s.backgroundMode(),'range');
+ s.settings.trainingBackground='minimal';
+ assert.equal(s.backgroundMode(),'range');
+ s.settings.trainingBackground='standard';
+ assert.equal(s.backgroundMode(),'range');
+ s.settings.trainingBackground='immersive';
+ assert.equal(s.backgroundMode(),'immersive');
+ s.settings.trainingBackground='something-unrecognized';
+ assert.equal(s.backgroundSelection(),'auto');
+});
