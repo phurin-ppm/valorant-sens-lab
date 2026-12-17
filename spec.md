@@ -1,3 +1,48 @@
+> **Handoff / Continuation (updated 2026-12-17, UI Build 01.40).** Start here when a chat reaches its limit. This file distinguishes the existing implementation from the long-term product specification below. The older V2 requirements remain preserved; they are *not* all implemented.
+
+# CURRENT PROJECT HANDOFF — READ FIRST
+
+## Repository, live site and current direction
+- Repository: https://github.com/phurin-ppm/valorant-sens-lab
+- Live GitHub Pages: https://phurin-ppm.github.io/valorant-sens-lab/
+- Default branch: \`main\`; changes are reviewed in short feature branches/PRs and published by GitHub Pages from \`main\`.
+- User-approved visual reference: the dark cinematic violet/pink esports dashboard screenshots supplied in ChatGPT conversation on **2026-12-17**. Sidebar on the left; cinematic sunset training range hero; "Find Your Sens. Refine Your Aim." heading; current Sens/DPI/eDPI panel; 3 immersive navigation tiles (Find Sens, Aim Training, Crosshair Studio); compact real-data Progress & History footer. The original screenshot is **the visual goal**, not the previous generated mockup used as proof of completion.
+- **Non-negotiable user preference:** actual website quality must match the visual ambition. Do not send standalone AI mockups instead of verified working-site screenshots; do not claim pixel-identical, photorealistic or finished without browser visual checks. Prefer taking longer and verifying over rushing.
+- **User feedback**: earlier hero/tile raster art was heavily compressed (in Build 01.39, \`assets/hero-cinematic.webp\` was ~26 KB, card WebPs ~2.8–4.4 KB), visually blurry when enlarged. Replace with genuinely high-resolution assets and appropriate aspect ratios; no CSS sharpening filter can restore lost detail. Existing work is a baseline, **not user-approved final graphic quality**.
+- **No decorative guns:** procedural low-poly "Ghost/Phantom" 3D and SVG viewmodel assets were judged unsatisfactory. Visual overlays are hidden in the arena in \`assets/visual-refine.css\`. Keep them hidden unless the user specifically approves a **high-quality, verified** replacement. Do not block targets or introduce gun simulation.
+- Dashboard cards are **whole-card clickable**, keyboard focusable, and have **no small arrow action**. DPI/eDPI values should not have irrelevant icons. Never reintroduce either.
+- All visible progress figures must come from actual local history; never use mocked 82.6 / 35.8% / 6h42m as real user data.
+
+## CURRENT ACTUAL IMPLEMENTATION (do not confuse with long-term React/Three.js plan)
+- As of Build **01.39**, this is a **static single-page HTML/JavaScript app** at \`index.html\`; it is **not yet a React + Vite + Three.js application**. Main logic, UI templates, and the perspective-projecting Canvas 2D training range reside in the large inline script in \`index.html\`.
+- Presentation layers: \`assets/premium-ui.css\` → \`assets/cinematic-v2.css\` and \`assets/cinematic-v2.js\` → \`assets/visual-refine.css\` → new \`assets/ux-quality.css\` and \`assets/ux-quality.js\` in Build 01.40.
+- These scripts enhance the rendered DOM **after** the legacy \`render()\` runs. No change to Pointer Lock, mouse sensitivity conversions, firing, collision, tracking, or scoring is needed for a visual update.
+- Training modes actually playable: Flick (center → peripheral → center), Micro, Tracking (two-axis path), Switching (0.10-second HP hold), MovingSwitch (horizontal moving HP targets), separate Gridshot warm-up. Finder: Quick, Beginner, Advanced, compare two Sens (Duel). Sessions and settings stored locally.
+- On-device heuristic "Aim Coach" and schematic replay are experimental, **not trained AI**; accuracy of recommended Sens against the real VALORANT game is not established.
+- The big product matrix in later sections (24 drills, bots, dedicated WebGL engine, full benchmark, React/Vite migration, all advanced routines) remains **future work**, not implemented.
+- User has approved a maximum of **30 minutes total** for Finder tests including breaks; Beginner default 18 min; Quick 5–8 min; Advanced typically 15–25 min; Sens Duel 2–3 min. Existing prototype scheduling might differ from targets; do not present aspirational times as independently validated.
+
+## UI FIXES requested on 2026-12-17
+1. **Dashboard** — Stop image blur and wrong cropping, keep original image composition: left space for heading, visible right-side target training range, screenshot-like proportions, purple glass panel, 3 crisp immersive cards, compact legible footer. Use source assets with enough pixels and sane WebP quality. Do not use tiny thumbnails stretched to full width. Click anywhere on the three tile surfaces to enter mode.
+2. **Aim Training** — Five modes must have **distinct, recognizable illustrations** (not repeated red dots on identical backgrounds), clear headings and a readable start button. Actual mode rules unchanged. Use meaningful differences: center flick vectors, precision magnifier, smooth tracking trail, stationary target HP, horizontally moving targets with HP.
+3. **Find Your Sensitivity** — Eliminate the giant empty lower region: keep working DPI/Sens controls and mode buttons; add a visually polished but **informative** test flow, skill explainer and what users get from each test. No fabricated scores or decorative filler pretending to be measurements.
+4. **All pages** — desktop layout must not accidentally become a tall horizontally scrolling navigation bar at zoom or narrow widths; support narrow tablet/mobile, visible keyboard focus and \`prefers-reduced-motion\`. Use meaningful icons only. Compare actual 1920×1080 screenshots (also browser zoom 125%/150%) to the provided reference.
+
+## Build 01.40 visual work (current feature branch)
+- \`assets/ux-quality.css\`: visual-spacing refinements for hero, 3 dashboard cards, Sens form, 4-step educational panel, 5 distinct Aim Training cards and responsive breakpoints.
+- \`assets/ux-quality.js\`: post-render UI enhancement with five distinct SVG drill preview compositions and real information panel for the Sens finder. User-facing cards and existing actions continue to call the same \`go()\` / \`startAimTraining()\` / \`startFinderChoice()\` code.
+- These **are implementation steps, not proof of visual acceptance**. Confirm actual browser screenshots and test no regressions before calling release approved.
+
+## Quality and shipping checklist
+- Code tests: \`node --test tests/*.test.js\`, GitHub workflow \`.github/workflows/quality.yml\`.
+- Manual Chrome/Edge checks: 1920×1080 & 1366×768 desktop, 125%/150% browser zoom, narrow screen ≤ 800px, Dashboard/Find Sens/Aim Training/Settings, Pointer Lock gameplay, EXIT & history, no overlays on targets, no horizontal overflow, lazy image loading, actual visual sharpness.
+- Confirm all buttons/whole-card links, keyboard focus, and accurate text/metrics. Check that \`main\` GitHub Pages deployment succeeded; clear cache with versioned asset URLs.
+- Do not merge/build-mark complete merely because CI passes; CI tests logic but cannot determine whether screenshots look premium.
+- For future chat: read this file, \`README.md\`, \`CHANGELOG.md\`, then review \`index.html\` and the presentation scripts. Continue existing repository; **do not propose rebuilding the entire app from scratch** or ask to reapprove the settled V2 specs.
+- If a task is too large for one turn, deliver concrete working commits and honestly state which visual/interaction tests remain unverified. Never promise asynchronous work.
+
+---
+
 # Valorant Sens Lab — V2 Specification
 
 Status: Approved product requirements; implementation and validation pending.

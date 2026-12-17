@@ -6,6 +6,8 @@ An experimental browser-based VALORANT sensitivity finder and aim training proto
 
 ## Latest visual refresh
 
+- **Build 01.40 (UX readability / visual differentiation):** larger, responsive Dashboard typography/cards; five original and distinct Aim Training SVG previews; an informative visual four-stage Sens Finder guide beneath the active test controls; a collapsed, accessible menu at narrow viewports and high browser zoom. This is a UI enhancement, **not a claim that compressed raster imagery has achieved reference fidelity**. See `spec.md` for the current implementation and remaining image-quality gate.
+- **Build 01.39 (navigation cleanup):** full-card clickable Dashboard features, no little arrow buttons, no decorative icons alongside DPI/eDPI.
 - **Build 01.38 (visual quality correction):** replace the earlier flat illustration surfaces with four original bundled cinematic WebP graphics for the shooting-range hero, sensitivity card, aim-training card, and crosshair station. The website now uses the actual graphics rather than a standalone image mockup. Tighten reference-inspired dark-purple layout, lighting, type hierarchy, spacing and glow. No invented performance metrics are shown.
 - **Weapon visuals paused:** low-quality placeholder 3D and SVG held-weapon overlays are hidden in training until a convincingly detailed, tested asset is available. Aim input, hits and Sens analysis are unchanged.
 - **Build 01.37 (reference-inspired dashboard):** desktop left sidebar, pink/violet sunset training-range hero, live sensitivity/eDPI panel, three premium feature cards (Find Sens, Aim Training, Crosshair Studio) and real-data Progress & History chart. The hero and two illustrated cards are locally hosted original SVG graphics; no screenshot overlay is used.
@@ -23,7 +25,7 @@ An experimental browser-based VALORANT sensitivity finder and aim training proto
 
 Open `index.html` in a modern desktop browser (Chrome or Edge recommended). The game uses Pointer Lock; click to activate the training arena. Settings are stored locally in your browser.
 
-## Build status — 01.38
+## Build status — 01.40
 
 - Finder modes: Quick, Beginner, Advanced, Sens Duel.
 - All finder modes cover Flick, Micro Adjustment, Tracking, and Target Switching.
