@@ -1,5 +1,16 @@
 # Changelog
 
+## Build 01.13 — Progress analysis and coaching (2026-12-17)
+
+- Replaced the single-line Progress & History view with a full session overview: accuracy, attempts per second, active duration, and completion status.
+- Added an actionable next-step panel and separate Flick, Micro, Tracking, and Switching skill panels with evidence-based (heuristic) practice suggestions.
+- New training sessions save per-round hits/shots, active seconds, tracking time on target and RMS accumulators, average hit-acquisition delay, and longest miss streak. These snapshots are saved locally and kept in the expandable history view.
+- Preserves older aggregate-only session records; makes missing data and partial-session uncertainty explicit instead of inventing metrics.
+- Makes clear that acquisition delay is not independently measured reaction time, and thresholds are provisional coaching rules, not validated diagnostic cutoffs.
+- Fixed partial multi-round saves to include available skill/mode detail and accurate active-time totals.
+- Unit-tested representative legacy partial session (68/70 in 48s), newly completed Flick, completed Tracking, and empty history; full real-browser test not yet completed.
+
+
 ## Build 01.12 — Hit feedback and color presets (2026-12-17)
 
 - Add a brief (<200ms) ring-and-spark effect at confirmed hit location; visual feedback remains available when sounds are disabled.
