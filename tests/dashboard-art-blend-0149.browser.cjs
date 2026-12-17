@@ -39,8 +39,8 @@ async function main(){
      history:qr(q('.cin-progress')),
      historyChildren:Array.from(q('.cin-progress').children).map(e=>({tag:e.tagName,cls:typeof e.className==='string'?e.className:'chart',rect:qr(e)})),
      sens:qr(q('.cin-sens-panel')),
-     heroBackground:getComputedStyle(hero).backgroundImage+' '+getComputedStyle(hero,'::before').backgroundImage,
-     heroSize:getComputedStyle(hero,'::before').backgroundSize,
+     heroBackground:getComputedStyle(hero).backgroundImage,
+     heroSize:getComputedStyle(hero).backgroundSize,
      hasDuplicatePortrait:!!q('.cin-hero-reyna'),
      links:cards.map(e=>({tag:e.tagName,tabIndex:e.tabIndex,href:e.getAttribute('href')})),
      horizontalOverflow:document.documentElement.scrollWidth>innerWidth+2,
@@ -68,7 +68,7 @@ async function main(){
     const imgRatio=m.art[i].width/m.art[i].height;
     assert.ok(Math.abs(imgRatio-(436/220))<.065,size.width+' card '+i+' visible art ratio incorrect; edges or mouse may be lost: '+imgRatio);
     assert.ok(m.blends[i].mask!=='none',size.width+' card '+i+' art needs a graduated mask into live text');
-    assert.ok(m.blends[i].artBottom-m.blends[i].copyTop>=24,size.width+' card '+i+' art must overlap copy to remove the hard horizontal seam');
+    assert.ok(m.blends[i].artBottom-m.blends[i].copyTop>=(size.width>=1100?12:24),size.width+' card '+i+' needs a small fade but no text-on-subject collision');
     assert.ok(m.blends[i].copyBottom<=m.blends[i].cardBottom+9,size.width+' card '+i+' copy clips below border');
     assert.ok(m.images[i].src.includes(['card-sens-ref-0148.webp','card-aim-ref-0148.webp','card-crosshair-ref-0148.webp'][i]),'Wrong independent art asset for card '+i);
     assert.equal(m.links[i].tag,'A','whole card must be an anchor');
@@ -76,13 +76,13 @@ async function main(){
     assert.ok(m.cardPseudo[i]==='none'||m.cardPseudo[i]==='normal'||m.cardPseudo[i]==='""',size.width+' card contains unwanted arrow badge '+i);
    }
    if(size.width===1672){
-    assert.ok(m.heroSize.includes('auto 100%'),'hero pseudo-layer must retain original Reyna image ratio');
+    assert.ok(m.heroSize.includes('auto 100%'),'hero must retain original Reyna image ratio');
     assert.ok(close(m.sidebar.width,250,3),'sidebar width is not reference-matched '+m.sidebar.width);
     assert.ok(close(m.hero.height,356,5),'hero height is not reference-matched '+m.hero.height);
-    assert.ok(m.cards[0].x>300&&m.cards[0].x<400,'compact cards must be centered '+m.cards[0].x);
+    assert.ok(m.cards[0].x>=270&&m.cards[0].x<=305,'row should remain nearly full-width, avoiding 01.51 empty side gutters '+m.cards[0].x);
     assert.ok(close(m.cards[0].y,356,15),'card row starts too far from reference '+m.cards[0].y);
-    assert.ok(m.cards[0].width>=390&&m.cards[0].width<=430,'compact card width must not stretch '+m.cards[0].width);
-    assert.ok(m.cards[0].height>=255&&m.cards[0].height<=310,'feature height should be compact without clipping '+m.cards[0].height);
+    assert.ok(m.cards[0].width>=422&&m.cards[0].width<=447,'only slightly reduce 01.50 card width '+m.cards[0].width);
+    assert.ok(m.cards[0].height>=280&&m.cards[0].height<=325,'card needs readable text, not 01.51 cramped overlay '+m.cards[0].height);
     assert.ok(close(m.history.height,164,5),'progress bar height differs from reference '+m.history.height);
     assert.ok(m.cards.every((c,i)=>m.titles[i].size>=22),'card titles too small');
     assert.ok(m.cards.every((c,i)=>m.paragraphs[i].size>=13),'card descriptions too small');
