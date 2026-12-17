@@ -63,6 +63,7 @@ for(const [label,duel] of [['Aim Training',false],['Find Your Sens and Sens Duel
   assert.equal(snapshot.switchKills,1);
   assert.equal(snapshot.switchEngagements,1);
   assert.equal(snapshot.switchHoldTime,.25);
+  assert.equal(snapshot.switchHoldSeconds,.25,'persist the exact HP timing for future history comparisons');
  });
 }
 test('Sensitivity comparison scores HP clears per second, not click rate',()=>{
