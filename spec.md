@@ -131,3 +131,10 @@ All finder modes use Flick, Micro, Tracking, Switching. Quick 3 candidates x 4 x
 - Finder's two-value comparison is displayed as "Compare 2 Sens" (formerly Sens Duel).
 - 360-degree calibration uses left-click/Enter/Space once to mark the measurement start and again after moving the same physical mouse distance as one actual 360-degree rotation in VALORANT. It displays measured yaw and a suggested calibration multiplier, applied only after user clicks Apply.
 - Physical mouse parity is unvalidated; a proposed calibration factor is meaningful only when the distance used for both tests is the same.
+
+
+## Build 01.12 — aiming feedback controls
+- Confirmed target hits render a short (<200ms) outline ring and small spark at the projected hit location, separate from sound (works when muted).
+- Fire input on target hits plays a brief higher-frequency tone; misses play a lower-frequency tone. The sound volume and on/off toggle are separate from the visual hit feedback toggle.
+- Targets use four quick presets (red #ff4655, purple #bb72ff, yellow #ffdf4e, cyan #48dcf2); selected color persists locally. Crosshair color remains separate.
+- Hit and miss audio do not alter shot/hit counts. Calibration and Tracking modes remain unaffected by click-based firing feedback.
