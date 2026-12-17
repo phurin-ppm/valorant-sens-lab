@@ -1,5 +1,21 @@
 # Changelog
 
+## Build 01.35 — Reference-one visual polishing and held-weapon improvement (2026-12-17)
+
+- Improve the existing premium violet/blue Concept 01 skin toward the chosen mockups: card depth, focus/hover, darker glass navigation, better page contrast, more consistent results/AI panel appearance and a cleaner playfield overlay.
+- Refine both original first-person SVGs with increased perspective tilt, enhanced grip/finger stitching, wrist and forearm detail, light-reflecting gun parts and larger framing so the firearm feels held rather than pinned to the bottom-right. Ghost-style remains for Aim Training Flick/Micro/Tracking and Warm-up; Phantom-style for Switching/MovingSwitch. Both remain cosmetic original illustrations rather than actual 3D weapon rigs or copied VALORANT assets.
+- Add small cosmetic kick during a shot, disabled when the viewmodel is hidden or the browser lacks the animation API. Add Settings → Training & Audio option to show/hide the weapon; it never blocks mouse/pointer events. Finder tests do not show a weapon.
+- Improve the fixed 3D arena background with a skylight, floor perspective grid, back-wall divisions and subtle violet trims on non-competitive backgrounds only. Do not change target spawn positions, hit regions, FOV geometry, pointer conversion, 0.10s Switching hold or Sens scoring.
+- Lock page scroll while training so a browser scrollbar does not show over the full-window playfield; restore on exit. Polish HUD typography, dark overlays, and small-screen scaling; respect prefers-reduced-motion.
+- Version presentation asset URLs to avoid stale browser caches (`?v=01.35`), extend regression coverage of the arena scroll state, viewmodel position/size, cosmetic toggle and loaded artwork. Node tests passing is not equal to subjective visual or real-mouse acceptance testing.
+
+## Build 01.34 — Concept 01 premium UI and original viewmodels (2026-12-17)
+
+- Introduce a top navigation/header, original cinematic SVG training range hero, violet/blue premium design tokens and four prominent dashboard cards.
+- Rework Find Sens calibration, Aim Training five-card grid, Warm-up, Settings, and Progress presentation while preserving the existing workflows and metrics.
+- Add original Ghost-inspired pistol and Phantom-inspired rifle SVGs visible in the applicable Aim Training rounds. Add responsive presentation stylesheet `assets/premium-ui.css`.
+
+
 ## Build 01.33 — AI Aim Coach beta and short replay videos (2026-12-17)
 
 - Add an **on-device, explainable Aim Coach prototype** that samples angular mouse movement versus each real world-fixed or moving target during gameplay. Existing mouse input, scoring, calibration, reaction timing and Sens Finder task sequence remain unchanged; gameplay receives no aim assistance.
