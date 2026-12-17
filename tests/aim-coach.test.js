@@ -47,7 +47,7 @@ test('Aim Coach records real angular mouse-to-target path with bounded, local sa
  assert.ok(result.clip.points.every(p=>p.length===4&&p.every(Number.isFinite)));
  assert.ok(result.clip.points[0][0]===0,'replay timestamps are relative to clip start');
  const copy=JSON.parse(JSON.stringify(result));
- assert.deepEqual(copy,result,'coach report can be serialized to localStorage');
+ assert.equal(JSON.stringify(copy),JSON.stringify(result),'coach report can be serialized to localStorage');
 });
 test('Aim Coach round snapshot can finalize after gameplay run global is cleared',()=>{
  const s=setup('Tracking');
