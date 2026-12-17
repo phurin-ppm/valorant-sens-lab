@@ -1,5 +1,15 @@
 # Changelog
 
+## Build 01.30 — Rapid 250ms Switching and larger, compact Gridshot (2026-12-17)
+
+- Reduce **Hold Switching HP time from 0.8 seconds to 0.25 seconds (250ms)** in *all* Switching rounds: Aim Training, Quick/Beginner/Advanced Finder, and Compare 2 Sens. Holding for less than the threshold only partially drains HP; release or move off-target to pause damage without resetting remaining health. Keep untouched targets fixed.
+- Update Switching sensitivity quality gates to reflect the new threshold: at least 3 completed HP targets and 0.75 seconds total on-target hold, with completion-rate-adjusted clears/second. New result snapshots record `switchHoldSeconds: 0.25` and `metricsVersion: 5` so history can distinguish versions; earlier history stays readable.
+- Rework Gridshot using an original **5 × 5 array of 25 possible target positions** at one fixed depth, with three simultaneous equal-size targets and no overlaps; respawn only the successfully hit target. This follows the *exercise structure* described in published research on Aim Lab Gridshot, not copied assets.
+- Increase Gridshot target diameter to about **61 pixels on a 1920 px wide viewport** (at 103° FOV), roughly twice the old orbs, and keep a compact cluster with about **91 px horizontal / 78 px vertical neighboring center spacing** at 1920 × 1080. Scale the geometry for ultrawide, portrait and changed FOV, adjusting vertical layout and size to keep all 25 grid cells inside the existing range and avoid overlap.
+- Reference: Donovan et al., *Assessment of human expertise and movement kinematics in first-person shooter games* (2022), https://pmc.ncbi.nlm.nih.gov/articles/PMC9744923/ ; Gridshot shown with three same-size targets randomized across 25 positions. Exact Aimlabs pixels are not standardized across hardware, so these are responsive implementation dimensions, not a claim of pixel-perfect cloning.
+- Add regression tests for 250ms HP behavior, hold threshold metadata, 25 reachable Gridshot positions and non-overlap on different FOV/resolution pairs, and non-target replacement. Existing warm-up scoring and History remain unchanged.
+
+
 ## Build 01.29 — Unified HP Hold Switching across all entry points (2026-12-17)
 
 - Apply the exact same Switching behavior to Aim Training, Quick/Beginner/Advanced Sens Finder, and Compare 2 Sens: hold the left mouse button over a target for roughly 0.8 s to drain HP. Initial and replacement targets have full HP, while untouched targets preserve their positions and remaining HP.
