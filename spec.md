@@ -184,3 +184,11 @@ All finder modes use Flick, Micro, Tracking, Switching. Quick 3 candidates x 4 x
 - Maintain per-round repositions and out-of-view time. Comparison quality-gates reject runs with more than two reposition events or 1.4 seconds outside. Preserve existing scoring and local history compatibility.
 - The redrawn target resets acquisition timing for the new target. Brief offscreen periods are possible for real camera movement; the intent is to avoid stranded targets that require searching outside the visible training area.
 - Regression test with deliberate camera rotations, aiming mode transitions and stationary Tracking to ensure visibility and no false Hit/Miss events. Real game-feel validation remains outstanding.
+
+
+## Build 01.19 — Flick 180° fixed forward hemisphere (supersedes camera-relative spawning from Build 01.17/01.18)
+- Fixed world target volume for the full round: angle around original forward direction (+Z) must remain within the front 180° hemisphere (with inset), z in front of the player and before the far wall, and physical x/y bounds inside the room. Validate full target sphere radius against the surfaces.
+- Candidate generation may use the camera view for a visible target *only when the resulting world position also passes the room bounds*. Camera movement never shifts the fixed world bounds. If the player looks behind, there is no valid visible front-range location; new targets are parked safely inside the room rather than spawned behind it.
+- Offscreen target recovery tries to reposition inside the intersection of screen visibility and fixed world range. It does not count a click/hit, and it does not relocate outside the arena just to keep a target on-screen. Flick HUD indicates returning to the front when looking backwards.
+- Tracking's animated target positions are constrained to the same physical world volume. Deep camera-turn cases skip unnecessary per-frame candidate searches.
+- Automated tests check containment across wide camera yaw, screen aspect ratios and FOVs; human visual assessment remains needed.
