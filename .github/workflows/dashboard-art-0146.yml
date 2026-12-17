@@ -1,0 +1,44 @@
+name: Build original Dashboard portrait asset (01.46)
+on:
+  push:
+    branches: [feat/dashboard-fidelity-0146]
+    paths:
+      - '.github/workflows/dashboard-art-0146.yml'
+permissions:
+  contents: write
+jobs:
+  build-portrait:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Fetch high resolution independent Reyna artwork (not a mockup crop)
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 - <<'PY'
+          import io, urllib.request
+          from pathlib import Path
+          from PIL import Image
+          url='https://media.valorant-api.com/agents/a3bfb853-43b2-7238-a4f1-ad90e9e46bcc/fullportrait.png'
+          req=urllib.request.Request(url,headers={'User-Agent':'ValoSensLab/1.0'})
+          with urllib.request.urlopen(req, timeout=25) as response:
+              raw=response.read()
+          image=Image.open(io.BytesIO(raw)).convert('RGBA')
+          assert image.width >= 1500 and image.height >= 1500, f'Expected high-res portrait, got {image.size}'
+          dest=Path('assets/dashboard-reyna-portrait-0146.webp')
+          image.save(dest, format='WEBP', quality=93, method=6)
+          with Image.open(dest) as result:
+              assert result.size==image.size and result.mode=='RGBA'
+          print(f'{dest} source={image.size} bytes={dest.stat().st_size}')
+          PY
+      - name: Commit generated high-resolution illustration to feature branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/dashboard-reyna-portrait-0146.webp
+          if ! git diff --cached --quiet; then
+            git commit -m "assets: import high resolution Reyna source portrait for Dashboard 01.46"
+            git push origin HEAD:feat/dashboard-fidelity-0146
+          fi
