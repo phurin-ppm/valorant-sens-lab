@@ -1,6 +1,17 @@
-> **Handoff / Continuation (updated 2026-12-17, UI Build 01.40).** Start here when a chat reaches its limit. This file distinguishes the existing implementation from the long-term product specification below. The older V2 requirements remain preserved; they are *not* all implemented.
+> **Handoff / Continuation (updated 2026-12-17, UI Build 01.41).** Start here when a chat reaches its limit. This file distinguishes the existing implementation from the long-term product specification below. The older V2 requirements remain preserved; they are *not* all implemented.
 
 # CURRENT PROJECT HANDOFF — READ FIRST
+
+## CURRENT PRIORITIES AND QA — Build 01.41
+
+**User's most recent request:** finish visual/graphic polish and re-layout Find Your Sens with balanced left/right and top/bottom placement so desktop setup lives within ONE viewport. The real deployed screenshot, not an image mockup, is the acceptance target.
+
+- **Reference priority:** crisp cinematic purple/pink Dashboard with precise image crop, two-line “Find Your Sens. / Refine Your Aim.” hero, legible feature cards, sidebar with consistent line icons, and no redundant card arrows or unrelated DPI/eDPI symbols.
+- **Implemented in 01.41:** `assets/lab-icons.js` creates a consistent SVG icon set for navigation and main headings; `assets/fidelity-0141.css` corrects proportions and provides a balanced 2-column Finder with compact native test controls and the four-step illustrated explainer in the same viewport. Existing Sens tests and mouse/aim engine remain unchanged.
+- **Actual automated browser verification (Chromium/Playwright):** at 1366×768, Finder document height = 768px and viewport = 768px; at 1920×1080, both are 1080px; at 1100×740, both are 740px. No horizontal overflow or browser JavaScript errors were observed in these test runs. Smaller mobile screens intentionally scroll vertically.
+- **Persistent graphics warning:** upscaling or sharpening existing low-bitrate WebPs can improve presentation but cannot guarantee true original detail. Judge final quality by actual screenshot next to user's reference. A green CI pass alone is insufficient for visual acceptance.
+- **QA process:** feature branch `fix/ref-quality-finder-one-screen-0141` generates Chromium screenshots (desktop/mobile) and evaluates viewport metrics; the clean release branch `fix/vsl-quality-release-0141` contains only production-ready source changes and tests. Do not merge screenshot scaffolding/workflow files into production.
+- **Explicit user preference:** no placeholder Ghost/Phantom 3D models and no returning to unrelated features while graphics and Finder layout need work; keep the existing arena viewmodel hidden. Do not keep asking for ref again, it was already provided.
 
 ## Repository, live site and current direction
 - Repository: https://github.com/phurin-ppm/valorant-sens-lab
@@ -14,7 +25,7 @@
 - All visible progress figures must come from actual local history; never use mocked 82.6 / 35.8% / 6h42m as real user data.
 
 ## CURRENT ACTUAL IMPLEMENTATION (do not confuse with long-term React/Three.js plan)
-- As of Build **01.39**, this is a **static single-page HTML/JavaScript app** at \`index.html\`; it is **not yet a React + Vite + Three.js application**. Main logic, UI templates, and the perspective-projecting Canvas 2D training range reside in the large inline script in \`index.html\`.
+- As of Build **01.41**, this is a **static single-page HTML/JavaScript app** at \`index.html\`; it is **not yet a React + Vite + Three.js application**. Main logic, UI templates, and the perspective-projecting Canvas 2D training range reside in the large inline script in \`index.html\`.
 - Presentation layers: \`assets/premium-ui.css\` → \`assets/cinematic-v2.css\` and \`assets/cinematic-v2.js\` → \`assets/visual-refine.css\` → new \`assets/ux-quality.css\` and \`assets/ux-quality.js\` in Build 01.40.
 - These scripts enhance the rendered DOM **after** the legacy \`render()\` runs. No change to Pointer Lock, mouse sensitivity conversions, firing, collision, tracking, or scoring is needed for a visual update.
 - Training modes actually playable: Flick (center → peripheral → center), Micro, Tracking (two-axis path), Switching (0.10-second HP hold), MovingSwitch (horizontal moving HP targets), separate Gridshot warm-up. Finder: Quick, Beginner, Advanced, compare two Sens (Duel). Sessions and settings stored locally.

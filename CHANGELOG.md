@@ -1,5 +1,13 @@
 # Changelog
 
+## Build 01.41 — Verified Finder layout, consistent icons, image detail (2026-12-17)
+
+- Replace mismatched Unicode navigation symbols with cohesive 24×24 inline SVG icons (no font dependency), matching active-state glow and clickable focus behavior.
+- Correct Dashboard title to two intentional lines across desktop widths and improve hero/card framing, contrast, typography and component spacing.
+- Make Find Your Sens a balanced vertically centered two-column tool page, retaining every active control and compact method/metrics explainer. Automatic browser captures verified document scroll height equals viewport at 1366×768, 1920×1080 and 1100×740; mobile uses normal vertical stacking. No hidden test steps.
+- Add smoke tests for production visual layers and `spec.md` handoff update. Keep the rendered arena gun overlays disabled.
+- Image source sharpness is a separate manual acceptance gate: do not claim photorealistic parity just because an upscaled file is larger.
+
 ## Build 01.40 — UI layout/UX readability and continuity handoff (2026-12-17)
 
 - Add `assets/ux-quality.css` and `assets/ux-quality.js` after existing visual layers, isolated from gameplay scoring.
