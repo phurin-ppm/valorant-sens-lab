@@ -407,3 +407,31 @@ body:has(#page .cin-dashboard) #site-header nav button.active .nav-glyph{
   padding:17px!important;
  }
 }
+
+/* Final reference alignment: sidebar's icon/text columns and vertical
+   navigation rhythm match the approved 1672px design. */
+@media(min-width:1500px){
+ body:has(#page .cin-dashboard) #site-header .site-brand{
+  gap:13px!important;padding-left:13px!important;
+ }
+ body:has(#page .cin-dashboard) #site-header .brand-emblem{
+  width:49px!important;height:52px!important;
+ }
+ body:has(#page .cin-dashboard) #site-header .brand-words{
+  font-size:18px!important;
+ }
+ body:has(#page .cin-dashboard) #site-header .brand-words small{
+  font-size:15px!important;
+ }
+ body:has(#page .cin-dashboard) #site-header nav{
+  margin-left:4px!important;width:calc(100% - 4px)!important;
+  padding-top:8px!important;
+ }
+ body:has(#page .cin-dashboard) #site-header nav button{
+  height:48px!important;min-height:48px!important;
+  padding-left:24px!important;gap:23px!important;
+ }
+ body:has(#page .cin-dashboard) #site-header nav button:has([data-cin-separator]){
+  margin-top:8px!important;
+ }
+}
