@@ -617,7 +617,46 @@ function render(){renderNav();let h=`<h1>${page}</h1>`;if(page==='Dashboard'){
   <strong>${history.length?esc(history[0].mode)+' · '+history[0].hits+'/'+history[0].shots+' hits':'ยังไม่มีผลทดสอบ เริ่มค้นหา Sens ของคุณได้เลย'}</strong>
   <button type="button" onclick="go('Progress & History')">ดูประวัติ ›</button>
  </div>`;
-}else if(page==='Find Your Sensitivity'){h+=`<p>Current: ${settings.sens.toFixed(3)} · ${settings.dpi} DPI. เปรียบเทียบแบบไม่แสดงค่า Sens ระหว่างรอบ ใช้โจทย์เดียวกันต่อค่า</p><div class="grid">${visualCard('Quick Test · 5–8 min','3 ค่า · ครบ 4 ทักษะ · 12 รอบ',btn('START QUICK',"findSens('Quick')"),'flick')}${visualCard('Beginner Test · 18–20 min','5 ค่า · ครบ 4 ทักษะ · 40 รอบ',btn('START BEGINNER',"findSens('Beginner')"),'mouse')}${visualCard('Advanced Test · 26–30 min','5 ค่า · ครบ 4 ทักษะ · 40 รอบ · เก็บข้อมูลนานขึ้น',btn('START ADVANCED',"findSens('Advanced')"),'tracking')}${visualCard('Compare 2 Sens · 3–6 min','เปรียบเทียบสองค่า · ครบ 4 ทักษะ',`<label>Candidate B <input id="candidate" type="number" min="0.001" max="10" step="0.001" value="${(settings.sens*1.1).toFixed(3)}"></label>${btn('COMPARE NOW','duel()')}`,'compare')}</div><p class="muted">Experimental comparison: results are provisional, not a validated optimal sensitivity.</p>`}else if(page==='Aim Training'){
+}else if(page==='Find Your Sensitivity'){
+ h+=`<div class="finder-top">
+ <div class="finder-title"><span class="finder-icon" aria-hidden="true">⊕</span><div>
+ <span class="page-kicker">SENSITIVITY CALIBRATION</span>
+ <h1>Find Your Sensitivity</h1>
+ <p>ทดสอบทักษะการเล็งหลายรูปแบบเพื่อค้นหาช่วง Sens ที่น่าทดลองต่ออย่างมีระบบ</p></div></div>
+ <div class="finder-steps" aria-label="ขั้นตอนการทดสอบ">
+ <span class="finder-step is-current"><span class="finder-step-number">1</span> ตั้งค่า</span>
+ <i class="finder-connector"></i><span class="finder-step"><span class="finder-step-number">2</span> ทดสอบ</span>
+ <i class="finder-connector"></i><span class="finder-step"><span class="finder-step-number">3</span> วิเคราะห์</span>
+ <i class="finder-connector"></i><span class="finder-step"><span class="finder-step-number">4</span> ผลลัพธ์</span>
+ </div></div>
+ <div class="finder-layout">
+  <section class="finder-panel"><h2><small>01.</small> ข้อมูลเมาส์ของคุณ</h2>
+    <div class="finder-profile-grid">
+      <label>DPI <input aria-label="Mouse DPI" type="number" min="100" max="32000" step="1" value="${settings.dpi}" oninput="update('dpi',this)"></label>
+      <label>VALORANT Sens <input aria-label="VALORANT Sensitivity" type="number" min=".001" max="10" step=".001" value="${settings.sens}" oninput="update('sens',this)"></label>
+    </div>
+    <div class="finder-info-block"><span>eDPI ปัจจุบัน</span><strong id="finderEDPI">${(settings.dpi*settings.sens).toFixed(0)}</strong></div>
+    <p>ค่า Sens และ DPI บันทึกอัตโนมัติ · ตรวจการจับคู่ cm/360° ได้ที่ Settings</p>
+    <button type="button" onclick="go('Settings')">⚙ Mouse Calibration &amp; Settings</button>
+  </section>
+  <section class="finder-panel"><h2><small>02.</small> เลือกแบบทดสอบ</h2>
+    <div class="finder-option-list">
+      <button type="button" class="finder-choice ${finderChoice==='Quick'?'is-selected':''}" data-mode="Quick" aria-pressed="${finderChoice==='Quick'}" onclick="selectFinderMode('Quick')"><strong>Quick Test</strong><small>5–8 นาที · 3 ค่า Sens</small></button>
+      <button type="button" class="finder-choice ${finderChoice==='Beginner'?'is-selected':''}" data-mode="Beginner" aria-pressed="${finderChoice==='Beginner'}" onclick="selectFinderMode('Beginner')"><strong>Beginner</strong><small>18–20 นาที · 5 ค่า</small></button>
+      <button type="button" class="finder-choice ${finderChoice==='Advanced'?'is-selected':''}" data-mode="Advanced" aria-pressed="${finderChoice==='Advanced'}" onclick="selectFinderMode('Advanced')"><strong>Advanced</strong><small>26–30 นาที · 5 ค่า</small></button>
+    </div>
+    <p>ฝึกครบ 4 ทักษะหลัก: Flick · Micro · Tracking · Switching</p>
+    <div class="finder-compare">
+      <label>Compare 2 Sens · ค่า B
+        <input id="candidate" type="number" min=".001" max="10" step=".001" value="${(settings.sens*1.1).toFixed(3)}">
+      </label><button type="button" onclick="duel()">COMPARE NOW</button>
+    </div>
+    <div style="margin-top:11px"><button type="button" onclick="compareSens()">↗ เทียบค่า Sens เดิมกับค่าที่ต่ำกว่า 15%</button></div>
+  </section>
+ </div>
+ <div class="finder-start"><button class="primary" type="button" onclick="startFinderChoice()">▶ เริ่มการทดสอบ · <span id="finderCurrentMode">${{Quick:'QUICK · 5–8 นาที',Beginner:'BEGINNER · 18–20 นาที',Advanced:'ADVANCED · 26–30 นาที'}[finderChoice]}</span></button></div>
+ <p class="finder-note">การเปรียบเทียบยังเป็นระบบทดลอง ไม่สามารถรับรอง Sens ที่ดีที่สุดได้จากการทดสอบเพียงรอบเดียว · Aim Coach วิเคราะห์การเล็งในเบราว์เซอร์</p>`;
+}else if(page==='Aim Training'){
  const drills=[
   {mode:'Flick',name:'Center Flick',detail:'ยิงกลาง → Flick เป้าข้าง → กลับกลาง'},
   {mode:'Micro',name:'Micro Precision',detail:'เป้าเล็กในสนามเดิม · ยิงโดนแล้วเปลี่ยน'},
