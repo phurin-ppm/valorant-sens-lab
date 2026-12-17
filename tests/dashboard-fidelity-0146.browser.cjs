@@ -38,6 +38,7 @@ async function main(){
      cardPseudo:cards.map(e=>getComputedStyle(e,'::after').content),
      history:r(el('.cin-progress')),
      horizontalOverflow:document.documentElement.scrollWidth>innerWidth+2,
+     overflowDetails:{documentWidth:document.documentElement.scrollWidth,bodyWidth:document.body.scrollWidth,viewport:innerWidth,culprits:Array.from(document.querySelectorAll('*')).filter(e=>e.getBoundingClientRect().right>innerWidth+3&&getComputedStyle(e).position!=='absolute').slice(0,12).map(e=>({tag:e.tagName,className:String(e.className?.baseVal||e.className).slice(0,90),right:Math.round(e.getBoundingClientRect().right),width:Math.round(e.getBoundingClientRect().width)}))},
      tabTargets:cards.map(e=>({tag:e.tagName,href:e.getAttribute('href'),onclick:e.getAttribute('onclick'),tabIndex:e.tabIndex})),
      links:Array.from(document.querySelectorAll('#site-header nav button')).length,
      bodyScrollHeight:document.documentElement.scrollHeight
@@ -45,6 +46,9 @@ async function main(){
    });
    assert.equal(errors.length,0,v.width+' JS errors '+errors.join('; '));
    assert.equal(info.cards.length,3,v.width+' expects three cards');
+   if(info.horizontalOverflow) console.log('OVERFLOW DIAG '+v.width,JSON.stringify(info.overflowDetails));
+   await page.screenshot({path:'qa/dashboard-0146/dashboard-'+v.width+'x'+v.height+'.png',fullPage:v.width<=1100});
+   fs.writeFileSync('qa/dashboard-0146/metrics-'+v.width+'x'+v.height+'.json',JSON.stringify(info,null,2));
    assert.equal(info.horizontalOverflow,false,v.width+' horizontal page overflow');
    assert.ok(info.portrait.loaded && info.portrait.width>=1500,v.width+' portrait is missing or low resolution: '+JSON.stringify(info.portrait));
    for(const [i,img] of info.cardImages.entries()){
@@ -60,8 +64,6 @@ async function main(){
     assert.ok(info.cards[0].height>=230,v.width+' feature cards too short');
     assert.ok(info.hero.height>=300&&info.hero.height<=440,v.width+' hero height visually out of bounds: '+info.hero.height);
    }
-   await page.screenshot({path:'qa/dashboard-0146/dashboard-'+v.width+'x'+v.height+'.png',fullPage:v.width<=1100});
-   fs.writeFileSync('qa/dashboard-0146/metrics-'+v.width+'x'+v.height+'.json',JSON.stringify(info,null,2));
    console.log('PASS geometry / artwork / arrow-free / typography at '+v.width+'x'+v.height,JSON.stringify({hero:info.hero.height,card:info.cards[0].height,portrait:info.portrait,history:info.history.bottom,overflow:info.horizontalOverflow}));
    if(v.width===1672){
     const targets=['Find Your Sensitivity','Aim Training','Crosshair Studio'];
