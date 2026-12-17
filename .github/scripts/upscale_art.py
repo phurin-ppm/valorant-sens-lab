@@ -37,7 +37,7 @@ def upscale(img,tile=160,pad=12):
         arr=np.asarray(region,dtype=np.float32)/255.0
         tensor=torch.from_numpy(arr).permute(2,0,1).unsqueeze(0)
         with torch.inference_mode():result=model(tensor)
-        result=result.clamp_(0,1).squeeze(0).permute(1,2,0).numpy()
+        result=result.detach().clamp(0,1).squeeze(0).permute(1,2,0).numpy()
         result=Image.fromarray((result*255+0.5).astype("uint8"),"RGB")
         cropped=result.crop(((x-sx)*scale,(y-sy)*scale,(end_x-sx)*scale,(end_y-sy)*scale))
         dest.paste(cropped,(x*scale,y*scale))
