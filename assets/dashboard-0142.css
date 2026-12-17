@@ -346,3 +346,11 @@
  #page .cin-dashboard .cin-progress{margin-top:9px;min-height:91px;padding:10px 13px}
  #page .cin-dashboard .cin-history-chart{height:66px}
 }
+
+/* Ref comparison: expose the complete upper floating citadel in the panoramic
+   scene, and suppress a secondary navigation row absent from the Dashboard
+   reference (other pages retain the original secondary menu). */
+@media(min-width:801px){
+ #page .cin-dashboard .cin-hero{background-position:center 5%!important}
+ body:has(#page .cin-dashboard) #site-header .nav-more{display:none}
+}
