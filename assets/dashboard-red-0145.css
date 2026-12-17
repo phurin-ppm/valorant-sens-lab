@@ -1,0 +1,296 @@
+/* BUILD 01.45 — Crimson Reyna Dashboard. Dashboard-only; Finder / Aim engine preserved.
+   High-quality scene assets are independent image crops: no flattened UI or fake stats. */
+:root{--red-lab:#ff3656;--red-lab-deep:#b70f2b;--red-lab-line:#f93d59;--red-lab-ink:#100b10}
+body:has(#page .cin-dashboard){background:#0d0a10;color:#fff}
+body:not(.arena-running):has(#page .cin-dashboard)>main{
+ background:radial-gradient(ellipse 95% 60% at 90% 15%,#5e151a29,transparent 66%),#100c12;
+}
+body:has(#page .cin-dashboard) #site-header{
+ background:linear-gradient(170deg,#100e12 0%,#0b0b11 63%,#220e18 100%)!important;
+ border-right:1px solid #582c39!important;box-shadow:12px 0 38px #06040acc;
+ scrollbar-color:#904152 #1a1015;
+}
+body:has(#page .cin-dashboard) #site-header:before{
+ opacity:1;background:linear-gradient(180deg,transparent 2%,#220c12a2 62%),url("sidebar-ruins-red.webp") center bottom/100% auto no-repeat;
+ height:47%;border-top:1px solid #80334b26;
+}
+body:has(#page .cin-dashboard) #site-header:after{display:none}
+body:has(#page .cin-dashboard) #site-header .brand-emblem path:nth-child(1){fill:#fe3858}
+body:has(#page .cin-dashboard) #site-header .brand-emblem path:nth-child(2){fill:#f22d46}
+body:has(#page .cin-dashboard) #site-header .brand-emblem path:nth-child(3){fill:#ffb3bc}
+body:has(#page .cin-dashboard) #site-header .brand-words small{color:#ff485f}
+body:has(#page .cin-dashboard) #site-header .brand-build{
+ background:#34131d;border-color:#ef455d;color:#ffd3dc;font-weight:800;
+}
+body:has(#page .cin-dashboard) #site-header nav button{
+ color:#f1eaf0;font-size:13px;font-weight:650;
+}
+body:has(#page .cin-dashboard) #site-header nav button:hover{
+ background:#601828bb;border-color:#d93e598c;
+}
+body:has(#page .cin-dashboard) #site-header nav button.active{
+ background:linear-gradient(100deg,#862033d6,#511724d8)!important;
+ color:white!important;border:1px solid #ff4660!important;
+ box-shadow:inset 0 0 14px #ff456228,0 0 17px #f5234655!important;
+}
+body:has(#page .cin-dashboard) #site-header nav .nav-glyph,
+body:has(#page .cin-dashboard) #site-header nav button.active .lab-icon{color:#ffc2ca}
+body:has(#page .cin-dashboard) #site-header .nav-more>summary{color:#baa5ab}
+body:has(#page .cin-dashboard) #site-header .header-status{color:#efdedf}
+body:has(#page .cin-dashboard) #site-header .header-status:before{
+ content:"";display:inline-block;width:7px;height:7px;vertical-align:middle;
+ border-radius:50%;margin-right:7px;background:#36ecac;box-shadow:0 0 10px #35e7b399;
+}
+#page .cin-dashboard{max-width:1640px;width:100%}
+#page .cin-dashboard .cin-hero{
+ min-height:390px!important;
+ margin:-1px -23px 12px!important;
+ padding:58px clamp(25px,2.7vw,44px) 29px!important;
+ background:#140c12 url("hero-reyna-red.webp") 50% 45%/cover no-repeat!important;
+ display:flex;align-items:center!important;gap:18px;box-shadow:none!important;
+}
+#page .cin-dashboard .cin-hero::before{
+ background:linear-gradient(90deg,
+ rgba(10,9,14,.96) 0%,rgba(10,9,15,.91) 19%,rgba(11,9,16,.60) 33%,
+ rgba(12,9,15,.11) 48%,rgba(11,8,15,.02) 69%,rgba(10,7,14,.22) 100%)!important;
+ z-index:0;
+}
+#page .cin-dashboard .cin-hero::after{
+ background:linear-gradient(0deg,#110c13b5,transparent);
+ height:48px;z-index:0;
+}
+#page .cin-dashboard .cin-hero-copy{
+ position:relative;z-index:1;
+ flex:1 1 490px;max-width:500px;min-width:0;align-self:center;
+}
+#page .cin-dashboard .cin-kicker{
+ font-size:12px!important;letter-spacing:.04em!important;
+ color:#f7eef0!important;text-shadow:0 2px 10px #0b080bd8;
+ font-weight:850;line-height:1.3;
+}
+#page .cin-dashboard .cin-kicker::first-letter{color:var(--red-lab)}
+#page .cin-dashboard .cin-hero h1{
+ color:#fff!important;
+ font-size:clamp(48px,5vw,79px)!important;
+ font-weight:900!important;font-style:italic;
+ letter-spacing:-.048em!important;line-height:1!important;
+ max-width:none!important;margin:14px 0 3px!important;
+ text-shadow:0 4px 22px #07070b85!important;
+}
+#page .cin-dashboard .red-hero-subtitle{
+ display:block;text-transform:uppercase;
+ font-size:clamp(11px,1.2vw,18px);letter-spacing:.27em;
+ color:#f8eaf0;font-style:italic;font-weight:650;white-space:nowrap;
+ margin:4px 0 14px;
+}
+#page .cin-dashboard .red-hero-subtitle::after{
+ display:block;content:"";margin-top:9px;width:65px;height:3px;
+ background:linear-gradient(90deg,#ff3252,transparent);
+}
+#page .cin-dashboard .cin-hero-copy p{
+ max-width:447px!important;color:#eee5e8!important;
+ font-size:clamp(13px,1.13vw,16px)!important;line-height:1.55!important;
+ margin:0 0 19px!important;text-shadow:0 1px 6px #000d;
+}
+#page .cin-dashboard .cin-cta{
+ border:1px solid #ff5d6d!important;
+ background:linear-gradient(110deg,#f12743,#a91029)!important;
+ border-radius:10px!important;
+ box-shadow:0 0 21px #fb213f71,0 9px 24px #56051e91,inset 0 1px #ffffff45!important;
+ font-size:14px!important;font-weight:850!important;padding:11px 23px!important;
+ min-height:51px;letter-spacing:.005em;white-space:nowrap;
+}
+#page .cin-dashboard .cin-cta:hover{filter:brightness(1.13)}
+#page .cin-dashboard .cin-cta .lab-icon{color:white;width:20px;height:20px}
+#page .cin-dashboard .cin-sens-panel{
+ z-index:2;flex:0 0 clamp(268px,22vw,317px)!important;min-width:260px;
+ align-self:center;margin:17px 0 0 auto!important;padding:17px 17px 14px!important;
+ border:1px solid #fa485e!important;border-radius:16px!important;
+ background:linear-gradient(145deg,#170e16f5,#120d13e8)!important;
+ box-shadow:inset 0 1px #fff1,0 11px 34px #080408a8,0 0 12px #c51d355e!important;
+ backdrop-filter:blur(10px);
+ transform:none!important;
+}
+#page .cin-dashboard .cin-sens-heading{font-size:15px!important}
+#page .cin-dashboard .cin-sens-heading .lab-icon{color:#ff3e55}
+#page .cin-dashboard .cin-sens-edit{border:1px solid #a8485d80;background:#31171e;color:#ffe4ea}
+#page .cin-dashboard .cin-sens-value{
+ font-size:clamp(54px,4.5vw,72px)!important;font-weight:900;
+ margin-top:8px;color:#ff3d54!important;text-shadow:0 0 22px #d61a366b!important;
+}
+#page .cin-dashboard .cin-sens-sub{color:#e0d6dd;font-size:11px}
+#page .cin-dashboard .cin-sens-stats{border-top:1px solid #8c3c4d88;margin-top:14px}
+#page .cin-dashboard .cin-sens-stats span{
+ background:#24151de0;border:1px solid #934050e0;color:#f5e5e9;
+ border-radius:8px;font-size:12px;
+}
+#page .cin-dashboard .cin-feature-grid{gap:15px;margin-top:0!important}
+#page .cin-dashboard .cin-feature{
+ min-height:0!important;position:relative;isolation:isolate;
+ display:flex;flex-direction:column;
+ overflow:hidden;border:1px solid #f03250!important;
+ background:#0e0c11!important;
+ border-radius:14px!important;
+ box-shadow:0 9px 28px #0a040bc0,inset 0 1px #ff72742a!important;
+ transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease!important;
+}
+#page .cin-dashboard .cin-feature:focus-visible{
+ outline:3px solid #ffc3ca!important;outline-offset:3px!important;
+}
+#page .cin-dashboard .cin-feature:hover{
+ transform:translateY(-3px);
+ box-shadow:0 13px 29px #080408,0 0 18px #ee284358!important;
+}
+#page .cin-dashboard .cin-feature-art{
+ flex:0 0 auto!important;
+ height:245px!important;aspect-ratio:auto!important;
+ width:100%!important;background:#1a101a;
+}
+#page .cin-dashboard .cin-feature-art img{
+ display:block;width:100%;height:100%!important;
+ object-fit:cover!important;object-position:center 48%!important;
+ image-rendering:auto;filter:none!important;transform:none!important;
+}
+#page .cin-dashboard .cin-feature-art::after{
+ content:"";position:absolute;inset:40% 0 0!important;height:auto!important;
+ background:linear-gradient(180deg,transparent,#120c11a8 64%,#100b12f2)!important;
+}
+#page .cin-dashboard .cin-feature-content{
+ flex:1 0 auto!important;
+ margin-top:-70px!important;min-height:135px!important;
+ padding:18px 17px 19px!important;
+ gap:7px!important;
+ background:linear-gradient(180deg,#100b1300,#100a13ae 28%,#100b11fa 67%)!important;
+ position:relative;z-index:2;pointer-events:none;
+}
+#page .cin-dashboard .cin-feature-content h2{
+ color:#fff!important;font-size:clamp(18px,1.45vw,23px)!important;
+ font-style:italic;font-weight:850;line-height:1.2;letter-spacing:-.025em;
+ text-shadow:0 2px 7px #050408c9;
+ display:flex;align-items:center;gap:9px;
+}
+#page .cin-dashboard .cin-feature-content h2 .lab-icon{
+ width:23px;height:23px;color:#ff3654;filter:drop-shadow(0 0 5px #e21d3b88)
+}
+#page .cin-dashboard .cin-feature-content p{
+ color:#f0e5e9!important;font-size:clamp(12px,1.0vw,15px)!important;
+ font-weight:450;line-height:1.36!important;max-width:43ch!important;
+ padding-right:33px;margin:0;
+ text-shadow:0 2px 5px #050408aa;
+}
+#page .cin-dashboard .cin-feature:after{
+ content:"›";position:absolute;right:16px;bottom:18px;z-index:5;
+ width:36px;height:38px;display:grid;place-items:center;
+ border:1px solid #fb4a60;border-radius:8px;
+ background:linear-gradient(120deg,#6d1026,#2e101b);
+ box-shadow:0 0 11px #f127494b;
+ color:white;font-size:28px;line-height:1;pointer-events:none;
+}
+#page .cin-dashboard .cin-progress{
+ min-height:145px!important;margin:16px 0 0!important;padding:16px 19px!important;
+ gap:14px;background:linear-gradient(130deg,#1f1119f0,#130f15)!important;
+ border:1px solid #f03250!important;border-radius:13px!important;
+ box-shadow:0 6px 24px #0b060ec2!important;
+}
+#page .cin-dashboard .cin-progress-intro{flex:0 0 220px!important}
+#page .cin-dashboard .cin-progress-intro h2{
+ font-size:18px!important;color:#fff;font-style:italic;font-weight:800;
+ letter-spacing:-.015em;
+}
+#page .cin-dashboard .cin-progress-intro h2 .lab-icon{width:22px;height:22px;color:#ff3654}
+#page .cin-dashboard .cin-progress-intro p{color:#e1d2d8!important;font-size:12px!important;line-height:1.45}
+#page .cin-dashboard .cin-history-chart{height:100px!important;min-width:175px;filter:hue-rotate(85deg) saturate(1.4)}
+#page .cin-dashboard .cin-metric{
+ border-left:1px solid #a9435665;padding-left:12px;
+}
+#page .cin-dashboard .cin-metric small{color:#efdfe5!important;font-size:11px}
+#page .cin-dashboard .cin-metric strong{
+ color:#fff;font-size:clamp(19px,1.8vw,27px);font-weight:850;
+}
+#page .cin-dashboard .cin-metric span{color:#79e4b8}
+#page .cin-dashboard .cin-history-button{
+ white-space:nowrap!important;
+ border:1px solid #ff425e!important;
+ background:linear-gradient(100deg,#8a1730,#3d121f)!important;
+ box-shadow:0 0 10px #c3203850;color:white;font-weight:650;
+ border-radius:8px;font-size:11px!important;
+}
+@media(min-width:1500px) and (min-height:860px){
+ #page .cin-dashboard .cin-hero{min-height:400px!important}
+ #page .cin-dashboard .cin-feature-art{height:236px!important}
+ #page .cin-dashboard .cin-feature-content{min-height:133px!important}
+}
+@media(max-width:1499px){
+ #page .cin-dashboard .cin-hero{min-height:348px!important;padding:40px 26px 28px!important}
+ #page .cin-dashboard .cin-hero h1{font-size:clamp(47px,4.7vw,65px)!important}
+ #page .cin-dashboard .red-hero-subtitle{font-size:11.5px}
+ #page .cin-dashboard .cin-feature-art{height:212px!important}
+ #page .cin-dashboard .cin-feature-content{min-height:121px!important;margin-top:-62px!important}
+ #page .cin-dashboard .cin-feature-content p{font-size:12px!important}
+ #page .cin-dashboard .cin-feature-content h2{font-size:18px!important}
+ #page .cin-dashboard .cin-progress{min-height:124px!important}
+ #page .cin-dashboard .cin-progress-intro{flex:0 0 180px!important}
+ #page .cin-dashboard .cin-progress-intro h2{font-size:15px!important}
+}
+@media(max-width:1149px){
+ #page .cin-dashboard .cin-hero{background-position:52% center!important}
+ #page .cin-dashboard .cin-sens-panel{min-width:210px;flex-basis:220px!important;padding:13px!important}
+ #page .cin-dashboard .cin-hero-copy p{font-size:12px!important;max-width:330px!important}
+ #page .cin-dashboard .cin-feature-art{height:172px!important}
+ #page .cin-dashboard .cin-feature-content{margin-top:-48px!important;min-height:115px!important;padding:12px 13px 15px!important}
+ #page .cin-dashboard .cin-feature-content h2{font-size:16px!important}
+ #page .cin-dashboard .cin-feature-content p{font-size:10.5px!important}
+ #page .cin-dashboard .cin-progress{flex-wrap:wrap}
+ #page .cin-dashboard .cin-progress-intro{flex:0 0 180px!important}
+}
+@media(max-width:800px){
+ body:has(#page .cin-dashboard) #site-header:before{display:none}
+ body:has(#page .cin-dashboard) #site-header .ux-mobile-menu{
+  color:#fff;border-color:#b6435a;background:#431624;
+ }
+ #page .cin-dashboard .cin-hero{background-position:51% center!important}
+ #page .cin-dashboard .cin-feature-grid{gap:11px}
+ #page .cin-dashboard .cin-feature-art{height:170px!important}
+ #page .cin-dashboard .cin-feature-content{margin-top:-38px!important}
+}
+@media(max-width:630px){
+ #page .cin-dashboard .cin-hero{min-height:440px!important;flex-direction:column;padding:25px 20px!important}
+ #page .cin-dashboard .cin-hero-copy{align-self:stretch;flex:0 0 auto}
+ #page .cin-dashboard .cin-hero h1{font-size:45px!important}
+ #page .cin-dashboard .red-hero-subtitle{white-space:normal}
+ #page .cin-dashboard .cin-sens-panel{min-width:230px;max-width:260px;align-self:flex-end;flex-basis:auto!important;margin:3px 0 0!important}
+ #page .cin-dashboard .cin-feature-grid{grid-template-columns:1fr}
+ #page .cin-dashboard .cin-feature-art{height:225px!important}
+ #page .cin-dashboard .cin-feature-content{min-height:125px!important;margin-top:-64px!important;padding:17px!important}
+ #page .cin-dashboard .cin-feature-content h2{font-size:20px!important}
+ #page .cin-dashboard .cin-feature-content p{font-size:13px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #page .cin-dashboard .cin-feature,
+ #page .cin-dashboard .cin-feature-art img{transition:none!important}
+ #page .cin-dashboard .cin-feature:hover{transform:none}
+}
+
+/* Short desktop browser viewports: keep the History bar visible, not
+   clipped beneath the fold. Reductions target art height and spare padding,
+   not readable labels or live data. */
+@media (min-width:1150px) and (max-height:835px){
+ #page .cin-dashboard .cin-hero{
+  min-height:322px!important;
+  padding:33px 26px 20px!important;
+  margin-bottom:10px!important;
+ }
+ #page .cin-dashboard .cin-hero h1{margin-top:9px!important;font-size:clamp(47px,4.5vw,66px)!important}
+ #page .cin-dashboard .cin-sens-panel{margin-top:7px!important}
+ #page .cin-dashboard .cin-feature-art{height:197px!important}
+ #page .cin-dashboard .cin-feature-content{
+  min-height:117px!important;margin-top:-62px!important;
+  padding:13px 16px 15px!important;
+ }
+ #page .cin-dashboard .cin-progress{
+  min-height:108px!important;margin-top:10px!important;
+  padding:10px 15px!important;
+ }
+ #page .cin-dashboard .cin-progress-intro p{font-size:11px!important}
+ #page .cin-dashboard .cin-history-chart{height:85px!important}
+}

@@ -9,7 +9,7 @@ const paths={
  sens:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/>',
  aim:'<path d="M12 2v6M12 16v6M2 12h6M16 12h6"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".9" fill="currentColor" stroke="none"/>',
  warmup:'<path d="M12 22c4.1 0 7-2.8 7-7 0-2.7-1.3-5.1-4-7.2-.3 2-1.1 3.1-2.1 3.5C13.4 6.4 11 3.6 8.7 2c.2 4.4-3.6 6.6-3.7 12.6C5 19 8 22 12 22Z"/><path d="M12 22c2.3 0 3.7-1.6 3.7-3.6 0-1.7-.8-3-2.5-4.2-.4 1.3-1.5 2.1-2 2.5-.4-1.4-1.1-2.4-2-3.1-.2 2.3-1 3.4-1 4.9C8.2 20.5 9.7 22 12 22Z"/>',
- crosshair:'<path d="M12 2v6M12 16v6M2 12h6M16 12h6"/><path d="M9 9h6v6H9z" stroke-width="1.7"/>',
+ crosshair:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M12 18v3M8 21h8M12 6.7v2M12 13.4v2M6.7 11h2M15.3 11h2"/><circle cx="12" cy="11" r="1.2" fill="currentColor" stroke="none"/>',
  history:'<path d="M3 20V13h4v7M10 20V8h4v12M17 20V4h4v16M2 21h20" stroke-linejoin="round"/>',
  settings:'<path d="M10.4 2h3.2l.6 2.3 1.7.7 2-.9 2.3 2.3-1 2 .7 1.6 2.1.7v3.3l-2.1.6-.7 1.8 1 2-2.3 2.2-2-.9-1.7.7-.6 2.2h-3.2l-.6-2.2-1.7-.7-2 .9-2.3-2.2 1-2-.7-1.8-2.1-.6v-3.3l2.1-.7.7-1.6-1-2L5.9 4l2 .9 1.7-.7.8-2.2Z"/><circle cx="12" cy="12" r="3.5"/>',
  stopwatch:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6M19 5l2 2"/>',

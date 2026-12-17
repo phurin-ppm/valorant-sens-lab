@@ -10,11 +10,11 @@ const spec=fs.readFileSync('spec.md','utf8');
 
 test('Build 01.43 preserves original visual layers and loads Dashboard polish last',()=>{
  assert.match(html,/assets\/fidelity-0141\.css\?v=01\.41/);
- assert.match(html,/assets\/lab-icons\.js\?v=01\.41/);
+ assert.match(html,/assets\/lab-icons\.js\?v=01\.45/);
  assert.match(html,/LabIcons\.apply\(page\)/);
- assert.match(html,/brand-build">01\.44<\/span>/);
+ assert.match(html,/brand-build">01\.45<\/span>/);
  assert.ok(html.indexOf('ux-quality.css?v=01.40')<html.indexOf('fidelity-0141.css?v=01.41'));
- assert.ok(html.indexOf('ux-quality.js?v=01.40')<html.indexOf('lab-icons.js?v=01.41'));
+ assert.ok(html.indexOf('ux-quality.js?v=01.40')<html.indexOf('lab-icons.js?v=01.45'));
 });
 
 test('Navigation uses a consistent screen-reader-neutral vector SVG icon set',()=>{
