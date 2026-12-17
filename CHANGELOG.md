@@ -1,5 +1,14 @@
 # Changelog
 
+## Build 01.14 — New tactical practice range hero (2026-12-17)
+
+- Replace the repeated large dashboard mouse artwork with an original futuristic tactical FPS practice-range scene inspired by VALORANT's angular architecture and red/black palette (not Riot game assets).
+- Illustrate a perspective training range with target bots, angular cover, red target outlines, architectural depth and subtle targeting HUD elements.
+- Keep the smaller dashboard module art distinct (mouse for sensitivity, sphere targets for aim training, reticle for crosshair).
+- Render artwork as lightweight inline SVG without external image downloads. No changes to gameplay logic or existing saved data.
+- JS syntax checked; browser visual inspection on the user's device remains pending.
+
+
 ## Build 01.13 — Progress analysis and coaching (2026-12-17)
 
 - Replaced the single-line Progress & History view with a full session overview: accuracy, attempts per second, active duration, and completion status.
