@@ -1,0 +1,36 @@
+name: Restore artwork resolution (one-off)
+on:
+  push:
+    branches: [fix/ref-quality-finder-one-screen-0141]
+    paths:
+      - ".github/workflows/upscale-art.yml"
+      - ".github/scripts/upscale_art.py"
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU super-resolution dependencies
+        run: |
+          python -m pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --no-cache-dir spandrel numpy pillow
+      - name: Download official Real-ESRGAN x2 restoration model
+        run: |
+          mkdir -p .cache
+          curl --retry 3 --fail -L "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.1/RealESRGAN_x2plus.pth" -o .cache/RealESRGAN_x2plus.pth
+          test $(stat -c%s .cache/RealESRGAN_x2plus.pth) -gt 1000000
+      - name: Restore images in overlapping CPU tiles
+        run: python .github/scripts/upscale_art.py
+      - name: Publish restored assets on branch for visual verification
+        run: |
+          git config user.name "GitHub Actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add assets/*-hq.webp
+          git diff --cached --quiet || git commit -m "assets: add AI-restored 2x WebP art for visual QA"
+          git push origin HEAD:${{ github.ref_name }}
