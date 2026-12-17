@@ -207,3 +207,11 @@ All finder modes use Flick, Micro, Tracking, Switching. Quick 3 candidates x 4 x
 - On transitioning from the 5-second READY countdown to active Flick gameplay, ignore firing input during the first 700 ms (no Hit/Shot/Miss) so an accidental mouse-capture/start click cannot instantly advance to a side target. Other drills and calibration remain unchanged.
 - Explicit READY guidance and in-game CENTER · HIT / CENTER · NEXT labels clarify which stage is active; role-gated collision means shooting the inactive anchor cannot award a hit.
 - Add tests to verify center-first start, input-arming grace interval and subsequent intentional transition. Requires a real-browser usability check on user's machine.
+
+
+## Build 01.23 — Shared bounds for Aim Training (and sensitivity rounds)
+- Direct Aim Training buttons (Flick, Micro, Tracking, Switching) use `startAimTraining(mode)`, with ordinary 60-second practice rounds; Finder continues to use its multi-candidate plan.
+- The original spawn routine followed current yaw/pitch for Micro, Tracking and Switching. It now generates targets in the stationary front training bay aligned with yaw=0/pitch=0 at round start, not the user's later mouse rotation. The bay fits within horizontal 0.48 and vertical 0.36 of the initial screen half-view including the target radius, and physically remains inside the world-space training room (front 180° hemisphere with wall/ceiling/floor margin).
+- Tracking oscillations and corrective positions must also satisfy both world and projected stage bounds. Switching uses the same envelope while retaining multiple separated targets; Flick retains its persistent center anchor and bounded side targets.
+- Changing mouse yaw/pitch remains unrestricted. A player can look away from a world-fixed target, but a newly generated target must never chase the mouse behind the room or outside the original practice bay. Target colors, audio, scoring and FPS control math remain unchanged.
+- Automated tests specifically cover Aim Training entry and bounds across multiple resolutions, three FOV values, and 60 seconds of Tracking. Validate the user's real viewport on-device; browser UI deployment and mouse-feel still require manual playtesting.
