@@ -1,0 +1,297 @@
+/* Dashboard QA candidate 01.42
+   Dashboard ONLY. No adjustments to practice/input/analysis, Finder or Aim Training.
+   Do not call visual-complete without screenshot comparison against user reference. */
+:root{
+ --db-bg:#100e27;
+ --db-panel:#201936;
+ --db-border:rgba(204,155,255,.46);
+ --db-purple:#ba80fa;
+ --db-copy:#e0d7ee;
+}
+/* A clear left column / immersive-range composition without cropping the
+   glowing sunset and floating island from the top of the real scene asset. */
+#page .cin-dashboard{
+ position:relative;
+ max-width:1600px;
+ margin-inline:auto;
+}
+#page .cin-dashboard .cin-hero{
+ min-height:395px;
+ margin-bottom:12px;
+ padding:66px clamp(29px,3.2vw,54px) 44px!important;
+ display:flex;
+ align-items:center;
+ gap:clamp(16px,2.6vw,36px);
+ background-image:url("hero-cinematic-hq.webp")!important;
+ background-size:cover!important;
+ background-position:center 33%!important;
+ background-repeat:no-repeat!important;
+ background-color:#15122b;
+ box-shadow:inset 0 -1px rgba(216,138,249,.18);
+}
+#page .cin-dashboard .cin-hero::before{
+ background:linear-gradient(90deg,
+  rgba(10,11,29,.98) 0%,
+  rgba(13,12,33,.96) 20%,
+  rgba(16,13,35,.83) 34%,
+  rgba(20,12,38,.38) 62%,
+  rgba(15,12,32,.33) 85%,
+  rgba(13,10,28,.58) 100%)!important;
+}
+#page .cin-dashboard .cin-hero::after{
+ height:58px;
+ background:linear-gradient(0deg,rgba(16,12,34,.71),transparent);
+}
+#page .cin-dashboard .cin-hero-copy{max-width:610px;min-width:0;flex:1 1 550px;}
+#page .cin-dashboard .cin-kicker{
+ font-size:12px;
+ font-weight:800;
+ letter-spacing:.135em;
+ color:#dab4ff;
+}
+#page .cin-dashboard .cin-hero h1{
+ max-width:660px;
+ font-size:clamp(42px,3.3vw,59px);
+ line-height:1.045;
+ font-weight:850;
+ margin:14px 0 15px;
+ letter-spacing:-.045em;
+ text-shadow:0 5px 22px rgba(4,3,13,.75);
+}
+#page .cin-dashboard .cin-hero h1 span{
+ white-space:nowrap;
+ background:linear-gradient(90deg,#c9aff9 0%,#d98cf0 100%);
+ -webkit-background-clip:text;
+ background-clip:text;
+}
+#page .cin-dashboard .cin-hero-copy p{
+ max-width:390px;
+ font-size:14px;
+ line-height:1.57;
+ color:#e7dff2;
+ margin:0 0 22px;
+ text-shadow:0 2px 11px rgba(5,4,18,.72);
+}
+#page .cin-dashboard .cin-cta{
+ display:inline-flex;
+ align-items:center;
+ gap:11px;
+ padding:12px 21px!important;
+ min-height:47px;
+ font-size:13px;
+ font-weight:750;
+ border-radius:10px;
+ border:1px solid #c18bff!important;
+ background:linear-gradient(100deg,#a14df2,#6842d7)!important;
+ box-shadow:0 9px 24px #7c41cb60,inset 0 1px #ffffff3a!important;
+ transition:transform .16s ease,filter .16s ease;
+}
+#page .cin-dashboard .cin-cta:hover{
+ filter:brightness(1.12);
+ transform:translateY(-1px);
+}
+/* A compact, genuinely readable settings card: no irrelevant DPI icons. */
+#page .cin-dashboard .cin-sens-panel{
+ flex:0 0 clamp(260px,22vw,316px);
+ min-width:260px;
+ margin:0 0 0 auto;
+ padding:18px 18px 17px!important;
+ border-radius:15px;
+ background:linear-gradient(145deg,rgba(35,27,65,.94),rgba(29,23,56,.93));
+ border:1px solid rgba(207,155,255,.82);
+ box-shadow:0 10px 35px #09051a9e,inset 0 1px #ffffff22,0 0 15px #9e59d62b;
+ backdrop-filter:blur(15px);
+}
+#page .cin-dashboard .cin-sens-heading{font-size:14px;line-height:1.4;}
+#page .cin-dashboard .cin-sens-heading .lab-icon{height:18px;width:18px;}
+#page .cin-dashboard .cin-sens-value{
+ font-size:clamp(48px,4.05vw,63px);
+ line-height:1.12;
+ margin-top:7px;
+ color:#d9b8ff;
+ text-shadow:0 0 16px #ad62fd7a;
+}
+#page .cin-dashboard .cin-sens-sub{
+ font-size:11px;
+ line-height:1.4;
+ color:#d9d1e9;
+}
+#page .cin-dashboard .cin-sens-stats{margin-top:14px;padding-top:11px;gap:7px;}
+#page .cin-dashboard .cin-sens-stats span{
+ padding:9px 5px;
+ font-size:12px;
+ border-color:#785d9d;
+ color:#e6ddfa;
+ background:rgba(73,58,103,.36);
+}
+#page .cin-dashboard .cin-sens-stats strong{font-size:13px;}
+/* Feature artwork should flow directly into its label, not look like a photo
+   crudely pasted on top of a separate blank text box. */
+#page .cin-dashboard .cin-feature-grid{gap:14px;margin-top:0;}
+#page .cin-dashboard .cin-feature{
+ position:relative;
+ min-width:0;
+ min-height:276px;
+ background:#191632;
+ border:1px solid rgba(171,120,222,.67);
+ border-radius:13px;
+ color:#f9f5ff;
+ box-shadow:0 9px 27px #0404158a,inset 0 1px #ffffff19;
+ outline-offset:3px;
+ isolation:isolate;
+ cursor:pointer;
+ text-decoration:none;
+ transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+#page .cin-dashboard .cin-feature:nth-child(1){border-color:rgba(95,185,248,.72);}
+#page .cin-dashboard .cin-feature:nth-child(2){border-color:rgba(207,123,248,.72);}
+#page .cin-dashboard .cin-feature:nth-child(3){border-color:rgba(195,115,242,.72);}
+#page .cin-dashboard .cin-feature:hover,
+#page .cin-dashboard .cin-feature:focus-visible{
+ transform:translateY(-2px);
+ border-color:#e2b9ff;
+ box-shadow:0 12px 30px rgba(8,5,29,.9),0 0 24px rgba(178,95,229,.31);
+}
+#page .cin-dashboard .cin-feature:focus-visible{
+ outline:3px solid #e4b6ff;
+}
+#page .cin-dashboard .cin-feature-art{
+ width:100%;
+ height:auto!important;
+ aspect-ratio:2.58 / 1;
+ position:relative;
+ overflow:hidden;
+ background-color:#18152d;
+}
+#page .cin-dashboard .cin-feature-art img{
+ display:block;
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ object-position:center 46%!important;
+ filter:none;
+ image-rendering:auto;
+ transform:none;
+ transition:transform .18s ease;
+}
+#page .cin-dashboard .cin-feature:nth-child(1) .cin-feature-art img{object-position:48% 38%!important}
+#page .cin-dashboard .cin-feature:nth-child(2) .cin-feature-art img{object-position:51% 52%!important}
+#page .cin-dashboard .cin-feature:nth-child(3) .cin-feature-art img{object-position:52% 46%!important}
+#page .cin-dashboard .cin-feature-art:after{
+ inset:auto 0 0;
+ height:45%;
+ background:linear-gradient(transparent,rgba(22,16,43,.73));
+}
+#page .cin-dashboard .cin-feature:hover .cin-feature-art img{transform:scale(1.018);}
+#page .cin-dashboard .cin-feature-content{
+ position:relative;
+ z-index:1;
+ padding:15px 17px 17px!important;
+ min-height:115px!important;
+ margin-top:-1px;
+ gap:7px;
+ background:linear-gradient(180deg,#211b3e 0%,#17142f 100%);
+}
+#page .cin-dashboard .cin-feature-content h2{
+ display:flex;
+ align-items:center;
+ gap:9px;
+ font-size:17px;
+ font-weight:800;
+ line-height:1.25;
+ letter-spacing:-.018em;
+ color:#f9f4ff;
+}
+#page .cin-dashboard .cin-feature-content h2 .lab-icon{width:20px;height:20px}
+#page .cin-dashboard .cin-feature-content p{
+ font-size:12px;
+ line-height:1.55;
+ font-weight:450;
+ color:#ddd3eb;
+ max-width:44ch;
+ margin:0;
+}
+#page .cin-dashboard .cin-progress{
+ min-height:112px;
+ margin-top:14px;
+ padding:17px 19px;
+ display:flex;
+ align-items:center;
+ gap:17px;
+ background:linear-gradient(112deg,#292243,#19172f 80%);
+ border:1px solid rgba(164,120,212,.6);
+ border-radius:13px;
+ box-shadow:0 8px 21px #05051578,inset 0 1px #ffffff16;
+}
+#page .cin-dashboard .cin-progress-intro{flex:0 1 205px;min-width:160px;}
+#page .cin-dashboard .cin-progress-intro h2{font-size:15px;line-height:1.4;}
+#page .cin-dashboard .cin-progress-intro p{font-size:11px;line-height:1.52;color:#d4cadd}
+#page .cin-dashboard .cin-history-chart{flex:1 1 215px;max-width:355px;height:84px;min-width:170px}
+#page .cin-dashboard .cin-metrics{display:flex;flex:1.2 1 315px;gap:9px;}
+#page .cin-dashboard .cin-metric{padding-left:12px;flex:1;}
+#page .cin-dashboard .cin-metric small{font-size:10px;color:#d5cbe4;letter-spacing:.01em}
+#page .cin-dashboard .cin-metric strong{font-size:21px;line-height:1.35;color:white;}
+#page .cin-dashboard .cin-metric span{font-size:10px;color:#86dcb0;}
+#page .cin-dashboard .cin-history-button{padding:10px 12px!important;min-height:37px;font-size:11px!important;white-space:nowrap;}
+/* Sidebar icons should match the reference as a cohesive line-art set. */
+#site-header nav button .nav-glyph{width:25px;height:25px}
+#site-header nav button .nav-glyph .lab-icon{
+ width:20px;
+ height:20px;
+ stroke-width:1.75px;
+ filter:none;
+}
+/* Keep hero/art composition usable on the smallest supported desktops. */
+@media(max-width:1320px){
+ #page .cin-dashboard .cin-hero{min-height:365px;padding:54px 26px 35px!important}
+ #page .cin-dashboard .cin-hero h1{font-size:clamp(35px,3.35vw,48px)}
+ #page .cin-dashboard .cin-sens-panel{flex-basis:256px;min-width:246px}
+ #page .cin-dashboard .cin-feature-content p{font-size:11.5px}
+ #page .cin-dashboard .cin-progress{flex-wrap:wrap}
+ #page .cin-dashboard .cin-progress-intro{flex:0 1 175px}
+ #page .cin-dashboard .cin-metrics{flex:1 1 58%}
+}
+@media(min-width:801px) and (max-height:800px){
+ #page .cin-dashboard .cin-hero{min-height:312px;padding-top:40px!important;padding-bottom:31px!important;}
+ #page .cin-dashboard .cin-hero h1{font-size:clamp(34px,3vw,51px)}
+ #page .cin-dashboard .cin-sens-panel{padding:13px 15px!important}
+ #page .cin-dashboard .cin-sens-value{font-size:49px}
+ #page .cin-dashboard .cin-feature{min-height:0}
+ #page .cin-dashboard .cin-feature-content{min-height:95px!important;padding:12px 14px!important}
+ #page .cin-dashboard .cin-feature-content h2{font-size:15px}
+ #page .cin-dashboard .cin-feature-content p{font-size:10.5px}
+ #page .cin-dashboard .cin-progress{min-height:100px;padding:11px 14px;margin-top:10px}
+ #page .cin-dashboard .cin-history-chart{height:75px}
+}
+@media(max-width:980px){
+ #page .cin-dashboard .cin-hero h1 span{white-space:normal}
+ #page .cin-dashboard .cin-progress{flex-wrap:wrap}
+ #page .cin-dashboard .cin-metrics{flex:1 1 100%}
+ #page .cin-dashboard .cin-history-chart{max-width:none}
+}
+@media(max-width:800px){
+ #page .cin-dashboard .cin-hero{min-height:390px;padding:33px 23px!important}
+ #page .cin-dashboard .cin-hero-copy{min-width:0}
+ #page .cin-dashboard .cin-sens-panel{flex:0 1 240px;min-width:0}
+ #page .cin-dashboard .cin-feature{min-height:0}
+ #page .cin-dashboard .cin-feature-content{min-height:108px!important}
+ #page .cin-dashboard .cin-feature-content p{font-size:11.4px}
+}
+@media(max-width:630px){
+ #page .cin-dashboard .cin-hero{min-height:485px;padding:26px 19px!important;background-position:59% 38%!important;}
+ #page .cin-dashboard .cin-hero h1{font-size:clamp(37px,9vw,46px)}
+ #page .cin-dashboard .cin-hero-copy p{font-size:12px}
+ #page .cin-dashboard .cin-sens-panel{width:min(235px,80%);margin:16px 0 0 auto;}
+ #page .cin-dashboard .cin-feature-grid{grid-template-columns:1fr;}
+ #page .cin-dashboard .cin-feature-art{aspect-ratio:2.58 / 1}
+ #page .cin-dashboard .cin-feature-content{min-height:94px!important}
+ #page .cin-dashboard .cin-feature-content h2{font-size:17px}
+ #page .cin-dashboard .cin-feature-content p{font-size:12px}
+ #page .cin-dashboard .cin-progress-intro{flex-basis:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ #page .cin-dashboard .cin-feature,
+ #page .cin-dashboard .cin-feature-art img,
+ #page .cin-dashboard .cin-cta{transition:none!important;}
+ #page .cin-dashboard .cin-feature:hover{transform:none}
+}
