@@ -6,27 +6,29 @@ const css=fs.readFileSync('assets/dashboard-recovery-0152.css','utf8');
 const history=fs.readFileSync('docs/visual-qa-lessons.md','utf8');
 const spec=fs.readFileSync('spec.md','utf8');
 
-test('01.52 activates ONLY surgical fix after good 01.50 baseline',()=>{
+test('01.53 activates ONLY surgical fix after good 01.50 baseline',()=>{
  const anchor='assets/dashboard-polish-0150.css?v=01.50';
- const updated='assets/dashboard-recovery-0152.css?v=01.52';
+ const updated='assets/dashboard-recovery-0152.css?v=01.53';
  assert.ok(html.includes(anchor)&&html.includes(updated));
  assert.ok(html.indexOf(updated)>html.indexOf(anchor));
  assert.ok(!html.includes('assets/dashboard-unified-0151.css?v=01.51'),'Rejected visual layer MUST be detached');
- assert.match(html,/brand-build">01\.52<\/span>/);
+ assert.match(html,/brand-build">01\.53<\/span>/);
 });
 
 test('No duplicate cover photo beneath menu text; one original image per card',()=>{
- assert.match(css,/background-image:none!important/);
+ assert.match(css,/background-image:radial-gradient/);
  assert.match(css,/aspect-ratio:436 \/ 220!important/);
  assert.match(css,/object-fit:contain!important/);
  assert.doesNotMatch(css,/url\(["']card-(?:aim|sens|crosshair)-ref-0148\.webp/);
  assert.doesNotMatch(css,/background-size:\s*cover/);
- assert.match(css,/margin-top:-17px!important/);
+ assert.match(css,/margin-top:-33px!important/);
 });
 
 test('Local card spacing and hero border only, no global page or data edits',()=>{
- assert.match(css,/max-width:1348px!important/);
+ assert.match(css,/max-width:none!important/);
  assert.match(css,/gap:22px!important/);
+ assert.match(css,/width:100%!important/);
+ assert.match(css,/rgba\(23,8,21,0\) 0%/);
  assert.match(css,/border-bottom:0!important/);
  assert.match(css,/height:58px!important/);
  assert.doesNotMatch(css,/#page \.cin-dashboard \.cin-progress[\s{]/);

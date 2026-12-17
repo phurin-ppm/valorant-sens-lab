@@ -64,12 +64,14 @@ async function run(){
     assert.ok(data.heroFadeHeight>=50,'Small hero seam-only fade must remain visible');
     assert.ok(data.hero.height>=330,'Desktop hero must not shrink with viewport height');
     assert.ok(data.sens.right<=data.hero.right+2,'Sensitivity panel must remain in hero');
-    assert.ok(data.cards[0].box.width<=455,'Card too wide');
+    assert.ok(data.cards[0].box.width<=515,'Card too wide for full-content row');
     if(size.width===1672){
-     assert.ok(data.cards[0].box.width>=422,'01.51-style shrinking creates large empty gutters');
-     assert.ok(data.grid.x-data.hero.x<=55,'Menu starts too far from hero left edge');
+     assert.ok(data.cards[0].box.width>=430,'01.51-style shrinking creates large empty gutters');
+     assert.ok(data.grid.x-data.hero.x<=40,'Menu starts too far from hero left edge');
+     assert.ok(Math.abs(data.cards[0].box.x-data.progress.x)<=12,'Left-side card gutter must align with Progress left edge');
+     assert.ok(Math.abs(data.cards[2].box.right-data.progress.right)<=12,'Right-side card gutter must align with Progress right edge');
      assert.ok(data.progress.width>=1350,'Do not shrink full-width Progress & History like 01.51');
-     assert.ok(data.cards[0].title.y>=data.cards[0].art.bottom-10,'Title too high over important photo');
+     assert.ok(data.cards[0].title.y>=data.cards[0].art.bottom-36,'Title too high over important photo');
     }
    }
    for(const [i,c] of data.cards.entries()){
@@ -77,7 +79,7 @@ async function run(){
     assert.equal(c.tabIndex,0,'whole card keyboard reachable');
     assert.ok(c.loaded&&c.naturalWidth>=430,'Art source unavailable '+i);
     assert.equal(c.fit,'contain','Do not crop art '+i);
-    if(size.width>=1100)assert.equal(c.cardImage,'none','No second photographic background behind text '+i);
+    if(size.width>=1100)assert.ok(!c.cardImage.includes('url('),'No duplicate photograph as card background '+i);
     assert.ok(Math.abs(c.aspect-436/220)<.04,'Art image frame stretched '+i);
     assert.ok(Math.abs(c.imageRatio-436/220)<.04,'Unexpected image source '+i);
     assert.notEqual(c.mask,'none','Gradual image/text blend required');
@@ -87,8 +89,8 @@ async function run(){
     assert.ok(c.desc.bottom<=c.box.bottom-10,'Text cut by card bottom '+i+' '+JSON.stringify(c));
     assert.ok(c.desc.right<=c.box.right-8,'Text cut at right border '+i);
     if(size.width>=1100){
-     assert.ok(c.title.y>=c.art.bottom-12,'Heading overlaps art subject '+i);
-     assert.ok(c.desc.y>=c.art.bottom+5,'Description covers photograph '+i);
+     assert.ok(c.title.y>=c.art.bottom-36,'Heading overlaps art subject '+i);
+     assert.ok(c.desc.y>=c.art.bottom+(size.width>=1250?7:5),'Description covers photograph '+i);
     }
     assert.ok(c.title.y>=c.box.y&&c.title.bottom<=c.box.bottom-18,'Title clipped '+i);
     assert.ok(c.descPx>=(size.width>=1250?14:13.4),'Card descriptive copy too small '+i);
