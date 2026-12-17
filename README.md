@@ -6,6 +6,7 @@ An experimental browser-based VALORANT sensitivity finder and aim training proto
 
 ## Latest visual refresh
 
+- **Build 01.41 — evidence-led visual and Finder layout correction:** cohesive crisp inline SVG navigation icons, a two-line Dashboard hero title and corrected art framing, stronger three-card type and contrast, a centered two-column Finder setup that fits a 1366×768 or 1920×1080 browser viewport without document scrolling (verified in Chromium), and preserved responsive/mobile layout. No simulated scores, game logic changes or low-poly weapons. See `spec.md` for QA acceptance criteria and limitations.
 - **Build 01.40 (UX readability / visual differentiation):** larger, responsive Dashboard typography/cards; five original and distinct Aim Training SVG previews; an informative visual four-stage Sens Finder guide beneath the active test controls; a collapsed, accessible menu at narrow viewports and high browser zoom. This is a UI enhancement, **not a claim that compressed raster imagery has achieved reference fidelity**. See `spec.md` for the current implementation and remaining image-quality gate.
 - **Build 01.39 (navigation cleanup):** full-card clickable Dashboard features, no little arrow buttons, no decorative icons alongside DPI/eDPI.
 - **Build 01.38 (visual quality correction):** replace the earlier flat illustration surfaces with four original bundled cinematic WebP graphics for the shooting-range hero, sensitivity card, aim-training card, and crosshair station. The website now uses the actual graphics rather than a standalone image mockup. Tighten reference-inspired dark-purple layout, lighting, type hierarchy, spacing and glow. No invented performance metrics are shown.
@@ -25,7 +26,7 @@ An experimental browser-based VALORANT sensitivity finder and aim training proto
 
 Open `index.html` in a modern desktop browser (Chrome or Edge recommended). The game uses Pointer Lock; click to activate the training arena. Settings are stored locally in your browser.
 
-## Build status — 01.40
+## Build status — 01.41
 
 - Finder modes: Quick, Beginner, Advanced, Sens Duel.
 - All finder modes cover Flick, Micro Adjustment, Tracking, and Target Switching.
