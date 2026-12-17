@@ -138,7 +138,7 @@ test('Warm-up has a dedicated navigation entry and keeps Aim Training card',()=>
 });
 
 
-test('Gridshot uses all 25 fixed 5x5 slots, with legible ~61px diameter on 1920px canvas',()=>{
+test('Gridshot uses all 25 fixed 5x5 slots, with legible ~61px diameter on 1920px canvas without overlapping on ultrawide',()=>{
  const s=makeGame();s.yaw=0;s.pitch=0;
  for(const [w,h] of [[1920,1080],[3440,1440],[1080,1920],[1280,800]])
  for(const fov of [60,103,120,130]){
@@ -152,8 +152,8 @@ test('Gridshot uses all 25 fixed 5x5 slots, with legible ~61px diameter on 1920p
    assert.equal(t.z,14,'all targets share same distance and apparent size');
    const projected=s.project(t);
    assert.ok(projected);
-   assert.ok(Math.abs(projected.r*2-w*.032)<.0001,
-    'equal-size target diameter should scale with viewport width');
+   assert.ok(Math.abs(projected.r*2-Math.min(w*.032,h*.06))<.0001,
+    'target diameter should scale with viewport while fitting ultrawide layouts');
    slots.push(t);
   }
   const a=s.project(slots[0]),b=s.project(slots[1]),below=s.project(slots[5]);
