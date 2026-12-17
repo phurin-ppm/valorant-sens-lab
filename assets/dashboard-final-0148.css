@@ -1,0 +1,293 @@
+/* Build 01.48 — final reference-accurate Dashboard composition.
+   Source: last approved 1672x941 red dashboard image.
+   Four independent exported art-only images at NATIVE display aspect ratio.
+   DO NOT use object-fit:cover or a scaled standalone Reyna portrait.
+   All labels, clicks and user data remain live HTML.
+*/
+body:has(#page .cin-dashboard) #site-header{
+ width:250px!important;max-width:250px!important;
+ background:linear-gradient(180deg,#0b070f,#140811 72%,#210b17)!important;
+}
+body:not(.arena-running):has(#page .cin-dashboard)>main{
+ margin-left:250px!important;width:calc(100% - 250px)!important;
+}
+#page .cin-dashboard{width:100%!important;max-width:none!important}
+#page .cin-dashboard .cin-hero{
+ display:flex!important;align-items:center!important;
+ box-sizing:border-box!important;
+ height:356px!important;min-height:356px!important;
+ margin:-1px -23px 0!important;
+ padding:30px 44px 28px 35px!important;
+ gap:6px!important;overflow:hidden!important;
+ background:#100711 url("hero-cinematic-ref-0148.webp") center center / cover no-repeat!important;
+ border-bottom:1px solid #f13e5963!important;
+ box-shadow:inset 0 -8px 22px #1805113d!important;
+ isolation:isolate!important;
+}
+#page .cin-dashboard .cin-hero::before{
+ position:absolute!important;inset:0!important;z-index:0!important;
+ background:linear-gradient(90deg,#08050f64 0%,#0b071035 26%,transparent 43%,transparent 75%,#09051257 100%)!important;
+}
+#page .cin-dashboard .cin-hero::after{
+ z-index:0!important;height:22px!important;
+ background:linear-gradient(180deg,transparent,#0d07128a)!important;
+}
+#page .cin-dashboard .cin-hero-reyna{display:none!important}
+#page .cin-dashboard .cin-hero-copy{
+ position:relative!important;z-index:2!important;
+ flex:1 1 490px!important;max-width:480px!important;min-width:0!important;
+ align-self:center!important;
+ transform:translateY(-5px)!important;
+}
+#page .cin-dashboard .cin-kicker{
+ font-size:13px!important;line-height:1.2!important;
+ letter-spacing:.04em!important;font-weight:850!important;
+}
+#page .cin-dashboard .cin-hero h1{
+ margin:15px 0 5px!important;
+ font-size:clamp(59px,4.65vw,75px)!important;
+ line-height:1!important;letter-spacing:-.045em!important;
+ font-weight:950!important;font-style:italic!important;
+}
+#page .cin-dashboard .red-hero-subtitle{
+ font-size:14px!important;letter-spacing:.28em!important;
+ margin:5px 0 17px!important;font-weight:750!important;
+}
+#page .cin-dashboard .red-hero-subtitle::after{
+ height:4px!important;margin-top:8px!important;width:79px!important;
+ background:#ff244f!important;box-shadow:0 0 15px #ef154e8e!important;
+}
+#page .cin-dashboard .cin-hero-copy p{
+ max-width:430px!important;margin:0 0 19px!important;
+ font-size:14.5px!important;line-height:1.5!important;
+ color:#f8eaf0!important;text-shadow:0 1px 6px #030205!important;
+}
+#page .cin-dashboard .cin-cta{
+ min-height:49px!important;padding:11px 23px!important;
+ font-size:16px!important;font-weight:850!important;
+ background:linear-gradient(105deg,#ff2151,#b9092e)!important;
+ border:1.5px solid #ff8399!important;border-radius:9px!important;
+ box-shadow:0 0 18px #ff235c80,0 5px 18px #16020faa!important;
+ transform:skewX(-5deg)!important;
+}
+#page .cin-dashboard .cin-sens-panel{
+ position:relative!important;z-index:3!important;
+ flex:0 0 310px!important;min-width:310px!important;
+ margin:0!important;padding:13px 18px 15px!important;
+ transform:translateY(1px)!important;
+ border:1.5px solid #ed254c!important;border-radius:16px!important;
+ background:linear-gradient(145deg,#160910f8,#0e0711f8)!important;
+ box-shadow:0 0 20px #ef134b35,0 8px 28px #05030ac9!important;
+}
+#page .cin-dashboard .cin-sens-heading{font-size:15px!important}
+#page .cin-dashboard .cin-sens-value{
+ font-size:clamp(63px,4.65vw,76px)!important;
+ line-height:1.15!important;color:#ff1f4b!important;
+ text-shadow:0 0 22px #e7225761!important;
+}
+#page .cin-dashboard .cin-sens-sub{font-size:12.5px!important}
+#page .cin-dashboard .cin-sens-stats{gap:9px!important;margin-top:12px!important}
+#page .cin-dashboard .cin-sens-stats span{
+ padding:7px 9px!important;font-size:13px!important;
+ border:1px solid #ad3349!important;
+}
+#page .cin-dashboard .cin-feature-grid{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ width:calc(100% - 21px)!important;gap:14px!important;
+ margin:0!important;
+}
+#page .cin-dashboard .cin-feature{
+ height:322px!important;min-height:322px!important;
+ display:flex!important;flex-direction:column!important;
+ overflow:hidden!important;isolation:isolate!important;
+ border:1.5px solid #ff2c53!important;border-radius:16px!important;
+ background:#140813!important;
+ box-shadow:0 0 17px #ff274547,inset 0 -1px 11px #c51a363a,0 7px 22px #08030ab7!important;
+}
+#page .cin-dashboard .cin-feature:focus-visible{
+ outline:3px solid #ffd6dc!important;outline-offset:3px!important;
+}
+#page .cin-dashboard .cin-feature-art{
+ display:block!important;width:100%!important;
+ height:218px!important;flex:0 0 218px!important;
+ aspect-ratio:auto!important;overflow:hidden!important;
+ background:none!important;
+}
+#page .cin-dashboard .cin-feature:nth-child(1) .cin-feature-art,
+#page .cin-dashboard .cin-feature:nth-child(2) .cin-feature-art,
+#page .cin-dashboard .cin-feature:nth-child(3) .cin-feature-art{
+ background-image:none!important;
+}
+#page .cin-dashboard .cin-feature-art img{
+ display:block!important;width:100%!important;height:100%!important;
+ object-fit:contain!important;object-position:center!important;
+ image-rendering:auto!important;
+ filter:none!important;transform:none!important;
+}
+#page .cin-dashboard .cin-feature:hover .cin-feature-art img{
+ transform:scale(1.008)!important;filter:brightness(1.035)!important;
+}
+#page .cin-dashboard .cin-feature-art::after{
+ content:"";position:absolute!important;inset:auto 0 0!important;
+ height:12px!important;pointer-events:none!important;
+ background:linear-gradient(180deg,transparent,#1a081270)!important;
+}
+#page .cin-dashboard .cin-feature-content{
+ position:relative!important;z-index:2!important;
+ box-sizing:border-box!important;
+ display:flex!important;flex-direction:column!important;
+ flex:1 1 auto!important;margin-top:0!important;
+ min-height:0!important;
+ gap:6px!important;padding:5px 20px 10px!important;
+ background:linear-gradient(180deg,#170911,#110810 85%)!important;
+ pointer-events:none!important;
+}
+#page .cin-dashboard .cin-feature-content h2{
+ margin:0!important;line-height:1.15!important;
+ font-size:clamp(20px,1.52vw,25px)!important;
+ font-style:italic!important;font-weight:900!important;
+ letter-spacing:-.025em!important;
+ color:white!important;text-shadow:0 2px 6px #030205!important;
+}
+#page .cin-dashboard .cin-feature-content h2 .lab-icon{
+ flex:none;width:24px!important;height:24px!important;
+ color:#ff365a!important;
+}
+#page .cin-dashboard .cin-feature-content p{
+ margin:0!important;padding:0!important;
+ font-size:clamp(12.7px,.94vw,14px)!important;
+ line-height:1.45!important;font-weight:500!important;
+ max-width:49ch!important;color:#fff1f4!important;
+}
+#page .cin-dashboard .cin-progress{
+ box-sizing:border-box!important;
+ width:calc(100% - 21px)!important;
+ height:164px!important;min-height:164px!important;
+ margin:29px 0 0!important;padding:18px 20px!important;
+ align-items:center!important;gap:15px!important;
+ border:1.5px solid #ff2551!important;border-radius:16px!important;
+ background:linear-gradient(110deg,#280713,#150811 62%,#200815)!important;
+ box-shadow:0 0 14px #fd224441,inset 0 -1px 8px #d317342e!important;
+}
+#page .cin-dashboard .cin-progress-intro{flex-basis:235px!important;min-width:0!important}
+#page .cin-dashboard .cin-progress-intro h2{
+ font-size:21px!important;font-style:italic!important;font-weight:900!important;
+}
+#page .cin-dashboard .cin-progress-intro p{
+ font-size:12.5px!important;line-height:1.5!important;
+}
+#page .cin-dashboard .cin-history-chart{
+ height:104px!important;min-width:175px!important;
+ filter:hue-rotate(83deg) saturate(1.6)!important;
+}
+#page .cin-dashboard .cin-metrics{flex:1.5 1 385px!important;gap:11px!important;min-width:0!important}
+#page .cin-dashboard .cin-metric{padding-left:13px!important}
+#page .cin-dashboard .cin-metric small{font-size:11.5px!important}
+#page .cin-dashboard .cin-metric strong{font-size:clamp(22px,1.95vw,31px)!important}
+#page .cin-dashboard .cin-metric span{font-size:10.5px!important}
+#page .cin-dashboard .cin-history-button{
+ min-height:44px!important;flex:none!important;
+ background:linear-gradient(105deg,#e51d44,#9b0823)!important;
+ border:1px solid #ff667d!important;border-radius:8px!important;
+ box-shadow:0 0 16px #fa2d5050!important;
+ font-weight:800!important;font-size:12px!important;padding:10px 13px!important;
+}
+/* Navigation matches 250px reference sidebar rather than shrinking text. */
+body:has(#page .cin-dashboard) #site-header nav button{
+ height:48px!important;min-height:48px!important;font-size:14px!important;
+}
+body:has(#page .cin-dashboard) #site-header .brand-emblem{width:46px!important;height:48px!important}
+body:has(#page .cin-dashboard) #site-header .brand-words{font-size:16px!important}
+body:has(#page .cin-dashboard) #site-header .brand-words small{font-size:14px!important}
+@media(min-width:1100px) and (max-width:1499px){
+ body:has(#page .cin-dashboard) #site-header{width:238px!important;max-width:238px!important}
+ body:not(.arena-running):has(#page .cin-dashboard)>main{
+  margin-left:238px!important;width:calc(100% - 238px)!important;
+ }
+ #page .cin-dashboard .cin-hero{
+  min-height:334px!important;height:334px!important;
+  padding:25px 26px 22px!important;
+  background-position:50% center!important;
+ }
+ #page .cin-dashboard .cin-hero h1{font-size:clamp(50px,4.5vw,65px)!important}
+ #page .cin-dashboard .cin-hero-copy p{font-size:13px!important;max-width:330px!important}
+ #page .cin-dashboard .cin-sens-panel{
+  flex-basis:254px!important;min-width:254px!important;
+  padding:13px!important;
+ }
+ #page .cin-dashboard .cin-sens-value{font-size:57px!important}
+ #page .cin-dashboard .cin-feature-grid,
+ #page .cin-dashboard .cin-progress{width:100%!important}
+ #page .cin-dashboard .cin-feature{height:297px!important;min-height:297px!important}
+ #page .cin-dashboard .cin-feature-art{height:186px!important;flex-basis:186px!important}
+ #page .cin-dashboard .cin-feature-content{padding:8px 13px 9px!important;gap:5px!important}
+ #page .cin-dashboard .cin-feature-content h2{font-size:clamp(18px,1.42vw,20px)!important}
+ #page .cin-dashboard .cin-feature-content p{font-size:12.3px!important;line-height:1.37!important}
+ #page .cin-dashboard .cin-progress{
+  height:143px!important;min-height:143px!important;
+  margin-top:15px!important;padding:12px!important;gap:10px!important;
+ }
+ #page .cin-dashboard .cin-progress-intro{flex-basis:182px!important}
+ #page .cin-dashboard .cin-progress-intro h2{font-size:16px!important}
+ #page .cin-dashboard .cin-progress-intro p{font-size:11px!important}
+ #page .cin-dashboard .cin-history-chart{height:93px!important}
+ #page .cin-dashboard .cin-metric strong{font-size:21px!important}
+ #page .cin-dashboard .cin-history-button{font-size:11px!important;padding:8px!important}
+}
+@media(min-width:1100px) and (max-height:820px){
+ #page .cin-dashboard .cin-hero{height:308px!important;min-height:308px!important}
+ #page .cin-dashboard .cin-feature{height:282px!important;min-height:282px!important}
+ #page .cin-dashboard .cin-feature-art{height:176px!important;flex-basis:176px!important}
+ #page .cin-dashboard .cin-progress{height:124px!important;min-height:124px!important;margin-top:11px!important}
+}
+@media(max-width:1099px) and (min-width:631px){
+ body:has(#page .cin-dashboard) #site-header{width:76px!important;max-width:76px!important}
+ body:not(.arena-running):has(#page .cin-dashboard)>main{margin-left:76px!important;width:calc(100% - 76px)!important}
+ #page .cin-dashboard .cin-hero{height:407px!important;min-height:407px!important;padding:24px!important}
+ #page .cin-dashboard .cin-sens-panel{flex-basis:238px!important;min-width:238px!important}
+ #page .cin-dashboard .cin-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important}
+ #page .cin-dashboard .cin-feature{height:auto!important;min-height:315px!important}
+ #page .cin-dashboard .cin-feature-art{height:auto!important;flex-basis:auto!important;aspect-ratio:1.98 / 1!important}
+ #page .cin-dashboard .cin-feature:nth-child(3){grid-column:1 / -1}
+ #page .cin-dashboard .cin-feature:nth-child(3) .cin-feature-art{aspect-ratio:3.2 / 1!important}
+ #page .cin-dashboard .cin-feature-content{padding:12px 17px!important;min-height:105px!important}
+ #page .cin-dashboard .cin-progress{width:100%!important;height:auto!important;min-height:144px!important;flex-wrap:wrap!important}
+}
+@media(max-width:630px){
+ body:has(#page .cin-dashboard) #site-header{width:100%!important;max-width:100%!important}
+ body:not(.arena-running):has(#page .cin-dashboard)>main{margin-left:0!important;width:100%!important}
+ #page .cin-dashboard .cin-hero{
+  min-height:575px!important;height:575px!important;
+  padding:23px 20px!important;margin-left:-12px!important;margin-right:-12px!important;
+  background-position:51% center!important;
+ }
+ #page .cin-dashboard .cin-hero::before{
+  background:linear-gradient(180deg,#0a0613eb,#0c0713bf 52%,#0c0714ba 72%,#0b0712dc)!important;
+ }
+ #page .cin-dashboard .cin-hero-copy{align-self:flex-start!important;max-width:100%!important;transform:none!important}
+ #page .cin-dashboard .cin-hero h1{font-size:46px!important}
+ #page .cin-dashboard .cin-kicker{font-size:10.5px!important}
+ #page .cin-dashboard .red-hero-subtitle{white-space:normal!important;font-size:10.5px!important;letter-spacing:.17em!important}
+ #page .cin-dashboard .cin-hero-copy p{font-size:13px!important;max-width:350px!important}
+ #page .cin-dashboard .cin-cta{transform:none!important;min-height:45px!important;font-size:13px!important}
+ #page .cin-dashboard .cin-sens-panel{
+  position:absolute!important;bottom:15px!important;right:16px!important;
+  width:min(280px,calc(100% - 32px))!important;
+  flex-basis:auto!important;min-width:0!important;margin:0!important;padding:12px!important;
+ }
+ #page .cin-dashboard .cin-sens-value{font-size:53px!important}
+ #page .cin-dashboard .cin-feature-grid{grid-template-columns:1fr!important;width:100%!important;gap:12px!important}
+ #page .cin-dashboard .cin-feature{height:auto!important;min-height:0!important}
+ #page .cin-dashboard .cin-feature-art{height:auto!important;flex-basis:auto!important;aspect-ratio:1.98/1!important}
+ #page .cin-dashboard .cin-feature-content{min-height:103px!important;padding:10px 16px 14px!important}
+ #page .cin-dashboard .cin-feature-content h2{font-size:21px!important}
+ #page .cin-dashboard .cin-feature-content p{font-size:13px!important}
+ #page .cin-dashboard .cin-progress{width:100%!important;height:auto!important;min-height:0!important;flex-wrap:wrap!important;padding:16px!important;margin-top:14px!important}
+ #page .cin-dashboard .cin-progress-intro{flex-basis:100%!important}
+ #page .cin-dashboard .cin-history-chart{min-width:100%!important}
+ #page .cin-dashboard .cin-metrics{min-width:100%!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #page .cin-dashboard .cin-feature,
+ #page .cin-dashboard .cin-feature-art img{transition:none!important;transform:none!important}
+}
