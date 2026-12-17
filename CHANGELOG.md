@@ -1,5 +1,16 @@
 # Changelog
 
+## Build 01.19 — Fixed 180° forward range for Flick (2026-12-17)
+
+- Stop letting mouse rotation carry new Flick target spawns outside the fixed physical training room. The previous logic sampled relative to the current camera and could place targets beyond side/rear scenery despite spawn-time screen checks.
+- Enforce a world-space target boundary: front-facing 180° hemisphere of the round's original forward direction, with an inset safety margin, plus x/y/z room bounds (including target radius) so no target can appear behind the back wall or outside the side walls, floor or ceiling.
+- Keep onscreen spawns close to the central stage whenever a valid position exists. When looking away from the front hemisphere, park any new target safely inside the range rather than following the camera outside; show a directional HUD hint in Flick.
+- Offscreen recovery now requests only a spawn that is both in the fixed physical range and currently visible; if none exists, retain the existing world target and prompt the user to face the range. Do not generate synthetic shots or hits.
+- Clamp Tracking motion to the same room and skip expensive recovery searches when the camera is facing away from the permitted forward hemisphere.
+- Preserve yaw/pitch input scaling, actual collision/hit scoring, target distance variation and previous user settings/history.
+- Added regression tests for many yaw angles (including ±180°), FOVs and aspect ratios, rear-facing attempts, and Tracking room containment. Physical mouse and actual-browser visual confirmation remains pending.
+
+
 ## Build 01.18 — Fix targets slipping outside visible FOV (2026-12-17)
 
 - Address an on-device report where targets stay in the old 3D world position after the user rotates the mouse. Previous FOV guarantees applied only at spawn and did not cover camera movement.
