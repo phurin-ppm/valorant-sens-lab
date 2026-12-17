@@ -8,11 +8,11 @@ const css=fs.readFileSync('assets/fidelity-0141.css','utf8');
 const existingCss=fs.readFileSync('assets/visual-refine.css','utf8');
 const spec=fs.readFileSync('spec.md','utf8');
 
-test('Build 01.41 keeps all visual layers in rendering order',()=>{
+test('Build 01.43 preserves original visual layers and loads Dashboard polish last',()=>{
  assert.match(html,/assets\/fidelity-0141\.css\?v=01\.41/);
  assert.match(html,/assets\/lab-icons\.js\?v=01\.41/);
  assert.match(html,/LabIcons\.apply\(page\)/);
- assert.match(html,/brand-build">01\.41<\/span>/);
+ assert.match(html,/brand-build">01\.43<\/span>/);
  assert.ok(html.indexOf('ux-quality.css?v=01.40')<html.indexOf('fidelity-0141.css?v=01.41'));
  assert.ok(html.indexOf('ux-quality.js?v=01.40')<html.indexOf('lab-icons.js?v=01.41'));
 });
