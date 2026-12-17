@@ -1168,12 +1168,12 @@ function drawRangeDetails(mode){
  if(mode==='competitive')return;
  const accent='rgba(189,116,255,.52)',edge='rgba(132,151,196,.2)';
  // Back wall panel subdivisions, and a subtle raised aiming-bay border.
- for(const x of [-24,-12,0,12,24]){
+ for(const x of [-24,-12,12,24]){
   roomQuad([{x:x-.09,y:-9.7,z:37.68},{x:x+.09,y:-9.7,z:37.68},
    {x:x+.09,y:9.65,z:37.68},{x:x-.09,y:9.65,z:37.68}],
    '#34405f',null);
  }
- for(const y of [-5.5,2.2,8.1]){
+ for(const y of [-5.5,8.1]){
   roomQuad([{x:-27,y:y-.055,z:37.65},{x:27,y:y-.055,z:37.65},
     {x:27,y:y+.055,z:37.65},{x:-27,y:y+.055,z:37.65}],
    '#465070',null);
@@ -1226,12 +1226,16 @@ function drawArenaBackground(){
   base.addColorStop(0,plain?'#111821':'#272849');base.addColorStop(.42,plain?'#19212c':'#333557');base.addColorStop(.68,plain?'#19212c':'#252f46');base.addColorStop(1,'#131c2d');
   const vignette=ctx.createRadialGradient(w*.5,h*.5,Math.min(w,h)*.26,w*.5,h*.5,Math.hypot(w,h)*.57);
   vignette.addColorStop(0,'rgba(0,0,0,0)');vignette.addColorStop(1,'rgba(0,0,0,.1)');
-  backdropCache={mode,w,h,base,vignette};
+  const glow=ctx.createRadialGradient(w*.58,h*.13,0,w*.58,h*.13,w*.82);
+  glow.addColorStop(0,'rgba(155,119,245,.105)');
+  glow.addColorStop(.52,'rgba(121,124,201,.035)');
+  glow.addColorStop(1,'rgba(28,32,70,0)');
+  backdropCache={mode,w,h,base,vignette,glow};
  }
  ctx.fillStyle=backdropCache.base;ctx.fillRect(0,0,w,h);
  const edge=plain?'rgba(132,145,161,.09)':'rgba(141,155,173,.20)';
  // A quiet 3D enclosure: walls left/right, floor, ceiling and rear target bay.
- roomQuad([{x:-32,y:-10,z:38},{x:32,y:-10,z:38},{x:32,y:10,z:38},{x:-32,y:10,z:38}],plain?'#252f3d':'#293443',edge);
+ roomQuad([{x:-32,y:-10,z:38},{x:32,y:-10,z:38},{x:32,y:10,z:38},{x:-32,y:10,z:38}],plain?'#252f3d':'#344057',edge);
  if(plain){
   roomQuad([{x:-32,y:10,z:.8},{x:32,y:10,z:.8},{x:32,y:10,z:38},{x:-32,y:10,z:38}],'#1b2430',null);
  }else{
@@ -1241,18 +1245,19 @@ function drawArenaBackground(){
   roomQuad([{x:-32,y:10,z:35},{x:32,y:10,z:35},{x:32,y:10,z:38},{x:-32,y:10,z:38}],'#29324b',edge);
   roomQuad([{x:-32,y:10,z:8},{x:32,y:10,z:8},{x:32,y:10,z:8.8},{x:-32,y:10,z:8.8}],'#333451',edge);
  }
- roomQuad([{x:-32,y:-10,z:38},{x:32,y:-10,z:38},{x:32,y:-10,z:.8},{x:-32,y:-10,z:.8}],plain?'#1d2833':'#202e3b',edge);
+ roomQuad([{x:-32,y:-10,z:38},{x:32,y:-10,z:38},{x:32,y:-10,z:.8},{x:-32,y:-10,z:.8}],plain?'#1d2833':'#28364c',edge);
  roomQuad([{x:-32,y:-10,z:.8},{x:-32,y:-10,z:38},{x:-32,y:10,z:38},{x:-32,y:10,z:.8}],'#212b38',edge);
  roomQuad([{x:32,y:-10,z:38},{x:32,y:-10,z:.8},{x:32,y:10,z:.8},{x:32,y:10,z:38}],'#212b38',edge);
  if(!plain){
   roomQuad([{x:-27,y:-13,z:37.95},{x:27,y:-13,z:37.95},{x:27,y:13,z:37.95},{x:-27,y:13,z:37.95}],
-    '#242f3b','rgba(128,146,164,.23)');
+    '#2c384e','rgba(128,146,164,.23)');
   if(mode==='immersive'){
    roomQuad([{x:-32,y:-10,z:31},{x:32,y:-10,z:31},{x:32,y:-9.97,z:31},{x:-32,y:-9.97,z:31}],'#344454',null);
    roomQuad([{x:-32,y:-10,z:20},{x:32,y:-10,z:20},{x:32,y:-9.97,z:20},{x:-32,y:-9.97,z:20}],'#304050',null);
   }
  }
  drawRangeDetails(mode);
+ if(!plain){ctx.fillStyle=backdropCache.glow;ctx.fillRect(0,0,w,h)}
  ctx.fillStyle=backdropCache.vignette;ctx.fillRect(0,0,w,h);
 }
 
