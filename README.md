@@ -8,7 +8,7 @@ An experimental browser-based VALORANT sensitivity finder and aim training proto
 
 Open `index.html` in a modern desktop browser (Chrome or Edge recommended). The game uses Pointer Lock; click to activate the training arena. Settings are stored locally in your browser.
 
-## Build status — 01.30
+## Build status — 01.31
 
 - Finder modes: Quick, Beginner, Advanced, Sens Duel.
 - All finder modes cover Flick, Micro Adjustment, Tracking, and Target Switching.
@@ -21,7 +21,7 @@ Open `index.html` in a modern desktop browser (Chrome or Edge recommended). The 
 - An original tactical practice range illustration on the Dashboard instead of repeating the sensitivity mouse card.
 - Quality-gated candidate comparisons, matched by skill/repetition, with provisional results and explicit inconclusive outcomes.
 - Automatic restart of interrupted rounds and rejection of unstable frame samples for sensitivity selection.
-- **Shared Switching rule:** Aim Training, Quick/Beginner/Advanced Sens Finder, and Compare 2 Sens all use the same 0.25-second left-mouse hold to deplete each target's HP. Only depleted targets respawn; untouched targets and their HP persist. Results track completed targets versus engagements rather than treating holds as individual clicks.
+- **Shared Switching rule:** Aim Training, Quick/Beginner/Advanced Sens Finder, and Compare 2 Sens all use the same 0.10-second left-mouse hold to deplete each target's HP. Only depleted targets respawn; untouched targets and their HP persist. Results track completed targets versus engagements rather than treating holds as individual clicks.
 - **Aim Training (Aimlabs-inspired fundamentals, originally implemented):** Center Flick / Micro Precision / Smooth Tracking / Static Switching plus a new **3-target Gridshot Warm-up**. Micro stays inside the fixed arena; Tracking follows a smooth two-axis X/Y path and highlights contact in green; Switching and Gridshot replace only successfully shot targets. No target teleports just because the mouse turns.
 - **Warm-up menu:** a dedicated navigation item opens the Gridshot card with Start, rules and Personal Best; also available from Aim Training.
 - **Gridshot 5 × 5 Grid:** exactly three same-size targets drawn from 25 compact positions at constant distance, with a larger ~61px target diameter at 1920px viewport width / 103° FOV and non-overlapping adaptive spacing. Based on published Aimlabs Gridshot training principles, with original 3D rendering.
