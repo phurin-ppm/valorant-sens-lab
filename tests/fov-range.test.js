@@ -188,3 +188,18 @@ test('When looking behind the room, recovery does not respawn targets outside it
  s.recoverOffscreenTargets(1700,.016);
  assert.ok(s.insideTrainingRange(s.targets[0],s.targets[0].r));
 });
+
+test('Tracking positions never cross the physical room as the target oscillates',()=>{
+ const s=makeArena(),rng=seeded(811);
+ for(const yaw of [-1,-.6,0,.6,1]){
+  s.yaw=yaw;s.pitch=.18;s.run.mode='Tracking';
+  for(let i=0;i<16;i++){
+   const target=s.spawn('Tracking',rng);
+   for(let sec=0;sec<45;sec+=.35){
+    s.run.active=sec;
+    const p=s.pos(target);
+    assert.ok(s.insideTrainingRange(p,p.r),'Tracking crossed room boundary at '+yaw+'/'+sec);
+   }
+  }
+ }
+});
