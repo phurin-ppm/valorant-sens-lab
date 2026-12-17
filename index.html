@@ -214,12 +214,14 @@ function reportSkill(session,name){
       value<75?'ฝึกตามเป้าต่อเนื่อง 3 × 45 วิ ลดการกระตุกระหว่างเปลี่ยนทิศ':
       'รักษาการตามเป้า แล้วค่อยเพิ่มความเร็วในการฝึก';
  }else{
-  const hits=sum('hits'),shots=sum('shots');
-  const rate=percent(hits,shots);value=rate||0;enough=shots>=20;
+  const isSideFlick=name==='Flick'&&rows.some(x=>Number.isFinite(x.flickSideShots));
+  const hits=isSideFlick?rows.reduce((v,x)=>v+safeNumber(Number.isFinite(x.flickSideHits)?x.flickSideHits:x.hits),0):sum('hits');
+  const shots=isSideFlick?rows.reduce((v,x)=>v+safeNumber(Number.isFinite(x.flickSideShots)?x.flickSideShots:x.shots),0):sum('shots');
+  const rate=percent(hits,shots);value=rate||0;enough=shots>=(isSideFlick?10:20);
   metric=rate===null?'ไม่มีการยิง':shortNum(rate)+'% Accuracy';
   const acquire=rows.reduce((v,x)=>v+(safeNumber(x.avgAcquireMs)*safeNumber(x.hits)),0);
-  extra=shots+' shots · '+(acquire&&hits?'เวลา Hit เฉลี่ย '+Math.round(acquire/hits)+'ms':'ยังไม่มีเวลา Hit เฉลี่ย');
-  if(!enough)hint='ควรเก็บอย่างน้อย 20 shots ในทักษะนี้เพื่อเริ่มดูแนวโน้ม';
+  extra=shots+(isSideFlick?' flick shots · '+sum('flickCenterHits')+'/'+sum('flickCenterShots')+' center hits':' shots')+' · '+(acquire&&hits?'เวลา Hit เฉลี่ย '+Math.round(acquire/hits)+'ms':'ยังไม่มีเวลา Hit เฉลี่ย');
+  if(!enough)hint='ควรเก็บอย่างน้อย '+(isSideFlick?10:20)+' shots ในทักษะนี้เพื่อเริ่มดูแนวโน้ม';
   else if(value<80){
    hint=name==='Flick'?'ลอง Flick ระยะสั้น 3 × 45 วิ ชะลอการคลิกจนเป้าเข้ากลาง':
         name==='Micro'?'ลอง Micro Adjustment 3 × 45 วิ ฝึกหยุดเมาส์ก่อนคลิก':
@@ -281,7 +283,7 @@ function reportRoundDetails(session){
  rows.map(x=>{
   const n=safeNumber(x.trackN),track=x.mode==='Tracking'&&n>0;
   const score=track?shortNum(percent(safeNumber(x.onTarget),n)||0)+'% on target':
-   safeNumber(x.hits)+'/'+safeNumber(x.shots)+' hits';
+   x.mode==='Flick'&&Number.isFinite(x.flickSideShots)?safeNumber(x.flickSideHits)+'/'+safeNumber(x.flickSideShots)+' side · '+safeNumber(x.flickCycles)+' cycles':safeNumber(x.hits)+'/'+safeNumber(x.shots)+' hits';
   const sens=Number.isFinite(x.sens)?x.sens.toFixed(3):'—';
   return '<tr><td>'+esc(x.mode)+'</td><td>'+sens+'</td><td>'+score+'</td><td>'+shortNum(x.seconds,0)+'s</td></tr>';
  }).join('')+'</tbody></table></div>';
