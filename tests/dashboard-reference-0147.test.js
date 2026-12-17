@@ -6,8 +6,10 @@ const html=read('index.html'),app=read('assets/cinematic-v2.js'),css=read('asset
 test('Approved red dashboard visual correction is layered last, no Finder or arena style leakage',()=>{
  assert.match(html,/assets\/dashboard-reference-0147\.css\?v=01\.47/);
  assert.ok(html.indexOf('dashboard-reference-0147.css')>html.indexOf('dashboard-fidelity-0146.css'));
- assert.match(html,/assets\/cinematic-v2\.js\?v=01\.47/);
- assert.match(html,/brand-build">01\.47<\/span>/);
+ assert.ok(html.indexOf('dashboard-final-0148.css')>html.indexOf('dashboard-reference-0147.css'));
+ assert.match(html,/dashboard-final-0148\.css\?v=01\.48/);
+ assert.match(html,/assets\/cinematic-v2\.js\?v=01\.48/);
+ assert.match(html,/brand-build">01\.48<\/span>/);
  assert.match(css,/#page \.cin-dashboard \.cin-hero/);
  assert.doesNotMatch(css,/#arena|#cv|\.finder-layout|\.training-drills/);
 });
@@ -15,7 +17,7 @@ test('Restored reference-inspired cinematic art: correct Reyna pose, red highlig
  assert.match(css,/background:#110811 url\("hero-reyna-red\.webp"\)/);
  assert.match(css,/\.cin-hero-reyna\{\s*display:none!important/);
  assert.doesNotMatch(app,/<img class="cin-hero-reyna"/);
- for(const name of ['card-sens-analytics-red.webp','card-aim-range-red.webp','card-crosshair-red.webp']){
+ for(const name of ['card-sens-ref-0148.webp','card-aim-ref-0148.webp','card-crosshair-ref-0148.webp']){
   assert.ok(app.includes('src="assets/'+name+'"'),'expected original cinematic feature art '+name);
   const asset=fs.readFileSync('assets/'+name);
   assert.ok(asset.length>20000,name+' source art invalid or empty');
