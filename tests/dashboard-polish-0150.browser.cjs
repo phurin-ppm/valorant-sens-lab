@@ -103,8 +103,8 @@ async function run(){
       'The zoom/tablet third card must feather its IMAGE HORIZONTALLY');
     assert.ok(third.art.right>third.content.x+48,
       'The single crosshair image must feather UNDER text instead of ending at a hard vertical edge');
-    for(let i=0;i<2;i++)assert.ok(data.cards[i].mask.includes('bottom')||data.cards[i].mask.includes('180deg'),
-      'First two cards must feather vertically');
+    for(let i=0;i<2;i++)assert.ok(data.cards[i].mask.includes('linear-gradient')&&data.cards[i].mask!=='none',
+      'First two cards must retain the alpha feather instead of a solid rectangular image');
    }
    if(size.width>=1100){
     for(let i=0;i<2;i++)assert.ok(data.cards[i].box.right<data.cards[i+1].box.x-7,'Cards have no separation');

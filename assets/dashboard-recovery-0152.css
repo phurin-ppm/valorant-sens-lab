@@ -151,7 +151,7 @@
   align-items:center!important;
  }
  #page .cin-dashboard .cin-feature:nth-child(3) .cin-feature-art{
-  width:calc(100% + 72px)!important;
+  width:100%!important;
   max-width:none!important;
   height:auto!important;
   aspect-ratio:436 / 220!important;
@@ -177,8 +177,8 @@
  #page .cin-dashboard .cin-feature:nth-child(3) .cin-feature-content{
   position:relative!important;
   z-index:2!important;
-  width:calc(100% + 20px)!important;
-  margin-left:-20px!important;
+  width:calc(100% + 48px)!important;
+  margin-left:-48px!important;
   margin-top:0!important;
   min-height:0!important;
   align-self:stretch!important;
