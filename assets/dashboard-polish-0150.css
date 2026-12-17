@@ -81,7 +81,7 @@
 #page .cin-dashboard .cin-feature-content{
  box-sizing:border-box!important;position:relative!important;z-index:2!important;
  width:100%!important;min-width:0!important;height:auto!important;
- flex:1 0 auto!important;min-height:145px!important;
+ flex:1 0 auto!important;min-height:124px!important;
  margin-top:-35px!important;padding:15px 19px 19px!important;
  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
  justify-content:flex-start!important;gap:8px!important;
@@ -119,7 +119,7 @@ body:has(#page .cin-dashboard) #site-header nav button{
 @media(min-width:1100px) and (max-width:1499px){
  #page .cin-dashboard .cin-hero{height:334px!important;min-height:334px!important}
  #page .cin-dashboard .cin-feature-content{
-  min-height:151px!important;padding:14px 15px 17px!important;
+  min-height:135px!important;padding:13px 15px 16px!important;
  }
  #page .cin-dashboard .cin-feature-content h2{font-size:clamp(21px,1.65vw,25px)!important}
  #page .cin-dashboard .cin-feature-content p{
@@ -129,7 +129,7 @@ body:has(#page .cin-dashboard) #site-header nav button{
 }
 @media(min-width:1100px) and (max-width:1240px){
  #page .cin-dashboard .cin-feature-grid{gap:12px!important}
- #page .cin-dashboard .cin-feature-content{padding:13px 12px 16px!important;min-height:160px!important}
+ #page .cin-dashboard .cin-feature-content{padding:13px 12px 16px!important;min-height:145px!important}
  #page .cin-dashboard .cin-feature-content h2{font-size:20px!important}
  #page .cin-dashboard .cin-feature-content p{font-size:13.5px!important}
  #page .cin-dashboard .cin-progress{min-height:210px!important}
@@ -142,7 +142,7 @@ body:has(#page .cin-dashboard) #site-header nav button{
   gap:15px!important;margin-top:15px!important;
  }
  #page .cin-dashboard .cin-feature-content{
-  min-height:145px!important;padding:14px 15px 18px!important;
+  min-height:134px!important;padding:14px 15px 17px!important;
  }
  #page .cin-dashboard .cin-feature-content h2{font-size:22px!important}
  #page .cin-dashboard .cin-feature-content p{font-size:13.6px!important}
