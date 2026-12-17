@@ -63,13 +63,13 @@ test('Weapon visuals map all Aim Training modes to Ghost or Phantom without affe
   s.updateWeaponView();
   assert.equal(element.style.display,'block');
   assert.equal(element.className,'weapon-ghost');
-  assert.equal(element.src,'assets/ghost-first-person.svg');
+  assert.equal(element.src,'assets/ghost-first-person.svg?v=01.35');
  }
  for(const mode of ['Switching','MovingSwitch']){
   s.run={mode,source:'aim'};
   s.updateWeaponView();
   assert.equal(element.className,'weapon-phantom');
-  assert.equal(element.src,'assets/phantom-first-person.svg');
+  assert.equal(element.src,'assets/phantom-first-person.svg?v=01.35');
  }
  s.run={mode:'Gridshot',source:'warmup'};s.updateWeaponView();
  assert.equal(element.className,'weapon-ghost');
