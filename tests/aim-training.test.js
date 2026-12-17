@@ -122,33 +122,44 @@ test('Micro target does not respawn from a camera turn',()=>{
  assert.equal(s.run.shots,7);
  assert.equal(s.run.hits,6);
 });
-test('Switching changes only the target actually shot, never untouched targets',()=>{
+test('Switching hold damage changes only the finished target, never untouched targets',()=>{
  const s=makeArena(),rng=random(393);
- s.run={mode:'Switching',active:0,locked:true,phase:'playing',
+ s.run={mode:'Switching',active:0,locked:true,phase:'playing',holding:true,
   shots:0,hits:0,times:[],missStreak:0,longestMissStreak:0,
+  switchKills:0,switchEngagements:0,switchHoldTime:0,
   random:rng,repositions:0,offscreenSeconds:0,spawn:0};
  s.targets=[];
- for(let i=0;i<3;i++)s.targets.push(s.spawn('Switching',rng,s.targets));
- const originals=s.targets.slice();
- const start=js.indexOf('function targetInView(target){');
- const stop=js.indexOf('function clearRoundData(r){',start);
+ for(let i=0;i<3;i++){const t=s.spawn('Switching',rng,s.targets);t.hp=1;s.targets.push(t)}
+ const original=s.targets.slice();
+ const start=js.indexOf('function targetInView(target){'),stop=js.indexOf('function clearRoundData(r){',start);
  vm.runInContext(js.slice(start,stop),s);
  s.yaw=1.5;
  for(let time=0;time<2000;time+=50)s.recoverOffscreenTargets(time,.05);
- for(let i=0;i<3;i++)assert.equal(s.targets[i],originals[i],'untouched target must persist');
- s.yaw=Math.atan2(originals[0].x,originals[0].z);
- s.pitch=Math.atan2(originals[0].y,Math.hypot(originals[0].x,originals[0].z));
+ for(let i=0;i<3;i++)assert.equal(s.targets[i],original[i],'untouched target must remain at its original position');
+ s.yaw=Math.atan2(original[0].x,original[0].z);
+ s.pitch=Math.atan2(original[0].y,Math.hypot(original[0].x,original[0].z));
  s.shotAudio=()=>{};s.addHitEffect=()=>{};s.performance={now:()=>2500};
- const hitStart=js.indexOf('function hit(){');
- const hitEnd=js.indexOf("cv.addEventListener('mousedown'",hitStart);
- vm.runInContext(js.slice(hitStart,hitEnd),s);
- s.hit();
+ const holdStart=js.indexOf('const SWITCH_HOLD_SECONDS=');
+ const holdEnd=js.indexOf('function hit(){',holdStart);
+ vm.runInContext(js.slice(holdStart,holdEnd),s);
+ for(let k=0;k<4;k++)s.updateHoldSwitching(.1);
+ assert.equal(s.run.hits,0,'a brief hold cannot kill the target');
+ assert.ok(original[0].hp<1&&original[0].hp>0,'HP drains gradually');
+ assert.equal(s.run.switchEngagements,1,'only one target was engaged');
+ for(let k=0;k<5;k++)s.updateHoldSwitching(.1);
  assert.equal(s.run.hits,1);
- assert.equal(s.run.shots,1);
+ assert.equal(s.run.shots,1,'one engaged target, not nine virtual shots');
+ assert.equal(s.run.switchKills,1);
  assert.equal(s.targets.length,3);
- assert.notEqual(s.targets[0],originals[0],'the successfully hit target is replaced');
- assert.equal(s.targets[1],originals[1],'second untouched target stays');
- assert.equal(s.targets[2],originals[2],'third untouched target stays');
+ assert.notEqual(s.targets[0],original[0],'only depleted target is replaced');
+ assert.equal(s.targets[1],original[1],'second untouched target stays');
+ assert.equal(s.targets[2],original[2],'third untouched target stays');
+ assert.equal(s.targets[1].hp,1);
+ assert.equal(s.targets[2].hp,1);
+ s.run.holding=false;s.yaw=Math.atan2(s.targets[0].x,s.targets[0].z);
+ s.pitch=Math.atan2(s.targets[0].y,Math.hypot(s.targets[0].x,s.targets[0].z));
+ const before=s.targets[0].hp;s.updateHoldSwitching(.5);
+ assert.equal(s.targets[0].hp,before,'releasing the mouse stops damage');
 });
 test('Tracking visibly changes to green only on crosshair contact',()=>{
  const s=makeArena();
