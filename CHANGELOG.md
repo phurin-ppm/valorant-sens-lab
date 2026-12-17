@@ -1,5 +1,13 @@
 # Changelog
 
+## Build 01.27 — Dedicated Warm-up navigation menu (2026-12-17)
+
+- Add a visible **Warm-up** item in the main navigation, between Aim Training and Valorant Training. Users can launch the 3-target Gridshot directly instead of hunting for the card inside Aim Training.
+- The new dedicated Warm-up page displays the 60-second rules, Start button and current personal best. The original Warm-up card inside Aim Training remains available, both reusing the same safe shared UI renderer.
+- Scores still save to Progress & History; existing saved warm-up history is preserved. No changes to mouse sensitivity, target physics or scoring.
+- Add test assertions for the Warm-up menu and route.
+
+
 ## Build 01.26 — Two-axis Tracking and scored 3-target Gridshot Warm-up (2026-12-17)
 
 - Improve Smooth Tracking so its target moves noticeably both horizontally and vertically through a smooth two-frequency motion path. Preserve green crosshair-contact feedback, smooth frame animation and fixed world/arena bounds, with no camera-following teleport.
