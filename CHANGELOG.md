@@ -1,5 +1,12 @@
 # Changelog
 
+## Build 01.11 — Visual UI
+
+- Added original inline SVG illustrations to dashboard hero, navigation cards, sensitivity tests and aim drills.
+- No external image requests or changes to training logic.
+- Browser visual validation pending.
+
+
 ## Build 01.10 — Calibration click flow and clearer dashboard (2026-12-17)
 
 - Fixed 360° Calibration mode so left-click works: first click marks the start of measurement, second click saves the measured yaw; Enter/Space can also mark clicks while locked.
