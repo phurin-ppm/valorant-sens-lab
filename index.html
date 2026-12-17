@@ -85,6 +85,29 @@
 .warmup-rules{display:flex;flex-wrap:wrap;gap:9px;margin:13px 0 17px}.warmup-rules span{font-size:11px;border-radius:6px;padding:7px 10px;background:#111823ad;color:#cbd2dd}
 .warmup-rules b{color:#ff7685;font-size:14px}.warmup-history-stats{font-weight:650;color:#e6e9ef}
 @media(max-width:700px){.warmup-panel{flex-direction:column}.warmup-visual{max-width:none;width:100%;height:116px;min-width:0;flex:auto}.warmup-content{padding:7px 17px 20px}}
+
+.coach-report{border:1px solid #384856;border-radius:15px;padding:20px;margin:18px 0 24px;background:linear-gradient(145deg,#19232e,#201c2a)}
+.coach-title{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.coach-title h2{margin:5px 0 7px;font-size:21px}
+.coach-privacy{font-size:10px;color:#67dec0;border:1px solid #4d9c88;border-radius:6px;padding:5px 7px;font-weight:700;white-space:nowrap}
+.coach-subtitle,.coach-disclaimer{font-size:12px;line-height:1.65;color:#b3bfcb}
+.coach-summary{border-left:3px solid #ff4655;padding:11px 14px;margin:13px 0;background:#121a24;border-radius:6px}
+.coach-summary strong{font-size:16px}.coach-summary p{color:#c5d1dc;font-size:13px;line-height:1.5;margin:6px 0 0}
+.coach-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.coach-metrics>div{background:#0e1721;border:1px solid #293746;border-radius:9px;padding:10px;min-width:0}
+.coach-metrics span{display:block;font-size:11px;color:#a9b5c5;margin-bottom:5px}
+.coach-metrics strong{font-size:20px}
+.coach-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+.coach-footer small{display:block;color:#a9b5c5;font-size:11px;margin-top:4px}
+.coach-disclaimer{margin-bottom:0}
+.coach-modal{position:fixed;inset:0;background:#050910e8;display:grid;place-items:center;padding:16px;z-index:9999}
+.coach-modal-card{width:min(780px,100%);max-height:95vh;overflow:auto;background:#17202c;border:1px solid #556170;border-radius:16px;padding:16px 20px 18px;box-shadow:0 24px 90px #000b}
+.coach-modal-head{display:flex;align-items:start;justify-content:space-between;gap:12px}
+.coach-modal-head h2{font-size:20px;margin:5px 0 12px}.coach-modal-head button{font-size:22px}
+#coachReplayCanvas{display:block;max-width:100%;width:100%;height:auto;border-radius:9px;border:1px solid #39485a;background:#111923}
+.coach-modal-card p{color:#b9c6d2;font-size:12px;line-height:1.6}
+.coach-modal-actions{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:680px){.coach-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.coach-footer{flex-direction:column;align-items:start}.coach-title h2{font-size:18px}}
 </style><aside><h3><span class="accent">◉</span> VALORANT<br>SENS LAB <small>V2</small></h3><small>PLAYABLE BUILD 01.33</small><nav id="nav"></nav><p class="muted">Guest · Local data</p></aside><main><div class="top"><small>TRAINING / <span id="crumb">Dashboard</span></small><small>● OFFLINE READY</small></div><div id="page"></div></main><div id="arena"><canvas id="cv"></canvas><div id="cross"></div><div id="hud"></div><div id="overlay"></div></div><script>
 'use strict';const $=id=>document.getElementById(id), load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};let settings={dpi:800,sens:.32,fov:103,color:'#ff4655',cross:'#63ffb0',length:6,gap:4,thickness:2,volume:.25,hitFx:1,soundFx:1,trainingBackground:'auto',calibration:1,dot:0,outline:1,opacity:1,lines:1,...load('vsl-settings',{})},history=load('vsl-history',[]),page='Dashboard';const names=['Dashboard','Find Your Sensitivity','Aim Training','Warm-up','Valorant Training','Crosshair Studio','Progress & History','Settings'];const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const cm=()=>914.4/(settings.dpi*settings.sens*.07);function rangeHeroArt(){
 return `<svg class="hero-range-art" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Original futuristic tactical FPS training range illustration">
@@ -321,6 +344,166 @@ function reportRoundDetails(session){
   return '<tr><td>'+esc(x.mode)+'</td><td>'+sens+'</td><td>'+score+'</td><td>'+shortNum(x.seconds,0)+'s</td></tr>';
  }).join('')+'</tbody></table></div>';
 }
+
+/* Aim Coach report and schematic replay. The replay shows angular error
+   between reticle and target, not a recording of the actual game screen.
+   MediaRecorder can optionally export the original Canvas visualization. */
+function renderCoachPanel(session){
+ const rows=Array.isArray(session?.rounds)?session.rounds:[];
+ const report=coachSession(rows);
+ if(!report)return '';
+ const {issue,example,frames}=report;
+ const d=example.row.coach,hasReplay=!!d.clip;
+ const issueRow=rows.find(x=>coachDiagnosis(x)?.key===issue.key)||example.row;
+ const detail=issueRow.coach||d;
+ const enough=frames>=80&&detail.seconds>=3;
+ const label=example.row.mode==='MovingSwitch'?'Moving Switching · X':example.row.mode;
+ const clipLink=hasReplay?'<button class="primary" type="button" onclick="openAimCoachReplay('+session.id+','+example.index+')">▶ ดูคลิปวิเคราะห์สั้น ๆ</button>':
+  '<span class="muted">คลิปยังไม่มีข้อมูลเพียงพอ</span>';
+ return '<section class="coach-report">'+
+  '<div class="coach-title"><div><span class="report-eyebrow">AI AIM COACH · BETA</span><h2>วิเคราะห์เส้นทางการเล็งจากเมาส์</h2></div><span class="coach-privacy">LOCAL ONLY</span></div>'+
+  '<p class="coach-subtitle">กำลังใช้การตรวจจับรูปแบบเชิงสถิติบนเครื่อง ไม่ใช่โมเดล AI ที่ฝึกด้วยข้อมูลผู้เล่น และไม่ส่งข้อมูลเมาส์ออกไปเซิร์ฟเวอร์</p>'+
+  '<div class="coach-summary"><strong>'+esc(issue.title)+'</strong><p>'+esc(issue.advice)+'</p></div>'+
+  '<div class="coach-metrics">'+
+   '<div><span>ความคลาดเคลื่อน RMS</span><strong>'+safeNumber(detail.rmsDeg).toFixed(2)+'°</strong></div>'+
+   '<div><span>Overshoot</span><strong>'+safeNumber(detail.overshoots)+'</strong></div>'+
+   '<div><span>การแก้เมาส์ย้อนกลับ</span><strong>'+safeNumber(detail.corrections)+'</strong></div>'+
+   '<div><span>เวลาใกล้ศูนย์กลางเป้า</span><strong>'+safeNumber(detail.onTargetPct).toFixed(1)+'%</strong></div>'+
+  '</div>'+
+  '<div class="coach-footer"><div><strong>ตัวอย่างจาก '+esc(label)+'</strong><small>ตรวจข้อมูล '+safeNumber(frames)+' ตัวอย่าง · '+(enough?'ข้อมูลพอสำหรับแนวโน้มเบื้องต้น':'ตัวอย่างยังจำกัด')+'</small></div>'+clipLink+'</div>'+
+  '<p class="coach-disclaimer">ระบบนี้ใช้เป็นคำแนะนำการฝึก ไม่สามารถยืนยันได้ว่า Sens สูงหรือต่ำเกินไปเพียงจากการทดสอบครั้งเดียว · คลิปเป็นภาพจำลองจากเส้นทางมุมเล็ง ไม่ใช่วิดีโอเกมจริง</p>'+
+ '</section>';
+}
+let coachReplayActive=null;
+function coachReplayFrame(clip,canvas,ms,issue){
+ const ctx=canvas.getContext('2d');if(!ctx)return;
+ const w=canvas.width,h=canvas.height,pts=clip.points||[],cx=w*.5,cy=h*.5+9;
+ ctx.fillStyle='#111923';ctx.fillRect(0,0,w,h);
+ ctx.lineWidth=1;ctx.strokeStyle='#283446';
+ for(let x=32;x<w;x+=32){ctx.beginPath();ctx.moveTo(x,40);ctx.lineTo(x,h-32);ctx.stroke()}
+ for(let y=48;y<h;y+=32){ctx.beginPath();ctx.moveTo(16,y);ctx.lineTo(w-16,y);ctx.stroke()}
+ ctx.textAlign='left';ctx.textBaseline='middle';
+ ctx.font='bold 14px system-ui';ctx.fillStyle='#fff';
+ ctx.fillText('AIM COACH / CURSOR-TO-TARGET REPLAY',20,23);
+ ctx.font='12px system-ui';ctx.fillStyle='#aab9c9';
+ ctx.fillText(issue||'Replay',20,44);
+ if(!pts.length)return;
+ let current=0;
+ while(current+1<pts.length&&pts[current+1][0]<=ms)current++;
+ const active=pts[current],radius=Math.max(9,Math.min(32,active[3]*12));
+ ctx.beginPath();ctx.arc(cx,cy,radius,0,Math.PI*2);
+ ctx.fillStyle='rgba(255,70,85,.24)';ctx.fill();
+ ctx.lineWidth=2.5;ctx.strokeStyle='#ff6c7b';ctx.stroke();
+ ctx.beginPath();ctx.arc(cx,cy,2.5,0,Math.PI*2);
+ ctx.fillStyle='#fff';ctx.fill();
+ ctx.beginPath();ctx.arc(cx,cy,radius*1.55,0,Math.PI*2);
+ ctx.lineWidth=1;ctx.strokeStyle='rgba(255,255,255,.2)';ctx.stroke();
+ const scale=12;
+ const plot=p=>[cx-Math.max(-24,Math.min(24,p[1]))*scale,
+  cy+Math.max(-15,Math.min(15,p[2]))*scale];
+ ctx.lineWidth=2.4;ctx.strokeStyle='#61dbf2';ctx.beginPath();
+ for(let i=0;i<=current;i++){
+  const [px,py]=plot(pts[i]);if(!i)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+ }ctx.stroke();
+ const [px,py]=plot(active);
+ ctx.strokeStyle='#d7faff';ctx.lineWidth=2;
+ ctx.beginPath();ctx.moveTo(px-11,py);ctx.lineTo(px-4,py);ctx.moveTo(px+4,py);ctx.lineTo(px+11,py);
+ ctx.moveTo(px,py-11);ctx.lineTo(px,py-4);ctx.moveTo(px,py+4);ctx.lineTo(px,py+11);ctx.stroke();
+ ctx.beginPath();ctx.arc(px,py,2.5,0,Math.PI*2);ctx.fillStyle='#61dbf2';ctx.fill();
+ ctx.font='11px system-ui';ctx.fillStyle='#b7c6d3';ctx.textAlign='left';
+ ctx.fillText('● แดง: เป้าหมาย (ตรึงกลาง)     ─ ฟ้า: เส้นทางครอสแฮร์',20,h-34);
+ ctx.fillText('คลาดเคลื่อนแนวนอน '+active[1].toFixed(2)+'°  /  แนวตั้ง '+active[2].toFixed(2)+'°',20,h-16);
+ const duration=Math.max(2500,pts[pts.length-1][0]+600);
+ ctx.fillStyle='#394659';ctx.fillRect(20,h-50,w-40,4);
+ ctx.fillStyle='#61dbf2';ctx.fillRect(20,h-50,(w-40)*Math.min(1,ms/duration),4);
+}
+function closeAimCoachReplay(){
+ const current=coachReplayActive;
+ if(current){
+  cancelAnimationFrame(current.raf);
+  if(current.exportTimer)clearTimeout(current.exportTimer);
+  if(current.recorder?.state==='recording')current.recorder.stop();
+  if(current.stream)current.stream.getTracks().forEach(t=>t.stop());
+ }
+ coachReplayActive=null;
+ const overlay=document.getElementById('coachReplayModal');
+ if(overlay)overlay.remove();
+}
+function playAimCoachReplay(){
+ const player=coachReplayActive;if(!player)return;
+ cancelAnimationFrame(player.raf);
+ const started=performance.now();
+ function tick(now){
+  if(coachReplayActive!==player)return;
+  const t=Math.max(0,now-started);
+  coachReplayFrame(player.clip,player.canvas,t,player.issue);
+  if(t<player.duration)player.raf=requestAnimationFrame(tick);
+ }
+ player.raf=requestAnimationFrame(tick);
+}
+function openAimCoachReplay(sessionId,roundIndex){
+ const item=history.find(x=>Number(x.id)===Number(sessionId));
+ const clip=item?.rounds?.[roundIndex]?.coach?.clip;
+ if(!clip||!Array.isArray(clip.points)||clip.points.length<5)return;
+ closeAimCoachReplay();
+ const issue=coachDiagnosis(item.rounds[roundIndex])?.title||'จุดที่ควรฝึก';
+ const modal=document.createElement('div');
+ modal.id='coachReplayModal';modal.className='coach-modal';
+ modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');
+ modal.setAttribute('aria-label','Aim Coach replay');
+ modal.innerHTML='<div class="coach-modal-card"><div class="coach-modal-head">'+
+  '<div><span class="report-eyebrow">REPLAY · LOCAL ANALYSIS</span><h2>เส้นทางเล็งเทียบกับเป้า</h2></div>'+
+  '<button onclick="closeAimCoachReplay()" type="button" aria-label="ปิดคลิป">✕</button></div>'+
+  '<canvas id="coachReplayCanvas" width="720" height="400" aria-label="แอนิเมชันเส้นทางการเล็ง"></canvas>'+
+  '<p>รีเพลย์จากมุมเล็งที่บันทึก ไม่ใช่ภาพอัดเกม · ระยะเวลาคลิปประมาณ 3–4 วินาที</p>'+
+  '<div class="coach-modal-actions"><button onclick="playAimCoachReplay()" type="button">↻ เล่นอีกครั้ง</button>'+
+  '<button class="primary" onclick="saveAimCoachWebM()" type="button">บันทึกคลิป WebM</button>'+
+  '<button onclick="closeAimCoachReplay()" type="button">ปิด</button></div>'+
+  '<p id="coachSaveStatus" class="muted" aria-live="polite">รองรับการบันทึกวิดีโอบนเบราว์เซอร์ที่มี Canvas Capture และ MediaRecorder</p></div>';
+ document.body.appendChild(modal);
+ const canvas=document.getElementById('coachReplayCanvas');
+ coachReplayActive={clip,issue,canvas,raf:0,
+  duration:Math.max(2500,clip.points[clip.points.length-1][0]+600),
+  recorder:null,stream:null,exportTimer:null};
+ playAimCoachReplay();
+}
+function saveAimCoachWebM(){
+ const player=coachReplayActive;if(!player)return;
+ const status=document.getElementById('coachSaveStatus');
+ if(player.recorder?.state==='recording')return;
+ if(typeof MediaRecorder==='undefined'||typeof player.canvas.captureStream!=='function'){
+  if(status)status.textContent='เบราว์เซอร์นี้ไม่รองรับการบันทึก WebM แต่ยังดูรีเพลย์ได้';
+  return;
+ }
+ let stream=null;
+ try{
+  const mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(
+   m=>MediaRecorder.isTypeSupported?.(m));
+  stream=player.canvas.captureStream(30);
+  const recorder=new MediaRecorder(stream,mime?{mimeType:mime}:undefined);
+  player.stream=stream;player.recorder=recorder;
+  const parts=[];
+  recorder.ondataavailable=e=>{if(e.data?.size)parts.push(e.data)};
+  recorder.onstop=()=>{
+   stream.getTracks().forEach(t=>t.stop());player.stream=null;
+   if(!parts.length){if(status)status.textContent='ไม่สามารถสร้างคลิปในเบราว์เซอร์นี้ได้';return}
+   const blob=new Blob(parts,{type:recorder.mimeType||'video/webm'});
+   const url=URL.createObjectURL(blob),a=document.createElement('a');
+   a.href=url;a.download='valorant-sens-lab-aim-coach.webm';document.body.appendChild(a);
+   a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+   if(status)status.textContent='สร้างคลิป WebM เสร็จแล้ว';
+  };
+  recorder.onerror=()=>{if(status)status.textContent='บันทึกคลิปไม่สำเร็จ ลองเล่นรีเพลย์แทน'};
+  playAimCoachReplay();
+  recorder.start();
+  if(status)status.textContent='กำลังบันทึกคลิปจากภาพรีเพลย์...';
+  player.exportTimer=setTimeout(()=>{if(recorder.state!=='inactive')recorder.stop()},
+   player.duration+250);
+ }catch(e){
+  if(stream)stream.getTracks().forEach(t=>t.stop());
+  if(status)status.textContent='ไม่สามารถบันทึก WebM ในเบราว์เซอร์นี้ได้';
+ }
+}
 function renderProgress(){
  if(!Array.isArray(history)||!history.length)return '<div class="report-empty"><h2>เริ่มบันทึกการฝึกครั้งแรก</h2><p>ฝึก Flick / Micro / Tracking / Switching แล้วกลับมาดูผลแยกตามทักษะพร้อมคำแนะนำ</p><button class="primary" onclick="go(\'Aim Training\')">เริ่ม Aim Training</button></div>';
  const s=history[0],isWarmup=s.mode==='Gridshot',isHoldSummary=(s.mode==='Switching'||s.mode==='MovingSwitch')&&reportRounds(s).some(r=>r.switchHoldMode),hits=safeNumber(s.hits),shots=safeNumber(s.shots),seconds=safeNumber(s.seconds);
@@ -356,11 +539,11 @@ function renderProgress(){
   const suffix=r.mode==='Gridshot'&&Number.isFinite(r.score)?safeNumber(r.score).toLocaleString()+' PTS':r.mode==='MovingSwitch'?safeNumber(r.hits)+' CLEARS':acc===null?(reportRounds(r).some(x=>x.mode==='Tracking')?'Tracking':'ไม่มี Shots'):shortNum(acc)+'%';
   return '<details class="report-history-row"><summary><span><strong>'+label+'</strong><small>'+date+' · '+(r.partial?'Partial':'Complete')+'</small></span><span class="report-history-value">'+suffix+' <b>⌄</b></span></summary>'+
   '<div class="report-history-body"><p>'+(r.mode==='MovingSwitch'?safeNumber(r.hits)+' HP clears / '+safeNumber(r.shots)+' engaged':safeNumber(r.hits)+' / '+safeNumber(r.shots)+' hits')+' · '+Math.round(safeNumber(r.seconds))+'s · '+(r.partial?'Incomplete session':'Completed session')+'</p>'+
-  reportRoundDetails(r)+'</div></details>';
+  reportRoundDetails(r)+(r.rounds?.some(x=>x.coach?.clip)?'<p><button type="button" onclick="openAimCoachReplay('+r.id+','+r.rounds.findIndex(x=>x.coach?.clip)+')">▶ ดูรีเพลย์ Aim Coach</button></p>':'')+'</div></details>';
  }).join('');
  return '<div class="report-main">'+
  '<div class="report-intro"><div><span class="report-eyebrow">TRAINING INSIGHTS / LATEST</span><h2>'+esc(s.mode||'Training')+'</h2><p>'+flag+'</p></div><span class="report-session-status">'+status+'</span></div>'+
- '<div class="report-metrics">'+cards+'</div>'+sensAnalysisCard(s.analysis)+
+ '<div class="report-metrics">'+cards+'</div>'+renderCoachPanel(s)+sensAnalysisCard(s.analysis)+
  '<section class="report-focus"><div><span class="report-eyebrow">NEXT BEST STEP</span><h2>'+focus.headline+'</h2><p>'+focus.detail+'</p><p><strong>ฝึกต่อ:</strong> '+focus.next+'</p></div><button class="primary" onclick="go(\'Aim Training\')">เริ่มฝึก</button></section>'+
  (isWarmup?'<div class="report-section-heading"><h2>สรุป Gridshot Warm-up</h2><small>คะแนนจากการเล่นจริง · บันทึกในเบราว์เซอร์นี้</small></div><p class="report-data-note">+100 คะแนนต่อ Hit และ −25 คะแนนต่อ Miss (ต่ำสุด 0) · เป้า 3 ลูกตลอดรอบ · คะแนนไม่ใช้เพื่อเปลี่ยน Sens</p>':s.mode==='MovingSwitch'?'<div class="report-section-heading"><h2>ผลการฝึก Moving Switching · X</h2><small>เป้าเคลื่อนเฉพาะแกน X · Hold 0.10 วินาที</small></div>':'<div class="report-section-heading"><h2>วิเคราะห์ 4 ทักษะ</h2><small>จากข้อมูลที่เก็บได้จริง · เกณฑ์ฝึกเป็นแนวทางเบื้องต้น</small></div>')+
  (isWarmup?'':'<div class="report-skills">'+skillCards+'</div>')+oldNote+
