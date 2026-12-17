@@ -595,7 +595,29 @@ function updateWeaponView(){
  el.className=rifle?'weapon-phantom':'weapon-ghost';
  el.style.display='block';
 }
-function render(){renderNav();let h=`<h1>${page}</h1>`;if(page==='Dashboard'){h+=`<section class="home-hero"><div class="hero-illustration">${rangeHeroArt()}</div><div class="hero-copy"><small class="accent">VALORANT SENS LAB</small><h1>Find Your Sens.<br><span class="accent">Refine Your Aim.</span></h1><p>หา Sens ที่ใช่ แล้วฝึกเล็งให้มั่นใจ</p>${btn('เริ่มค้นหา Sens',"go('Find Your Sensitivity')")}</div><div class="home-current"><span>YOUR SENSITIVITY</span><strong>${settings.sens.toFixed(3)}</strong><small>${settings.dpi} DPI <span class="home-dot">·</span> ${(settings.dpi*settings.sens).toFixed(0)} eDPI</small></div></section><h2 class="home-section-title">เลือกสิ่งที่อยากทำ</h2><div class="home-actions"><button class="home-action" onclick="go('Find Your Sensitivity')"><span class="home-art">${uniqueArt("mouse")}</span><strong>Find Your Sens</strong><small>วิเคราะห์ความไวเมาส์</small><span class="home-arrow">→</span></button><button class="home-action" onclick="go('Aim Training')"><span class="home-art">${uniqueArt("flick")}</span><strong>Aim Training</strong><small>ฝึก 4 ทักษะการเล็ง</small><span class="home-arrow">→</span></button><button class="home-action" onclick="go('Crosshair Studio')"><span class="home-art">${uniqueArt("cross")}</span><strong>Crosshair Studio</strong><small>ปรับเป้าเล็งแบบง่าย</small><span class="home-arrow">→</span></button></div><div class="home-footer"><span>LAST SESSION</span><strong>${history.length?esc(history[0].mode)+' · '+history[0].hits+'/'+history[0].shots+' hits':'ยังไม่มีผลทดสอบ'}</strong><button onclick="go('Progress & History')">ดูประวัติ →</button></div>`}else if(page==='Find Your Sensitivity'){h+=`<p>Current: ${settings.sens.toFixed(3)} · ${settings.dpi} DPI. เปรียบเทียบแบบไม่แสดงค่า Sens ระหว่างรอบ ใช้โจทย์เดียวกันต่อค่า</p><div class="grid">${visualCard('Quick Test · 5–8 min','3 ค่า · ครบ 4 ทักษะ · 12 รอบ',btn('START QUICK',"findSens('Quick')"),'flick')}${visualCard('Beginner Test · 18–20 min','5 ค่า · ครบ 4 ทักษะ · 40 รอบ',btn('START BEGINNER',"findSens('Beginner')"),'mouse')}${visualCard('Advanced Test · 26–30 min','5 ค่า · ครบ 4 ทักษะ · 40 รอบ · เก็บข้อมูลนานขึ้น',btn('START ADVANCED',"findSens('Advanced')"),'tracking')}${visualCard('Compare 2 Sens · 3–6 min','เปรียบเทียบสองค่า · ครบ 4 ทักษะ',`<label>Candidate B <input id="candidate" type="number" min="0.001" max="10" step="0.001" value="${(settings.sens*1.1).toFixed(3)}"></label>${btn('COMPARE NOW','duel()')}`,'compare')}</div><p class="muted">Experimental comparison: results are provisional, not a validated optimal sensitivity.</p>`}else if(page==='Aim Training'){
+function render(){renderNav();let h=`<h1>${page}</h1>`;if(page==='Dashboard'){
+ h+=`<section class="home-hero">
+  <div class="hero-copy"><span class="hero-kicker">AIM TRAINING &amp; SENSITIVITY ANALYSIS FOR VALORANT</span>
+   <h1>VALORANT<br><span>SENS LAB</span></h1>
+   <p>ฝึกการเล็ง ค้นหาค่า Sens ที่เหมาะกับคุณ<br>และวิเคราะห์การเคลื่อนไหวของเมาส์ด้วย Aim Coach</p>
+   <div class="hero-actions">${btn('▶ เริ่มค้นหา Sens',"go('Find Your Sensitivity')")}
+    <button type="button" class="hero-secondary" onclick="go('Aim Training')">◎ ดูโหมดฝึก</button></div>
+  </div>
+  <div class="home-current"><span>CURRENT SENS</span><strong>${settings.sens.toFixed(3)}</strong>
+   <small>${settings.dpi} DPI · ${(settings.dpi*settings.sens).toFixed(0)} eDPI</small></div>
+ </section>
+ <h2 class="home-section-title">เลือกสิ่งที่อยากทำ</h2>
+ <div class="home-actions">
+  ${menuCard('Find Your Sensitivity','Find Your Sens','หา Sens ที่เหมาะกับคุณด้วยการทดสอบ','mouse')}
+  ${menuCard('Aim Training','Aim Training','ฝึกทักษะการเล็งครบ 5 โหมด','flick')}
+  ${menuCard('Warm-up','Warm-up','Gridshot 3 เป้า · อุ่นมือก่อนฝึก','warmup')}
+  ${menuCard('Progress & History','Progress','ดูพัฒนาการและ Aim Coach','compare')}
+ </div>
+ <div class="home-footer"><span>LAST SESSION</span>
+  <strong>${history.length?esc(history[0].mode)+' · '+history[0].hits+'/'+history[0].shots+' hits':'ยังไม่มีผลทดสอบ เริ่มค้นหา Sens ของคุณได้เลย'}</strong>
+  <button type="button" onclick="go('Progress & History')">ดูประวัติ ›</button>
+ </div>`;
+}else if(page==='Find Your Sensitivity'){h+=`<p>Current: ${settings.sens.toFixed(3)} · ${settings.dpi} DPI. เปรียบเทียบแบบไม่แสดงค่า Sens ระหว่างรอบ ใช้โจทย์เดียวกันต่อค่า</p><div class="grid">${visualCard('Quick Test · 5–8 min','3 ค่า · ครบ 4 ทักษะ · 12 รอบ',btn('START QUICK',"findSens('Quick')"),'flick')}${visualCard('Beginner Test · 18–20 min','5 ค่า · ครบ 4 ทักษะ · 40 รอบ',btn('START BEGINNER',"findSens('Beginner')"),'mouse')}${visualCard('Advanced Test · 26–30 min','5 ค่า · ครบ 4 ทักษะ · 40 รอบ · เก็บข้อมูลนานขึ้น',btn('START ADVANCED',"findSens('Advanced')"),'tracking')}${visualCard('Compare 2 Sens · 3–6 min','เปรียบเทียบสองค่า · ครบ 4 ทักษะ',`<label>Candidate B <input id="candidate" type="number" min="0.001" max="10" step="0.001" value="${(settings.sens*1.1).toFixed(3)}"></label>${btn('COMPARE NOW','duel()')}`,'compare')}</div><p class="muted">Experimental comparison: results are provisional, not a validated optimal sensitivity.</p>`}else if(page==='Aim Training'){
  const drills=[
   {mode:'Flick',name:'Center Flick',detail:'ยิงกลาง → Flick เป้าข้าง → กลับกลาง'},
   {mode:'Micro',name:'Micro Precision',detail:'เป้าเล็กในสนามเดิม · ยิงโดนแล้วเปลี่ยน'},
