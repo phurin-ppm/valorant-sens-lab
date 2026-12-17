@@ -421,7 +421,7 @@ function inFrontStage(p,radius=0){
    Position/size are normalized against viewport/FOV, not mouse yaw. */
 function gridshotTarget(seed,existing=[],requireVisible=false){
  const random=seed||Math.random;
- const depth=14,radScreen=.032;
+ const depth=14,radScreen=Math.min(.032,.06*cv.height/Math.max(1,cv.width));
  const radius=depth*Math.tan(settings.fov*rad/2)*radScreen;
  const ratio=cv.width/Math.max(1,cv.height);
  const stepX=.095,stepY=Math.min(.145,.095*ratio,Math.max(.04,(.35-radScreen*ratio)/2));
