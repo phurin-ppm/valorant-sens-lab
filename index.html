@@ -572,7 +572,7 @@ function updateHoldSwitching(dt){
  run.spawn=performance.now();
 }
 function hit(){
- if(!run?.locked||run.phase!=="playing"||(run.mode==='Calibration'||run.mode==='Tracking')||isHoldSwitching())return;
+ if(!run?.locked||run.phase!=="playing"||(run.mode==='Calibration'||run.mode==='Tracking'||run.mode==='Switching'))return;
  const isFlick=run.mode==='Flick',isGridshot=run.mode==='Gridshot',atCenter=isFlick&&run.flickStage==='center';
  // Ignore the very first click immediately after the READY countdown,
  // which may be part of engaging mouse capture instead of shooting center.
@@ -727,7 +727,7 @@ function drawArenaTargets(){
     ctx.strokeStyle='#a7ffcf';ctx.lineWidth=Math.max(1,devicePixelRatio);
     ctx.beginPath();ctx.arc(p.x,p.y,p.r*1.13,0,Math.PI*2);ctx.stroke();
    }
-   if(isHoldSwitching()){
+   if(run.mode==='Switching'){
     const px2=devicePixelRatio||1;
     const bw=Math.max(18*px2,p.r*2.15),bh=4.5*px2;
     const bx=p.x-bw/2,by=p.y-p.r-14*px2;
