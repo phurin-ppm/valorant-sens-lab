@@ -34,19 +34,20 @@ function withinSafeFov(s,target){
  assert.ok(nx<=.781,'target edge outside 78% of horizontal half FOV: '+nx);
  assert.ok(ny<=.701,'target edge outside 70% of vertical half FOV: '+ny);
 }
-test('Flick, Micro, Tracking, and Switching spawns stay inside visible FOV across aspect ratios',()=>{
+test('All spawn positions stay in the physical front training stage across FOVs and aspect ratios',()=>{
  const s=makeArena();
- const screens=[[1920,1080],[3440,1440],[1080,1920],[1280,800]];
- for(const [w,h] of screens)for(const fov of [60,103,120]){
+ for(const [w,h] of [[1920,1080],[3440,1440],[1080,1920],[1280,800]])
+ for(const fov of [60,103,120]){
   s.cv.width=w;s.cv.height=h;s.settings.fov=fov;
   for(const mode of ['Flick','Micro','Tracking','Switching']){
    s.run.mode=mode;
    const rng=seeded(123456),existing=[];
    for(let i=0;i<100;i++){
     if(mode==='Switching'&&i%3===0)existing.length=0;
-    const target=s.spawn(mode,rng,existing);
-    withinSafeFov(s,target);
-    if(mode==='Switching')existing.push(target);
+    const t=s.spawn(mode,rng,existing);
+    assert.ok(s.inFrontStage(t,t.r),mode+' spawned outside fixed front stage');
+    assert.ok(s.insideTrainingRange(t,t.r));
+    if(mode==='Switching')existing.push(t);
    }
   }
  }
@@ -61,15 +62,16 @@ test('Tracking target movement stays in a safe FOV area relative to its spawn ca
   }
  }
 });
-test('Visible targets stay centered while looking into the fixed forward arena',()=>{
- const s=makeArena();s.yaw=0.68;s.pitch=.26;
- const t=s.spawn('Flick',seeded(100));
- withinSafeFov(s,t);
- assert.ok(s.insideTrainingRange(t,t.r));
- s.yaw=-.58;s.pitch=-.24;
- const t2=s.spawn('Micro',seeded(112));
- withinSafeFov(s,t2);
- assert.ok(s.insideTrainingRange(t2,t2.r));
+test('Targets use original forward-facing arena even after the camera rotates',()=>{
+ const s=makeArena();
+ for(const mode of ['Flick','Micro','Tracking','Switching']){
+  s.yaw=0;s.pitch=0;const a=s.spawn(mode,seeded(100));
+  s.yaw=.68;s.pitch=.26;const b=s.spawn(mode,seeded(100));
+  s.yaw=-.58;s.pitch=-.24;const d=s.spawn(mode,seeded(100));
+  for(const t of [a,b,d])assert.ok(s.inFrontStage(t,t.r));
+  assert.equal(a.x,b.x);assert.equal(a.y,b.y);assert.equal(a.z,b.z);
+  assert.equal(b.x,d.x);assert.equal(b.y,d.y);assert.equal(b.z,d.z);
+ }
 });
 test('Switching targets are separated to avoid stacking at the same screen location',()=>{
  const s=makeArena();s.run.mode='Switching';const rng=seeded(55),targets=[];
@@ -100,42 +102,38 @@ test('Auto uses Competitive in Sens Finder and Range in Aim Training, including 
 });
 
 
-test('Target returns to visible training area after deliberate camera rotation, without scoring a miss',()=>{
+test('Looking away never respawns a fixed target or fabricates hits',()=>{
  const s=makeArena(),rng=seeded(412);
- s.run={mode:'Flick',active:0,shots:4,hits:3,random:rng,repositions:0,offscreenSeconds:0,spawn:0};
- s.targets=[s.spawn('Flick',rng)];
+ s.run={mode:'Micro',active:0,shots:4,hits:3,random:rng,repositions:0,offscreenSeconds:0,spawn:0};
+ const first=s.spawn('Micro',rng);s.targets=[first];
  const begin=js.indexOf('function targetInView(target){');
  const end=js.indexOf('function clearRoundData(r){',begin);
- assert.ok(begin>0&&end>begin);
  vm.runInContext(js.slice(begin,end),s);
- assert.ok(s.targetInView(s.targets[0]));
- s.yaw+=1.4; // the old stationary world target must now leave the camera field of view
+ s.yaw+=1.5;
  assert.equal(s.targetInView(s.targets[0]),false);
- assert.equal(s.recoverOffscreenTargets(1000,.016),true);
- assert.equal(s.run.repositions,0,'short turn has a grace period');
+ s.recoverOffscreenTargets(1000,.016);
  s.recoverOffscreenTargets(1320,.016);
- assert.equal(s.run.repositions,1);
- assert.equal(s.targetInView(s.targets[0]),true,'new target is back inside the visible training stage');
- assert.equal(s.run.hits,3,'recovery must not award a hit');
- assert.equal(s.run.shots,4,'recovery must not count as a miss');
+ assert.equal(s.run.repositions,0);
+ assert.equal(s.targets[0],first);
+ assert.equal(s.run.hits,3);
+ assert.equal(s.run.shots,4);
 });
-test('Tracking repositions only when target is outside, keeping projected sphere in view',()=>{
+test('Continuous Tracking remains world-fixed when the camera looks away',()=>{
  const s=makeArena(),rng=seeded(897);
  s.run={mode:'Tracking',active:0,random:rng,repositions:0,offscreenSeconds:0,spawn:0};
- s.targets=[s.spawn('Tracking',rng)];
+ const target=s.spawn('Tracking',rng);s.targets=[target];
  const begin=js.indexOf('function targetInView(target){');
  const end=js.indexOf('function clearRoundData(r){',begin);
  vm.runInContext(js.slice(begin,end),s);
  for(let t=0;t<15;t+=.2){
   s.run.active=t;
-  assert.equal(s.targetInView(s.targets[0]),true,'tracking target stays inside stage when view is stationary');
   s.recoverOffscreenTargets(t*1000,.2);
  }
- assert.equal(s.run.repositions,0,'normal Tracking does not trigger offscreen recovery');
- s.yaw-=1.5;s.recoverOffscreenTargets(16000,.016);
+ s.yaw-=1.5;
+ s.recoverOffscreenTargets(16000,.016);
  s.recoverOffscreenTargets(16310,.016);
- assert.equal(s.run.repositions,1);
- assert.equal(s.targetInView(s.targets[0]),true);
+ assert.equal(s.run.repositions,0);
+ assert.equal(s.targets[0],target);
 });
 test('Sensitivity analysis rejects excessive offscreen repositioning as a quality issue',()=>{
  const s=makeArena();
