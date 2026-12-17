@@ -1,5 +1,15 @@
 # Changelog
 
+## Build 01.29 — Unified HP Hold Switching across all entry points (2026-12-17)
+
+- Apply the exact same Switching behavior to Aim Training, Quick/Beginner/Advanced Sens Finder, and Compare 2 Sens: hold the left mouse button over a target for roughly 0.8 s to drain HP. Initial and replacement targets have full HP, while untouched targets preserve their positions and remaining HP.
+- Pointer lock loss, releasing mouse and restarting a round clear the holding state; click-based Flick, Micro and Gridshot and contact-based Tracking are unchanged.
+- Display the same green HP bars, READY instructions and Target Down/Engaged counters in every Switching session. Records for all Switching rounds include completed-target count, number engaged, and actual on-target hold time.
+- Use completed targets per second with a target-completion quality penalty for Switching Sens comparisons, rather than falsely interpreting held mouse events as click accuracy. Require enough completed HP targets before scoring.
+- Progress & History now distinguishes HP completion rate and target engagements from click accuracy. New sessions use this display; old click-based records remain available.
+- Regression tests verify the 0.8-second threshold, consistent behavior in both training and test rounds, same-HP respawns, untouched targets, and Switching Sens score. Actual mouse feel remains to be checked on-device.
+
+
 ## Build 01.27 — Dedicated Warm-up navigation menu (2026-12-17)
 
 - Add a visible **Warm-up** item in the main navigation, between Aim Training and Valorant Training. Users can launch the 3-target Gridshot directly instead of hunting for the card inside Aim Training.
