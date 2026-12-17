@@ -63,13 +63,13 @@ test('Weapon visuals map all Aim Training modes to Ghost or Phantom without affe
   s.updateWeaponView();
   assert.equal(element.style.display,'block');
   assert.equal(element.className,'weapon-ghost');
-  assert.equal(element.src,'assets/ghost-first-person.svg?v=01.35');
+  assert.equal(element.src,'assets/ghost-first-person.svg?v=01.36');
  }
  for(const mode of ['Switching','MovingSwitch']){
   s.run={mode,source:'aim'};
   s.updateWeaponView();
   assert.equal(element.className,'weapon-phantom');
-  assert.equal(element.src,'assets/phantom-first-person.svg?v=01.35');
+  assert.equal(element.src,'assets/phantom-first-person.svg?v=01.36');
  }
  s.run={mode:'Gridshot',source:'warmup'};s.updateWeaponView();
  assert.equal(element.className,'weapon-ghost');
@@ -121,21 +121,33 @@ test('Fullscreen Aim Training never leaves a browser scrollbar over the playfiel
  assert.match(js,/if\(mode==='competitive'\)return/);
  assert.match(js,/Open skylight between dark structural edges/);
 });
-test('Enlarged first-person weapon crops keep gloved hands on screen and do not block clicking',()=>{
+test('Compact Aimlabs-style FPS model leaves room for targets',()=>{
  assert.match(css,/#arena #weapon-view\{[^}]*pointer-events:none!important/);
- assert.match(css,/#arena #weapon-view\.weapon-ghost\{width:clamp\(470px,53vw,900px\)/);
- assert.match(css,/#arena #weapon-view\.weapon-phantom\{width:clamp\(540px,59vw,980px\)/);
- assert.match(css,/right:-4\.5vw;bottom:-13vh;transform:rotate\(4deg\)/);
- assert.match(css,/right:-4\.5vw;bottom:-13vh;transform:rotate\(3deg\)/);
- assert.match(css,/@media\(max-width:540px\)/);
+ assert.match(css,/#arena #weapon-view\.weapon-ghost\{\s*width:min\(30vw,56vh,475px\)/);
+ assert.match(css,/#arena #weapon-view\.weapon-phantom\{\s*width:min\(37vw,70vh,650px\)/);
+ assert.match(css,/right:-\.6vw;bottom:-8vh;transform:rotate\(1\.5deg\)/);
+ assert.match(css,/right:-2vw;bottom:-8vh;transform:rotate\(1\.5deg\)/);
+ assert.match(css,/@media\(max-width:700px\)/);
+ assert.match(css,/@media\(max-height:600px\)/);
  assert.match(css,/@media\(prefers-reduced-motion:reduce\)/);
  for(const [source,kind] of [[ghost,'Ghost'],[phantom,'Phantom']]){
   assert.match(source,/Perspective/);
   assert.match(source,/rotate\(/);
+  assert.match(source,/gloved|glove/i);
   assert.match(source,/cuff|lower arm|right-arm|forearm/i);
+  assert.match(source,/viewBox="0 0 \d+ \d+"/);
+  assert.ok(source.length>4500);
+  assert.doesNotMatch(source,/<image\b|<script\b|xlink:href/i);
   assert.equal((source.match(/<g(?:\s|>)/g)||[]).length,
-    (source.match(/<\/g>/g)||[]).length,kind+' SVG must have balanced groups');
+    (source.match(/<\/g>/g)||[]).length,kind+' SVG groups must be balanced');
  }
+ const width=1650,height=812;
+ const ghostWidth=Math.min(width*.30,height*.56,475);
+ const phantomWidth=Math.min(width*.37,height*.70,650);
+ assert.ok(ghostWidth/width<.3,'pistol must not dominate scene');
+ assert.ok(phantomWidth/width<.38,'rifle must not dominate scene');
+ assert.ok(ghostWidth<width*.53*.65,'pistol much narrower than previous art');
+ assert.ok(phantomWidth<width*.59*.65,'rifle much narrower than previous art');
 });
 test('Weapon overlay can be turned off without disabling scoring or other Aim modes',()=>{
  const weaponScript=section('function updateWeaponView(){','function render(){');
@@ -160,10 +172,10 @@ test('Weapon overlay can be turned off without disabling scoring or other Aim mo
  assert.match(js,/แสดงปืนมุมมอง FPS ใน Aim Training/);
  assert.match(js,/function weaponKick\(\)/);
 });
-test('Build 01.35 refreshes all externally loaded presentation assets',()=>{
- assert.match(html,/brand-build">01\.35</);
- assert.match(html,/assets\/premium-ui\.css\?v=01\.35/);
- assert.match(js,/assets\/ghost-first-person\.svg\?v=01\.35/);
- assert.match(js,/assets\/phantom-first-person\.svg\?v=01\.35/);
+test('Build 01.36 refreshes all externally loaded presentation assets',()=>{
+ assert.match(html,/brand-build">01\.36</);
+ assert.match(html,/assets\/premium-ui\.css\?v=01\.36/);
+ assert.match(js,/assets\/ghost-first-person\.svg\?v=01\.36/);
+ assert.match(js,/assets\/phantom-first-person\.svg\?v=01\.36/);
  assert.match(js,/const SWITCH_HOLD_SECONDS=\.10/);
 });
