@@ -125,3 +125,9 @@ Build 01.8: tracking time on target and angular RMS; equal normalized task score
 
 ## Build 01.9
 All finder modes use Flick, Micro, Tracking, Switching. Quick 3 candidates x 4 x 25s; Beginner 5 x 4 x 2 x 22s; Advanced 5 x 4 x 2 x 34s. Duel 2 x 4 x 20s. Adaptive refinement and independent validation remain roadmap items.
+
+## Build 01.10 — usability and 360-degree calibration fix
+- Dashboard uses a short primary action and three navigation tiles instead of lengthy explanatory cards.
+- Finder's two-value comparison is displayed as "Compare 2 Sens" (formerly Sens Duel).
+- 360-degree calibration uses left-click/Enter/Space once to mark the measurement start and again after moving the same physical mouse distance as one actual 360-degree rotation in VALORANT. It displays measured yaw and a suggested calibration multiplier, applied only after user clicks Apply.
+- Physical mouse parity is unvalidated; a proposed calibration factor is meaningful only when the distance used for both tests is the same.
