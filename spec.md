@@ -151,3 +151,11 @@ All finder modes use Flick, Micro, Tracking, Switching. Quick 3 candidates x 4 x
 ## Build 01.14 — Dashboard hero visual
 - The large Dashboard hero art is an original lightweight inline SVG tactical training-range scene (target dummies, cover, angular architecture) to evoke VALORANT training without using Riot copyrighted game artwork or declaring affiliation.
 - Secondary module cards retain distinct mouse, aim targets, and crosshair images; no functional changes.
+
+
+## Build 01.15 — Sens input quality & analysis update
+- Interrupted rounds due to Pointer Lock loss or hidden tab restart with counters cleared. Severe timing gaps are tracked per round, causing the comparison to be marked insufficient if the sample is unreliable. The total wall-time limit continues counting.
+- Calibration rejects measurements with over 15% additional absolute horizontal travel compared with net yaw displacement, implying significant reversal. The pointer-lock request may not establish confirmed raw input; cm/360 is labeled an estimate until verified against the actual game and mouse hardware.
+- Candidate ranking computes matched skill-by-repetition scores: shooting speed × accuracy^0.75, and tracking time-on-target fraction divided by (1 + angular RMSE in degrees / 2). Scores are normalized to the best score for each comparable mode/repeat and then averaged across blocks. All formula weights and heuristic thresholds are preliminary and not validated.
+- Quick and Compare 2 Sens do not independently recommend a new setting. Beginner/Advanced can return a provisional candidate only for complete two-repeat, four-skill results with >=10 shooting samples per trial, >=15 seconds tracking, acceptable frame continuity, >=7% improvement over current, at least 6/8 matched block wins, >=3 skill wins, agreement across both repeats and at least 2.5 percentage-point separation from the runner-up. Otherwise keep current value or mark insufficient data.
+- Save candidate score comparison and result status to local history. Report explicitly that scores are relative, not confidence probabilities. Independent final validation and controlled human-playtesting remain required before production recommendations.
