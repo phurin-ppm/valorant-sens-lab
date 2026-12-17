@@ -61,13 +61,15 @@ test('Tracking target movement stays in a safe FOV area relative to its spawn ca
   }
  }
 });
-test('Target spawns re-center around current aim direction, not the initial world forward axis',()=>{
+test('Visible targets stay centered while looking into the fixed forward arena',()=>{
  const s=makeArena();s.yaw=0.68;s.pitch=.26;
  const t=s.spawn('Flick',seeded(100));
  withinSafeFov(s,t);
+ assert.ok(s.insideTrainingRange(t,t.r));
  s.yaw=-.58;s.pitch=-.24;
  const t2=s.spawn('Micro',seeded(112));
  withinSafeFov(s,t2);
+ assert.ok(s.insideTrainingRange(t2,t2.r));
 });
 test('Switching targets are separated to avoid stacking at the same screen location',()=>{
  const s=makeArena();s.run.mode='Switching';const rng=seeded(55),targets=[];
@@ -146,4 +148,43 @@ test('Sensitivity analysis rejects excessive offscreen repositioning as a qualit
  assert.equal(s.scoreSensRound(row),null);
  row.repositions=0;row.offscreenSeconds=0;
  assert.ok(s.scoreSensRound(row)>0);
+});
+
+
+test('Flick targets stay within the front 180-degree world hemisphere and arena walls',()=>{
+ const s=makeArena(),rs=seeded(32451);
+ for(const [w,h] of [[1920,1080],[3440,1440],[1080,1920]])
+ for(const fov of [60,103,120]){
+  s.cv.width=w;s.cv.height=h;s.settings.fov=fov;s.pitch=0;
+  for(const deg of [-180,-120,-80,-40,0,40,80,120,180]){
+   s.yaw=deg*Math.PI/180;
+   for(let i=0;i<45;i++){
+    const t=s.spawn('Flick',rs);
+    assert.ok(s.insideTrainingRange(t,t.r),
+     'target outside room for yaw='+deg+', fov='+fov+': '+JSON.stringify(t));
+    assert.ok(t.z>0,'targets cannot spawn behind initial forward direction');
+    assert.ok(Math.abs(Math.atan2(t.x,t.z))<Math.PI/2,
+      'targets must stay inside forward 180-degree hemisphere');
+   }
+  }
+ }
+});
+test('When looking behind the room, recovery does not respawn targets outside it',()=>{
+ const s=makeArena(),rs=seeded(351);
+ s.yaw=0;s.pitch=0;
+ s.run={mode:'Flick',active:0,random:rs,repositions:0,offscreenSeconds:0,spawn:0};
+ s.targets=[s.spawn('Flick',rs)];
+ const begin=js.indexOf('function targetInView(target){');
+ const end=js.indexOf('function clearRoundData(r){',begin);
+ vm.runInContext(js.slice(begin,end),s);
+ s.yaw=Math.PI;
+ assert.equal(s.targetInView(s.targets[0]),false);
+ assert.equal(s.spawn('Flick',rs,[],true),null,'must not return a visible target outside front arena');
+ s.recoverOffscreenTargets(1000,.016);
+ s.recoverOffscreenTargets(1400,.016);
+ assert.equal(s.run.repositions,0,'do not follow camera into the rear hemisphere');
+ assert.ok(s.insideTrainingRange(s.targets[0],s.targets[0].r));
+ s.yaw=0;
+ s.recoverOffscreenTargets(1700,.016);
+ assert.ok(s.insideTrainingRange(s.targets[0],s.targets[0].r));
 });
