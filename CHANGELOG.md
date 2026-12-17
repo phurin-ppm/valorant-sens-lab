@@ -1,5 +1,15 @@
 # Changelog
 
+## Build 01.12 — Hit feedback and color presets (2026-12-17)
+
+- Add a brief (<200ms) ring-and-spark effect at confirmed hit location; visual feedback remains available when sounds are disabled.
+- Play different short synthesized tones for hit versus missed shots; no external audio downloads.
+- Separate sound enable switch, sound volume, and visual hit-effect switch; persist settings in local storage.
+- Replace the free-form target color input with four one-click presets: Red, Purple, Yellow, Cyan.
+- Preserve hit/miss scoring semantics; Tracking and Calibration remain click-free/non-scoring as before.
+- Verified JS syntax and isolated tests for hit, miss, mute, drawing, and target color selection. Full user-device browser test remains pending.
+
+
 ## Build 01.11 — Visual UI
 
 - Added original inline SVG illustrations to dashboard hero, navigation cards, sensitivity tests and aim drills.
