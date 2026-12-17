@@ -7,6 +7,7 @@ on:
       - 'assets/dashboard-0143.css'
       - 'assets/dashboard-red-0145.css'
       - 'assets/dashboard-fidelity-0146.css'
+      - 'assets/dashboard-reference-0147.css'
       - 'assets/dashboard-*-0146.svg'
       - 'assets/dashboard-reyna-portrait-0146.webp'
       - 'assets/hero-reyna-red.webp'
@@ -21,6 +22,8 @@ on:
       - 'tests/dashboard-0142.test.js'
       - 'tests/dashboard-fidelity-0146.browser.cjs'
       - 'tests/dashboard-fidelity-0146.test.js'
+      - 'tests/dashboard-reference-0147.browser.cjs'
+      - 'tests/dashboard-reference-0147.test.js'
   workflow_dispatch:
 permissions:
   contents: read
@@ -54,7 +57,7 @@ jobs:
           "$CHROME" --headless=new --no-sandbox --disable-dev-shm-usage --disable-gpu --hide-scrollbars --window-size=1672,941 --virtual-time-budget=2500 --screenshot=qa/dashboard-0145/dashboard-1672x941.png http://127.0.0.1:8123/
           "$CHROME" --headless=new --no-sandbox --disable-dev-shm-usage --disable-gpu --hide-scrollbars --window-size=1366,768 --virtual-time-budget=2500 --screenshot=qa/dashboard-0145/dashboard-1366x768.png http://127.0.0.1:8123/
           "$CHROME" --headless=new --no-sandbox --disable-dev-shm-usage --disable-gpu --hide-scrollbars --window-size=1100,740 --screenshot=qa/dashboard-0145/dashboard-1100x740.png http://127.0.0.1:8123/
-          CHROME="$CHROME" node tests/dashboard-fidelity-0146.browser.cjs
+          CHROME="$CHROME" node tests/dashboard-reference-0147.browser.cjs
       - name: Save dashboard screenshot artifact
         if: always()
         uses: actions/upload-artifact@v4
@@ -67,6 +70,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: dashboard-0146-geometry-and-screenshots
-          path: qa/dashboard-0146/*
+          name: dashboard-0147-reference-fidelity-screenshots
+          path: qa/dashboard-0147/*
           if-no-files-found: warn
