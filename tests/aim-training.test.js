@@ -91,3 +91,90 @@ test('Flick center and sides both stay in Aim Training frontal stage',()=>{
   }
  }
 });
+
+
+test('Micro spawns sample the fixed room rather than the direction of the current crosshair',()=>{
+ const s=makeArena(),positions=[];
+ for(const direction of [-1.1,0,1.1]){
+  s.yaw=direction;
+  const t=s.spawn('Micro',random(7337));
+  assert.ok(s.inFrontStage(t,t.r));
+  assert.ok(s.insideTrainingRange(t,t.r));
+  positions.push([t.x,t.y,t.z,t.viewYaw,t.viewPitch]);
+ }
+ assert.deepEqual(positions[0],positions[1]);
+ assert.deepEqual(positions[1],positions[2]);
+});
+test('Micro target does not respawn from a camera turn',()=>{
+ const s=makeArena(),target=s.spawn('Micro',random(411));
+ let calls=0;
+ s.targets=[target];
+ s.run={mode:'Micro',active:0,shots:7,hits:6,repositions:0,offscreenSeconds:0,
+  random(){calls++;return .5},spawn:0};
+ const start=js.indexOf('function targetInView(target){');
+ const stop=js.indexOf('function clearRoundData(r){',start);
+ vm.runInContext(js.slice(start,stop),s);
+ s.yaw=1.6;
+ for(let time=0;time<3000;time+=60)s.recoverOffscreenTargets(time,.06);
+ assert.equal(s.targets[0],target);
+ assert.equal(s.run.repositions,0);
+ assert.equal(calls,0);
+ assert.equal(s.run.shots,7);
+ assert.equal(s.run.hits,6);
+});
+test('Switching changes only the target actually shot, never untouched targets',()=>{
+ const s=makeArena(),rng=random(393);
+ s.run={mode:'Switching',active:0,locked:true,phase:'playing',
+  shots:0,hits:0,times:[],missStreak:0,longestMissStreak:0,
+  random:rng,repositions:0,offscreenSeconds:0,spawn:0};
+ s.targets=[];
+ for(let i=0;i<3;i++)s.targets.push(s.spawn('Switching',rng,s.targets));
+ const originals=s.targets.slice();
+ const start=js.indexOf('function targetInView(target){');
+ const stop=js.indexOf('function clearRoundData(r){',start);
+ vm.runInContext(js.slice(start,stop),s);
+ s.yaw=1.5;
+ for(let time=0;time<2000;time+=50)s.recoverOffscreenTargets(time,.05);
+ for(let i=0;i<3;i++)assert.equal(s.targets[i],originals[i],'untouched target must persist');
+ s.yaw=Math.atan2(originals[0].x,originals[0].z);
+ s.pitch=Math.atan2(originals[0].y,Math.hypot(originals[0].x,originals[0].z));
+ s.shotAudio=()=>{};s.addHitEffect=()=>{};s.performance={now:()=>2500};
+ const hitStart=js.indexOf('function hit(){');
+ const hitEnd=js.indexOf("cv.addEventListener('mousedown'",hitStart);
+ vm.runInContext(js.slice(hitStart,hitEnd),s);
+ s.hit();
+ assert.equal(s.run.hits,1);
+ assert.equal(s.run.shots,1);
+ assert.equal(s.targets.length,3);
+ assert.notEqual(s.targets[0],originals[0],'the successfully hit target is replaced');
+ assert.equal(s.targets[1],originals[1],'second untouched target stays');
+ assert.equal(s.targets[2],originals[2],'third untouched target stays');
+});
+test('Tracking visibly changes to green only on crosshair contact',()=>{
+ const s=makeArena();
+ s.run={mode:'Tracking',active:0};
+ const target=s.spawn('Tracking',random(487));
+ s.targets=[target];
+ const start=js.indexOf('function trackingContact(');
+ const end=js.indexOf('function frame(now){',start);
+ assert.ok(start>=0&&end>start);
+ vm.runInContext(js.slice(start,end),s);
+ const stops=[];
+ s.settings.color='#ff4655';
+ s.devicePixelRatio=1;
+ s.ctx={
+  save(){},restore(){},beginPath(){},arc(){},fill(){},stroke(){},fillText(){},
+  createRadialGradient(){return{addColorStop(offset,color){stops.push(color)}}}
+ };
+ s.yaw=Math.atan2(target.x,target.z);
+ s.pitch=Math.atan2(target.y,Math.hypot(target.x,target.z));
+ assert.equal(s.trackingContact(target),true);
+ s.drawArenaTargets();
+ assert.ok(stops.includes('#45ffad'),'tracking on-target color should be green');
+ stops.length=0;
+ s.yaw+=.6;
+ assert.equal(s.trackingContact(target),false);
+ s.drawArenaTargets();
+ assert.ok(!stops.includes('#45ffad'),'tracking off-target color returns to user preset');
+ assert.match(js,/if\(trackingContact\(targets\[0\],q\)\)run\.onTarget\+=dt/);
+});
