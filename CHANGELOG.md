@@ -1,5 +1,15 @@
 # Changelog
 
+## Build 01.18 — Fix targets slipping outside visible FOV (2026-12-17)
+
+- Address an on-device report where targets stay in the old 3D world position after the user rotates the mouse. Previous FOV guarantees applied only at spawn and did not cover camera movement.
+- Narrow initial target locations to the central aiming lane and slightly reduce Tracking oscillation. Expand the visible back-wall target bay so targets appear in the main training region more consistently.
+- Introduce camera-relative visibility checks every active frame. A target that remains outside the central view limits for at least 280 ms re-spawns inside the current camera view. Camera movement, yaw and Sens mapping are never clamped.
+- Auto-recovery does not award hits, add missed shots, or alter target collision radius. Track repositions/offscreen time per round for telemetry. Excessive offscreen data invalidates a provisional Sens recommendation.
+- Regression-test camera turns, target re-entry, Tracking stability, hit/miss count preservation, and the new comparison quality checks. All existing tests and new tests passed in CI on the implementation commit.
+- This is a usability fix, not a guarantee that an intentionally abandoned stationary world target cannot leave the FOV briefly. Manual test with real mouse/browser remains necessary.
+
+
 ## Build 01.17 — FOV-safe targets and a bounded 3D training lane (2026-12-17)
 
 - Replace world-angle target spawning with inverse-camera projection into the current viewport. Target circles (including their visible radius) initially spawn inside roughly 78% of horizontal and 70% of vertical screen half-extent, accounting for actual configured horizontal FOV, canvas aspect ratio, distance and target size.
