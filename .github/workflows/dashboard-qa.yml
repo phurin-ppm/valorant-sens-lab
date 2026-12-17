@@ -11,6 +11,7 @@ on:
       - 'assets/dashboard-final-0148.css'
       - 'assets/dashboard-art-blend-0149.css'
       - 'assets/dashboard-polish-0150.css'
+      - 'assets/dashboard-unified-0151.css'
       - 'assets/*ref-0148.webp'
       - 'assets/dashboard-*-0146.svg'
       - 'assets/dashboard-reyna-portrait-0146.webp'
@@ -67,7 +68,7 @@ jobs:
           "$CHROME" --headless=new --no-sandbox --disable-dev-shm-usage --disable-gpu --hide-scrollbars --window-size=1366,768 --virtual-time-budget=2500 --screenshot=qa/dashboard-0145/dashboard-1366x768.png http://127.0.0.1:8123/
           "$CHROME" --headless=new --no-sandbox --disable-dev-shm-usage --disable-gpu --hide-scrollbars --window-size=1100,740 --screenshot=qa/dashboard-0145/dashboard-1100x740.png http://127.0.0.1:8123/
           CHROME="$CHROME" node tests/dashboard-art-blend-0149.browser.cjs
-          CHROME="$CHROME" node tests/dashboard-polish-0150.browser.cjs
+          CHROME="$CHROME" VSL_PRINT_PREVIEW=1 node tests/dashboard-polish-0150.browser.cjs
       - name: Save dashboard screenshot artifact
         if: always()
         uses: actions/upload-artifact@v4
@@ -84,10 +85,10 @@ jobs:
           path: qa/dashboard-0149/*
           if-no-files-found: warn
 
-      - name: Save 01.50 readable dashboard visual QA
+      - name: Save 01.51 compact seamless visual QA
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: dashboard-0150-browser-legibility
+          name: dashboard-0151-seamless-card-qa
           path: qa/dashboard-0150/*
           if-no-files-found: warn
