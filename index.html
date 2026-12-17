@@ -50,6 +50,7 @@
 .report-empty{padding:55px 25px;text-align:center;border-radius:14px;background:#1a1f28;border:1px dashed #444b58}.report-empty p{color:#b5bdca}
 @media(max-width:1000px){.report-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.report-intro,.report-focus{flex-direction:column;align-items:stretch}.report-skills{grid-template-columns:1fr}.report-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.report-metric{padding:13px}.report-metric strong{font-size:23px}}
+.sens-report{padding:22px 24px;margin-top:16px;background:#25212b;border:1px solid #63424c;border-radius:12px}.sens-report small{font-size:11px;letter-spacing:.1em;color:#ff6676;font-weight:800}.sens-report p{color:#c5cad2;line-height:1.6}.sens-row{display:grid;grid-template-columns:62px minmax(70px,1fr) 44px;gap:12px;align-items:center;margin:10px 0;font-variant-numeric:tabular-nums}.sens-row strong{text-align:right}
 </style><aside><h3><span class="accent">◉</span> VALORANT<br>SENS LAB <small>V2</small></h3><small>PLAYABLE BUILD 01.15</small><nav id="nav"></nav><p class="muted">Guest · Local data</p></aside><main><div class="top"><small>TRAINING / <span id="crumb">Dashboard</span></small><small>● OFFLINE READY</small></div><div id="page"></div></main><div id="arena"><canvas id="cv"></canvas><div id="cross"></div><div id="hud"></div><div id="overlay"></div></div><script>
 'use strict';const $=id=>document.getElementById(id), load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};let settings={dpi:800,sens:.32,fov:103,color:'#ff4655',cross:'#63ffb0',length:6,gap:4,thickness:2,volume:.25,hitFx:1,soundFx:1,calibration:1,dot:0,outline:1,opacity:1,lines:1,...load('vsl-settings',{})},history=load('vsl-history',[]),page='Dashboard';const names=['Dashboard','Find Your Sensitivity','Aim Training','Valorant Training','Crosshair Studio','Progress & History','Settings'];const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const cm=()=>914.4/(settings.dpi*settings.sens*.07);function rangeHeroArt(){
 return `<svg class="hero-range-art" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Original futuristic tactical FPS training range illustration">
@@ -268,7 +269,7 @@ function renderProgress(){
  }).join('');
  return '<div class="report-main">'+
  '<div class="report-intro"><div><span class="report-eyebrow">TRAINING INSIGHTS / LATEST</span><h2>'+esc(s.mode||'Training')+'</h2><p>'+flag+'</p></div><span class="report-session-status">'+status+'</span></div>'+
- '<div class="report-metrics">'+cards+'</div>'+
+ '<div class="report-metrics">'+cards+'</div>'+sensAnalysisCard(s.analysis)+
  '<section class="report-focus"><div><span class="report-eyebrow">NEXT BEST STEP</span><h2>'+focus.headline+'</h2><p>'+focus.detail+'</p><p><strong>ฝึกต่อ:</strong> '+focus.next+'</p></div><button class="primary" onclick="go(\'Aim Training\')">เริ่มฝึก</button></section>'+
  '<div class="report-section-heading"><h2>วิเคราะห์ 4 ทักษะ</h2><small>จากข้อมูลที่เก็บได้จริง · เกณฑ์ฝึกเป็นแนวทางเบื้องต้น</small></div>'+
  '<div class="report-skills">'+skillCards+'</div>'+oldNote+
@@ -331,8 +332,78 @@ function snapshotRound(r,complete=true){
   longestMissStreak:r.longestMissStreak,frameStalls:r.frameStalls,stallMs:Math.round(r.stallMs),roundRestarts:r.roundRestarts
  };
 }
-function frame(now){if(!run)return;const elapsed=run.last?Math.max(0,(now-run.last)/1000):0;let dt=Math.min(.1,elapsed);run.last=now;if(run.locked&&run.phase==='playing'&&elapsed>.25){run.frameStalls++;run.stallMs+=Math.max(0,(elapsed-.1)*1000)}if(run.started&&now-run.wall>=(run.limit||180)*1000){finish(true);return}if(run.locked){if(run.phase==="countdown"){if(now>=run.countdownUntil){run.phase="playing";if(run.active===0)resetTargets();$("overlay").style.display="none";dt=0}else showCountdown(Math.ceil((run.countdownUntil-now)/1000))}else if(run.phase==="playing"){run.active+=dt;if(run.mode==='Tracking'){let q=camera(pos(targets[0]));run.trackSum+=Math.atan2(Math.hypot(q.x,q.y),q.z)**2*dt;run.trackN+=dt;if(q.z>0&&Math.hypot(q.x,q.y)<=targets[0].r)run.onTarget+=dt}if(run.mode!=='Calibration'&&run.active>=(run.duration||(run.duel?25:60))){if(run.duel){run.results.push(snapshotRound(run));if(++run.round===run.values.length){finish(false);return}if(run.plan)run.mode=run.plan[run.round].mode;clearRoundData(run);run.phase="ready";run.locked=false;overlay("จบรอบแล้ว · พร้อมเมื่อไหร่กด NEXT ROUND");if(document.pointerLockElement===cv)document.exitPointerLock()}else{finish(false);return}}}}ctx.fillStyle='#161b23';ctx.fillRect(0,0,cv.width,cv.height);ctx.strokeStyle='#343e4b';ctx.lineWidth=devicePixelRatio;for(let i=-20;i<=20;i+=2){line({x:i,y:-2,z:1},{x:i,y:-2,z:40});line({x:-20,y:-2,z:i+20},{x:20,y:-2,z:i+20});line({x:i,y:5,z:40},{x:i,y:-2,z:40})}if(run.phase==="playing")targets.map(t=>project(pos(t))).filter(Boolean).sort((a,b)=>b.z-a.z).forEach(p=>{let g=ctx.createRadialGradient(p.x-p.r*.3,p.y-p.r*.3,0,p.x,p.y,p.r);g.addColorStop(0,'#ffffff');g.addColorStop(.25,settings.color);g.addColorStop(1,'#121823');ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()});drawHitEffects(now);$('hud').textContent=run.mode==='Calibration'?`CALIBRATION | ${run.calibClicks===0?"CLICK TO MARK START": "ROTATION "+Math.abs(run.calibSigned/rad).toFixed(1)+"° · CLICK TO SAVE"} | ${run.calibHint||inputMode} | ESC to pause`: `${run.duel?(run.diagnostic?'SENS '+activeSens().toFixed(3)+' · ':'BLIND ' )+'ROUND '+(run.round+1)+'/'+run.values.length+' · '+run.mode:run.mode}   |   ${run.phase!=='playing'?run.phase.toUpperCase():Math.ceil((run.duration||(run.duel?25:60))-run.active)+'s'}   |   ${run.mode==='Tracking'?'ON TARGET '+(100*run.onTarget/Math.max(.001,run.trackN)).toFixed(1)+'%':'HITS '+run.hits+'/'+run.shots}`;raf=requestAnimationFrame(frame)}function sensSummary(r,partial){if(r.diagnostic)return 'Sensitivity check only — no recommendation.';if(partial)return 'Incomplete test — no recommendation.';const vals=[...new Set(r.values)],modes=[...new Set(r.results.map(x=>x.mode))];let scores=vals.map(sens=>({sens,score:0}));let rows=[];for(const mode of modes){let stats=vals.map(sens=>{let g=r.results.filter(x=>x.sens===sens&&x.mode===mode);let sum=k=>g.reduce((a,x)=>a+(x[k]||0),0);let hits=sum('hits'),shots=sum('shots'),n=sum('trackN'),on=sum('onTarget'),rms=Math.sqrt(sum('trackSum')/Math.max(.001,n))/rad;return {sens,valid:mode==='Tracking'?n>=15:shots>=10,score:mode==='Tracking'?(on/n)/(1+rms):hits*hits/Math.max(1,shots),detail:mode==='Tracking'?`${(100*on/Math.max(.001,n)).toFixed(1)}% on target · ${rms.toFixed(2)}° RMS`:`${hits}/${shots} hits`}});let max=Math.max(...stats.map(x=>x.score));rows.push('<h3>'+mode+'</h3>'+stats.map(x=>x.sens.toFixed(3)+' · '+x.detail).join('<br>'));if(!max||stats.some(x=>!x.valid))return rows.join('')+'<p>Insufficient data — keep current sensitivity.</p>';stats.forEach((x,i)=>scores[i].score+=x.score/max/modes.length)}scores.sort((a,b)=>b.score-a.score);let a=scores[0],b=scores[1];return rows.join('')+'<h3>Combined relative score</h3>'+scores.map(x=>x.sens.toFixed(3)+' · '+(100*x.score).toFixed(1)).join('<br>')+'<p>'+(!b||a.score<=b.score*1.1?'ผลยังไม่ชัดเจน — คงค่าเดิม': 'Provisional candidate: '+a.sens.toFixed(3)+' <button onclick="applyFound('+a.sens+')">Use candidate</button>')+'</p><p>Equal task weights; experimental score, not validated confidence.</p>'}
-function applyFound(s){settings.sens=s;save('vsl-settings',settings);go('Settings')}
+function frame(now){if(!run)return;const elapsed=run.last?Math.max(0,(now-run.last)/1000):0;let dt=Math.min(.1,elapsed);run.last=now;if(run.locked&&run.phase==='playing'&&elapsed>.25){run.frameStalls++;run.stallMs+=Math.max(0,(elapsed-.1)*1000)}if(run.started&&now-run.wall>=(run.limit||180)*1000){finish(true);return}if(run.locked){if(run.phase==="countdown"){if(now>=run.countdownUntil){run.phase="playing";if(run.active===0)resetTargets();$("overlay").style.display="none";dt=0}else showCountdown(Math.ceil((run.countdownUntil-now)/1000))}else if(run.phase==="playing"){run.active+=dt;if(run.mode==='Tracking'){let q=camera(pos(targets[0]));run.trackSum+=Math.atan2(Math.hypot(q.x,q.y),q.z)**2*dt;run.trackN+=dt;if(q.z>0&&Math.hypot(q.x,q.y)<=targets[0].r)run.onTarget+=dt}if(run.mode!=='Calibration'&&run.active>=(run.duration||(run.duel?25:60))){if(run.duel){run.results.push(snapshotRound(run));if(++run.round===run.values.length){finish(false);return}if(run.plan)run.mode=run.plan[run.round].mode;clearRoundData(run);run.phase="ready";run.locked=false;overlay("จบรอบแล้ว · พร้อมเมื่อไหร่กด NEXT ROUND");if(document.pointerLockElement===cv)document.exitPointerLock()}else{finish(false);return}}}}ctx.fillStyle='#161b23';ctx.fillRect(0,0,cv.width,cv.height);ctx.strokeStyle='#343e4b';ctx.lineWidth=devicePixelRatio;for(let i=-20;i<=20;i+=2){line({x:i,y:-2,z:1},{x:i,y:-2,z:40});line({x:-20,y:-2,z:i+20},{x:20,y:-2,z:i+20});line({x:i,y:5,z:40},{x:i,y:-2,z:40})}if(run.phase==="playing")targets.map(t=>project(pos(t))).filter(Boolean).sort((a,b)=>b.z-a.z).forEach(p=>{let g=ctx.createRadialGradient(p.x-p.r*.3,p.y-p.r*.3,0,p.x,p.y,p.r);g.addColorStop(0,'#ffffff');g.addColorStop(.25,settings.color);g.addColorStop(1,'#121823');ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()});drawHitEffects(now);$('hud').textContent=run.mode==='Calibration'?`CALIBRATION | ${run.calibClicks===0?"CLICK TO MARK START": "ROTATION "+Math.abs(run.calibSigned/rad).toFixed(1)+"° · CLICK TO SAVE"} | ${run.calibHint||inputMode} | ESC to pause`: `${run.duel?(run.diagnostic?'SENS '+activeSens().toFixed(3)+' · ':'BLIND ' )+'ROUND '+(run.round+1)+'/'+run.values.length+' · '+run.mode:run.mode}   |   ${run.phase!=='playing'?run.phase.toUpperCase():Math.ceil((run.duration||(run.duel?25:60))-run.active)+'s'}   |   ${run.mode==='Tracking'?'ON TARGET '+(100*run.onTarget/Math.max(.001,run.trackN)).toFixed(1)+'%':'HITS '+run.hits+'/'+run.shots}`;raf=requestAnimationFrame(frame)}
+function scoreSensRound(row){
+ if(!row||row.complete===false||!(row.seconds>=14)||(row.frameStalls||0)>=2||(row.stallMs||0)>=300)return null;
+ if(row.mode==='Tracking'){
+  if(!(row.trackN>=15)||!Number.isFinite(row.trackSum)||!Number.isFinite(row.onTarget))return null;
+  let ratio=Math.max(0,Math.min(1,row.onTarget/row.trackN));
+  let rms=Math.sqrt(Math.max(0,row.trackSum)/row.trackN)*180/Math.PI;
+  return ratio/(1+rms/2);
+ }
+ if(!(row.shots>=10)||!Number.isFinite(row.hits))return null;
+ const accuracy=Math.max(0,Math.min(1,row.hits/row.shots));
+ return row.hits/row.seconds*Math.pow(accuracy,.75);
+}
+function analyseSens(r,partial){
+ if(!r?.duel)return null;
+ const base=r.baseSens??settings.sens,values=[...new Set(r.values||[])].sort((a,b)=>a-b);
+ const kind=r.kind||(r.diagnostic?'Sensitivity Check':'Compare 2 Sens');
+ const info={kind,base,status:'insufficient',reason:'ข้อมูลไม่เพียงพอสำหรับสรุป Sens',scores:[],suggested:null,blocks:0};
+ if(partial||!r.plan||r.results.length!==r.plan.length){info.reason='แบบทดสอบยังไม่ครบทุกช่วง';return info}
+ if(values.length<2||!values.includes(base)){info.reason='ไม่มีค่า Sens เดิมให้เทียบ';return info}
+ const blocks=[...new Set(r.plan.map(p=>p.mode+'|'+(p.rep||0)))];
+ const allModes=['Flick','Micro','Tracking','Switching'];
+ if(!allModes.every(m=>blocks.some(k=>k.startsWith(m+'|')))){info.reason='ยังไม่ครบ 4 ทักษะ';return info}
+ const sums=values.map(v=>({sens:v,total:0,block:{}}));
+ for(const key of blocks){
+  const [mode,rep]=key.split('|');
+  const perf=values.map(v=>{
+   const rows=r.results.filter(x=>x.mode===mode&&(x.rep||0)===+rep&&Math.abs(x.sens-v)<.0005);
+   return rows.length===1?scoreSensRound(rows[0]):null
+  });
+  if(perf.some(x=>x===null)||Math.max(...perf)<=0){
+   info.reason='พบรอบที่ข้อมูลไม่ครบ เฟรมสะดุด หรือกลุ่มคะแนนเป็นศูนย์ — โปรดทดสอบใหม่';
+   return info;
+  }
+  const max=Math.max(...perf);perf.forEach((v,i)=>{const normalized=v/max;sums[i].total+=normalized;sums[i].block[key]=normalized});
+ }
+ sums.forEach(x=>{x.score=x.total/blocks.length});
+ sums.sort((a,b)=>b.score-a.score);
+ info.scores=sums.map(x=>({sens:x.sens,score:Math.round(x.score*1000)/10}));
+ info.blocks=blocks.length;
+ info.status='keep';info.reason='ผลไม่ชัดพอที่จะเปลี่ยน Sens — ใช้ค่าเดิมต่อก่อน';
+ if(!['Advanced','Beginner'].includes(kind)||blocks.length!==8){
+  info.status='screening';info.reason='ผลคัดกรองเท่านั้น: ยังไม่มีการทดสอบซ้ำเพียงพอให้แนะนำเปลี่ยน Sens';
+  return info;
+ }
+ const top=sums[0],baseline=sums.find(x=>Math.abs(x.sens-base)<.0005),runner=sums[1];
+ if(!baseline||baseline.score<=.01){info.status='insufficient';info.reason='ข้อมูลอ้างอิงของ Sens เดิมไม่เพียงพอ';return info}
+ if(top.sens===baseline.sens)return info;
+ const wins=blocks.filter(k=>top.block[k]>baseline.block[k]+.015);
+ const modesWon=allModes.filter(m=>blocks.some(k=>k.startsWith(m+'|')&&top.block[k]>baseline.block[k]+.015));
+ const repeatsAgree=[0,1].every(rep=>{
+  const keys=blocks.filter(k=>k.endsWith('|'+rep));
+  return keys.length===4&&keys.reduce((n,k)=>n+top.block[k]-baseline.block[k],0)>0
+ });
+ if(top.score>=baseline.score*1.07&&top.score-runner.score>=.025&&wins.length>=6&&modesWon.length>=3&&repeatsAgree){
+  info.status='candidate';info.suggested=top.sens;
+  info.reason='พบค่า Sens ที่ทำได้ดีกว่าอย่างสม่ำเสมอในรอบที่ทดสอบ แต่ยังต้องยืนยันซ้ำและทดสอบในเกมจริง';
+ }
+ return info;
+}
+function sensAnalysisCard(a){
+ if(!a)return '';
+ const names={candidate:'ค่า Sens ที่น่าลอง',keep:'คงค่า Sens เดิมก่อน',screening:'ผลคัดกรองเบื้องต้น',insufficient:'ข้อมูลยังไม่เพียงพอ'};
+ const bars=(a.scores||[]).map(x=>'<div class="sens-row"><span>'+x.sens.toFixed(3)+'</span><div class="report-bar"><span style="width:'+x.score+'%"></span></div><strong>'+x.score.toFixed(1)+'</strong></div>').join('');
+ const act=a.status==='candidate'?
+   '<p>ค่าที่น่าลอง: <b>'+a.suggested.toFixed(3)+'</b> · Sens เดิม: '+a.base.toFixed(3)+'</p><button onclick="applyFound('+a.suggested+')">ทดลองใช้ '+a.suggested.toFixed(3)+'</button>':
+   '<p>ยังไม่มีหลักฐานเพียงพอให้เปลี่ยน Sens จากค่า '+a.base.toFixed(3)+'</p>';
+ return '<section class="sens-report"><small>PAIRED SENS ANALYSIS · EXPERIMENTAL</small><h2>'+names[a.status]+'</h2><p>'+a.reason+'</p>'+bars+act+
+ '<p class="muted">คะแนนเป็นสัดส่วนสัมพัทธ์ภายในทักษะและรอบซ้ำเดียวกัน ไม่ใช่ Accuracy หรือเปอร์เซ็นต์ความมั่นใจ · ผลยังไม่ผ่านการยืนยันกับ VALORANT จริง</p></section>';
+}
+function sensSummary(r,partial){return sensAnalysisCard(analyseSens(r,partial))}
+function applyFound(s){if(!Number.isFinite(s)||s<.001||s>10)return;settings.sens=s;save('vsl-settings',settings);go('Settings')}
 function finish(partial){
  if(!run)return;
  const r=run;run=null;cancelAnimationFrame(raf);
@@ -343,19 +414,16 @@ function finish(partial){
  const rows=r.duel?r.results.slice():r.active>0?[snapshotRound(r,!partial)]:[];
  const total=(k)=>rows.reduce((v,x)=>v+(Number(x[k])||0),0);
  const result={
-  id:Date.now(),metricsVersion:2,mode:r.kind?r.kind+' Sens Test':r.duel?'Compare 2 Sens':r.mode,
+  id:Date.now(),metricsVersion:3,mode:r.kind?r.kind+' Sens Test':r.duel?'Compare 2 Sens':r.mode,
   hits:r.duel?total('hits'):r.hits,shots:r.duel?total('shots'):r.shots,
   seconds:Math.round(r.duel?total('seconds'):r.active),partial:!!partial,
-  rounds:rows,baseSens:settings.sens
+  rounds:rows,baseSens:settings.sens,analysis:r.duel?analyseSens({...r,baseSens:settings.sens},partial):null
  };
  history.unshift(result);
  if(history.length>100)history.length=100;
  save('vsl-history',history);
  go('Progress & History');
- if(r.duel){$('page').insertAdjacentHTML('afterbegin',card('Sensitivity comparison',
-  (partial?'<p>ยังไม่จบครบทุกโหมด — ไม่มีคำแนะนำให้เปลี่ยน Sens</p>':
-   '<p class="muted">ผลเปรียบเทียบนี้เป็นผลทดลอง ไม่ได้ยืนยัน Sens ที่เหมาะสมที่สุด</p>')+
-   sensSummary(r,partial)))}
+
 }
 const originalRender=render;render=function(){originalRender();if(page==='Find Your Sensitivity')$('page').insertAdjacentHTML('afterbegin',card('Sensitivity Check','Compare current sensitivity against 15% lower, with visible active value. <button onclick="compareSens()">TEST DIFFERENCE</button>'))};render();
 </script></html>
