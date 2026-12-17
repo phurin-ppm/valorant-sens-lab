@@ -6,6 +6,9 @@ An experimental browser-based VALORANT sensitivity finder and aim training proto
 
 ## Latest visual refresh
 
+- **Build 01.36 (Aimlabs-informed viewmodel sizing):** compact, original Ghost-style 3/4-perspective pistol and Phantom-style two-handed rifle replaced the oversized wide side-view art. Viewmodels remain in the bottom-right with the muzzle visually farther away than the grip, and are only cosmetic. Responsive sizing uses both viewport width and height, keeping the center and most targets unobstructed.
+- **Arena finish:** soften panel lines behind the center reticle, brighten slate-blue room surfaces, and introduce cached soft violet ambient illumination. Gameplay shapes and Sens calculations are unchanged. Matching the reference is about framing/feel; no Aimlabs game models or textures were copied.
+
 - **Concept 01 / Modern Tactical Lab:** cinematic violet/blue training-range home page, refined premium navigation, 4 primary home cards, clearer Sens setup panels, five Aim Training cards, results and Settings. The theme uses the project's original illustrations (not exported third-party game art).
 - **First-person Aim Training viewmodels:** original Ghost-inspired silenced sidearm for Flick/Micro/Tracking and Gridshot Warm-up; Phantom-inspired rifle for Switching and Moving Switching X. The two SVGs have more obvious grip, tactical sleeve, foreshortened barrel, lighting and short *cosmetic-only* firing movement. No game weapon damage, recoil, bullets or scoring changes are modeled.
 - **Visual immersion:** the range has an open skylight, perspective floor panels and understated violet wall lighting. While the arena is running, page scrolling is disabled and the HUD/READY overlay is easier to read. Settings → Training & Audio includes an option to hide the gun for an unobstructed crosshair. The Sens Finder remains gun-free.
@@ -15,7 +18,7 @@ An experimental browser-based VALORANT sensitivity finder and aim training proto
 
 Open `index.html` in a modern desktop browser (Chrome or Edge recommended). The game uses Pointer Lock; click to activate the training arena. Settings are stored locally in your browser.
 
-## Build status — 01.35
+## Build status — 01.36
 
 - Finder modes: Quick, Beginner, Advanced, Sens Duel.
 - All finder modes cover Flick, Micro Adjustment, Tracking, and Target Switching.
