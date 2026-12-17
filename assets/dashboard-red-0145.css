@@ -199,7 +199,7 @@ body:has(#page .cin-dashboard) #site-header .header-status:before{
 }
 #page .cin-dashboard .cin-progress-intro h2 .lab-icon{width:22px;height:22px;color:#ff3654}
 #page .cin-dashboard .cin-progress-intro p{color:#e1d2d8!important;font-size:12px!important;line-height:1.45}
-#page .cin-dashboard .cin-history-chart{height:100px!important;min-width:175px;filter:hue-rotate(-105deg) saturate(1.4)}
+#page .cin-dashboard .cin-history-chart{height:100px!important;min-width:175px;filter:hue-rotate(85deg) saturate(1.4)}
 #page .cin-dashboard .cin-metric{
  border-left:1px solid #a9435665;padding-left:12px;
 }
