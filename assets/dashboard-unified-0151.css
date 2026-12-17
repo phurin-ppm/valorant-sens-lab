@@ -222,3 +222,22 @@
  color:#fff4f6!important;
  text-shadow:0 1px 3px #050209,0 0 8px #050209,0 0 12px rgba(5,2,8,.70)!important;
 }
+
+/* Tablet-only visual QA follow-up: the 01.49 Reyna illustration ends about
+   three-quarters down the tall scene. Fade it into the crimson environment
+   before its intrinsic edge; no solid horizontal cut behind the Sens panel. */
+@media(min-width:631px) and (max-width:1099px){
+ #page .cin-dashboard .cin-hero{
+  background-image:
+   linear-gradient(180deg,
+    rgba(13,6,16,.90) 0%,rgba(14,6,17,.72) 33%,
+    rgba(14,6,17,.30) 49%,rgba(18,7,17,.17) 59%,
+    rgba(22,8,20,.52) 68%,rgba(24,8,21,.85) 78%,#180815 94%),
+   url("hero-cinematic-ref-0148.webp"),
+   radial-gradient(ellipse at 51% 66%,rgba(128,33,81,.70),transparent 78%),
+   linear-gradient(135deg,#170b18,#2c0c20 61%,#180815)!important;
+  background-size:100% 100%,120% auto,100% 100%,100% 100%!important;
+  background-position:center,center 260px,center,center!important;
+  background-repeat:no-repeat!important;
+ }
+}
