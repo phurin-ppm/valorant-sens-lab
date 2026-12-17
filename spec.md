@@ -192,3 +192,11 @@ All finder modes use Flick, Micro, Tracking, Switching. Quick 3 candidates x 4 x
 - Offscreen target recovery tries to reposition inside the intersection of screen visibility and fixed world range. It does not count a click/hit, and it does not relocate outside the arena just to keep a target on-screen. Flick HUD indicates returning to the front when looking backwards.
 - Tracking's animated target positions are constrained to the same physical world volume. Deep camera-turn cases skip unnecessary per-frame candidate searches.
 - Automated tests check containment across wide camera yaw, screen aspect ratios and FOVs; human visual assessment remains needed.
+
+
+## Build 01.20 — Center/side Flick rhythm (supersedes unconstrained individual Flick spawning)
+- Each Flick round starts with a single fixed center target at world position (0, 0, 14), in the front training room. After a successful center hit, show exactly one randomized peripheral target within the original forward-facing room. After a successful peripheral hit, return to the original center target. Repeat until the round ends. Misses do not advance the step.
+- Peripheral samples come from a moderate range of horizontal and vertical offsets in the **initial** field of view, respect full spherical collision bounds and room limits, and use the existing seeded random generator so Sens candidate comparisons retain comparable task distributions. Never follow arbitrary player camera yaw or auto-teleport Flick targets into view.
+- Store center hits/shots, peripheral hits/shots and completed center→side cycles separately. Capture acquisition time on peripheral hits only. Overall session Hit/Shot totals still count both genuine targets, but Flick sensitivity ranking and per-skill accuracy are based on peripheral shots and time; require sufficient peripheral attempts before making a recommendation.
+- Keep current pointer-lock/yaw mapping, existing FOV setup, hit collision logic, target colors, audio and visual feedback. Explain step order in HUD and Ready overlay. No automatic firing or fake hits. Old local history remains readable.
+- Regression-test loop transitions, missing, physical bounds, fixed target persistence, per-round telemetry and side-only sensitivity scoring. Validate by playing with real mouse before claiming finished UX.
