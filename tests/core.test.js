@@ -62,3 +62,38 @@ test('report keeps calibration explicitly unverified',()=>{
  assert.match(html,/Estimated cm\/360 \(assuming raw movement\)/);
  assert.match(html,/Raw Input/);
 });
+
+
+test('Minimal training background draws zero world-grid lines and preserves target contrast',()=>{
+ const start=script.indexOf('function drawArenaBackground(){');
+ const end=script.indexOf('function frame(now){',start);
+ assert.ok(start>=0&&end>start,'background renderer found');
+ const trace=[],gradient={addColorStop(){}};
+ const ctx={
+  createLinearGradient(){return gradient},createRadialGradient(){return gradient},
+  fillRect(){trace.push('fill')},beginPath(){},moveTo(){},lineTo(){},stroke(){trace.push('horizon')},
+  save(){},restore(){}
+ };
+ const settings={trainingBackground:'minimal'};
+ const sandbox={settings,cv:{width:1920,height:1080},ctx,devicePixelRatio:1,
+  backdropCache:null,Math,line(){trace.push('grid')},
+  backgroundMode(){return ['minimal','standard','immersive'].includes(settings.trainingBackground)?settings.trainingBackground:'minimal'}};
+ vm.runInNewContext(script.slice(start,end),sandbox);
+ sandbox.drawArenaBackground();
+ assert.equal(trace.filter(x=>x==='grid').length,0);
+ assert.equal(trace.filter(x=>x==='fill').length,2);
+ trace.length=0;settings.trainingBackground='standard';sandbox.drawArenaBackground();
+ assert.equal(trace.filter(x=>x==='grid').length,0);
+ trace.length=0;settings.trainingBackground='immersive';sandbox.drawArenaBackground();
+ assert.ok(trace.filter(x=>x==='grid').length>0);
+ trace.length=0;settings.trainingBackground='invalid';sandbox.drawArenaBackground();
+ assert.equal(trace.filter(x=>x==='grid').length,0);
+});
+test('Training background presets are visible and Minimal is the default',()=>{
+ assert.match(script,/trainingBackground:'minimal'/);
+ assert.match(script,/Training Background/);
+ assert.match(script,/aria-pressed/);
+ assert.match(script,/Minimal/);
+ assert.match(script,/Standard/);
+ assert.match(script,/Immersive/);
+});
