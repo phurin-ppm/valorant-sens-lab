@@ -69,7 +69,7 @@ test('Gridshot summary records points and best combo for History and Progress',(
  const row=s.snapshotRound(s.run);
  assert.equal(row.mode,'Gridshot');assert.equal(row.score,100);
  assert.equal(row.bestCombo,1);
- const finish=part('function finish(partial){','const originalRender=render;');
+ const finish=part('function finish(partial){','\nrender();');
  s.history=[];s.raf=0;s.cancelAnimationFrame=()=>{};
  s.$=id=>id==='arena'?{style:{display:'block'}}:{};
  s.document={pointerLockElement:null,exitPointerLock(){}};
