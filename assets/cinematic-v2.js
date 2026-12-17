@@ -47,7 +47,7 @@ function dashboard(settings,history){
  '<div class="cin-metric"><small>▷ &nbsp;Training Time</small><strong>'+time+'</strong><span>Saved local history</span></div>'+
  '</div><button type="button" class="cin-history-button" onclick="go(\'Progress & History\')">View Full History →</button></section></div>';
 }
-function enhanceNav(){
+function enhanceNav(page){
  const nav=D.getElementById('nav');if(!nav)return;
  const routes=['Dashboard','Find Your Sensitivity','Aim Training','Warm-up','Crosshair Studio','Progress & History','Settings'];
  const labels={'Dashboard':'Dashboard','Find Your Sensitivity':'Find Your Sensitivity','Aim Training':'Aim Training','Warm-up':'Warm-up','Crosshair Studio':'Crosshair Studio','Progress & History':'Progress & History','Settings':'Settings'};
@@ -60,12 +60,12 @@ function enhanceNav(){
  buttons.forEach(b=>{
   const action=b.getAttribute('onclick')||'';
   const route=routes.find(s=>action.includes("go('"+s+"')"));if(!route)return;
-  b.style.order=String(routes.indexOf(route));b.classList.toggle('active',global.page===route);
+  b.style.order=String(routes.indexOf(route));b.classList.toggle('active',page===route);
   b.innerHTML='<span class="nav-glyph" aria-hidden="true">'+glyphs[route]+'</span><span'+(route==='Settings'?' data-cin-separator':'')+'>'+labels[route]+'</span>';
  });
 }
 function decorate(page,settings,history){
- enhanceNav();
+ enhanceNav(page);
  if(page!=='Dashboard'){state.preview=null;return}
  const el=D.getElementById('page');if(!el)return;
  el.innerHTML=dashboard(settings,history);
