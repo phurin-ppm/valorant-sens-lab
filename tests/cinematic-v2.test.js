@@ -20,7 +20,7 @@ function setup(){
 }
 test('Original cinematic graphics load locally and game logic remains untouched',()=>{
  assert.match(html,/assets\/cinematic-v2\.css\?v=01\.39/);
- assert.match(html,/assets\/cinematic-v2\.js\?v=01\.39/);
+ assert.match(html,/assets\/cinematic-v2\.js\?v=01\.45/);
  assert.match(html,/CinematicV2\.decorate\(page,settings,history\)/);
  assert.match(html,/CinematicV2\.updateInGameWeapon\(run,settings\)/);
  assert.match(html,/CinematicV2\.weaponKick\(\)/);
