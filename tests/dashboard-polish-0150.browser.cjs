@@ -84,8 +84,8 @@ async function run(){
    fs.writeFileSync(DIR+'/'+size.width+'x'+size.height+'.json',JSON.stringify(data,null,2));
    await page.screenshot({path:DIR+'/'+size.width+'x'+size.height+'.png',fullPage:size.width<=1100});
    if(process.env.VSL_PRINT_PREVIEW==='1'&&
-     ((size.width===1672&&size.height===812)||size.width===390)){
-     const jpeg=await page.screenshot({type:'jpeg',quality:49,fullPage:false,animations:'disabled'});
+     ((size.width===1672&&(size.height===812||size.height===941))||size.width===390)){
+     const jpeg=await page.screenshot({type:'jpeg',quality:47,fullPage:size.width===390,animations:'disabled'});
      console.log('VSL_QA_PREVIEW_'+size.width+'x'+size.height+':'+jpeg.toString('base64'));
    }
    if(size.width===1672&&size.height===941){
