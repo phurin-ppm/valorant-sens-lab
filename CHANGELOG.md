@@ -1,5 +1,14 @@
 # Changelog
 
+## Build 01.31 — 100ms Switching HP hold (2026-12-17)
+
+- Reduce Switching hold-to-clear time from **250ms to 100ms (0.10s)** in Aim Training, Quick/Beginner/Advanced Sens Finder and Compare 2 Sens, keeping all paths identical.
+- HP continues to drain only while left mouse is held and aim overlaps a target. Releasing or looking away pauses damage, while untouched targets and their remaining HP persist.
+- Adjust Sens Finder Switching round quality threshold to at least three completed HP targets and 0.30 seconds total on-target hold, consistent with the new target HP requirement.
+- Save `switchHoldSeconds: 0.1` on new round snapshots; preserve old records and distinguish them by their stored hold threshold. Target geometry, Gridshot Warm-up and other training modes are unchanged.
+- Update regression tests for partial holds, 100ms depletion, consistent behavior and sensitivity-scoring threshold.
+
+
 ## Build 01.30 — Rapid 250ms Switching and larger, compact Gridshot (2026-12-17)
 
 - Reduce **Hold Switching HP time from 0.8 seconds to 0.25 seconds (250ms)** in *all* Switching rounds: Aim Training, Quick/Beginner/Advanced Finder, and Compare 2 Sens. Holding for less than the threshold only partially drains HP; release or move off-target to pause damage without resetting remaining health. Keep untouched targets fixed.
