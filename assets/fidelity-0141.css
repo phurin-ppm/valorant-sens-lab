@@ -171,3 +171,6 @@
  #page:has(>.finder-layout){row-gap:6px;padding:2px 0!important}
  #page .ux-finder-journey .ux-finder-intro{padding:6px 11px!important}
 }
+
+/* The hero is restored from the original project-owned scene: 2600×1000. */
+#page .cin-hero{background-image:url("hero-cinematic-hq.webp")!important}
