@@ -306,7 +306,7 @@ function reportRoundDetails(session){
  rows.map(x=>{
   const n=safeNumber(x.trackN),track=x.mode==='Tracking'&&n>0;
   const score=track?shortNum(percent(safeNumber(x.onTarget),n)||0)+'% on target':
-   x.mode==='Flick'&&Number.isFinite(x.flickSideShots)?safeNumber(x.flickSideHits)+'/'+safeNumber(x.flickSideShots)+' side · '+safeNumber(x.flickCycles)+' cycles':x.mode==='Switching'&&x.switchHoldMode?safeNumber(x.switchKills)+' HP clears / '+safeNumber(x.switchEngagements)+' engaged · '+shortNum(x.switchHoldTime,1)+'s hold':safeNumber(x.hits)+'/'+safeNumber(x.shots)+' hits';
+   x.mode==='Flick'&&Number.isFinite(x.flickSideShots)?safeNumber(x.flickSideHits)+'/'+safeNumber(x.flickSideShots)+' side · '+safeNumber(x.flickCycles)+' cycles':x.mode==='Switching'&&x.switchHoldMode?safeNumber(x.switchKills)+' HP clears / '+safeNumber(x.switchEngagements)+' engaged · '+shortNum(x.switchHoldTime,1)+'s hold'+(Number.isFinite(x.switchHoldSeconds)?' · '+shortNum(x.switchHoldSeconds,2)+'s HP':''):safeNumber(x.hits)+'/'+safeNumber(x.shots)+' hits';
   const sens=Number.isFinite(x.sens)?x.sens.toFixed(3):'—';
   return '<tr><td>'+esc(x.mode)+'</td><td>'+sens+'</td><td>'+score+'</td><td>'+shortNum(x.seconds,0)+'s</td></tr>';
  }).join('')+'</tbody></table></div>';
@@ -669,7 +669,7 @@ function snapshotRound(r,complete=true){
  const times=Array.isArray(r.times)?r.times.filter(v=>Number.isFinite(v)&&v>=0):[];
  return {
   mode:r.mode,sens:r.duel?r.values[r.round]:settings.sens,rep:r.plan?.[r.round]?.rep||0,seed:r.plan?.[r.round]?.seed??null,hits:r.hits,shots:r.shots,seconds:Number(r.active.toFixed(2)),complete,
-  trackSum:r.trackSum,trackN:Number(r.trackN.toFixed(3)),onTarget:Number(r.onTarget.toFixed(3)),score:r.mode==='Gridshot'?r.score:null,bestCombo:r.mode==='Gridshot'?r.bestCombo:null,switchHoldMode:r.mode==='Switching',switchKills:r.mode==='Switching'?r.switchKills:null,switchEngagements:r.mode==='Switching'?r.switchEngagements:null,switchHoldTime:r.mode==='Switching'?Number(r.switchHoldTime.toFixed(2)):null,
+  trackSum:r.trackSum,trackN:Number(r.trackN.toFixed(3)),onTarget:Number(r.onTarget.toFixed(3)),score:r.mode==='Gridshot'?r.score:null,bestCombo:r.mode==='Gridshot'?r.bestCombo:null,switchHoldMode:r.mode==='Switching',switchKills:r.mode==='Switching'?r.switchKills:null,switchEngagements:r.mode==='Switching'?r.switchEngagements:null,switchHoldTime:r.mode==='Switching'?Number(r.switchHoldTime.toFixed(2)):null,switchHoldSeconds:r.mode==='Switching'?SWITCH_HOLD_SECONDS:null,
   avgAcquireMs:times.length?Math.round(times.reduce((a,b)=>a+b,0)/times.length):null,
   longestMissStreak:r.longestMissStreak,frameStalls:r.frameStalls,stallMs:Math.round(r.stallMs),roundRestarts:r.roundRestarts,repositions:r.repositions,offscreenSeconds:Number((r.offscreenSeconds||0).toFixed(2)),flickCenterShots:r.mode==='Flick'?r.flickCenterShots:null,flickCenterHits:r.mode==='Flick'?r.flickCenterHits:null,flickSideShots:r.mode==='Flick'?r.flickSideShots:null,flickSideHits:r.mode==='Flick'?r.flickSideHits:null,flickCycles:r.mode==='Flick'?r.flickCycles:null
  };
@@ -872,7 +872,7 @@ function finish(partial){
  const rows=r.duel?r.results.slice():r.active>0?[snapshotRound(r,!partial)]:[];
  const total=(k)=>rows.reduce((v,x)=>v+(Number(x[k])||0),0);
  const result={
-  id:Date.now(),metricsVersion:4,mode:r.kind?r.kind+' Sens Test':r.duel?'Compare 2 Sens':r.mode,
+  id:Date.now(),metricsVersion:5,mode:r.kind?r.kind+' Sens Test':r.duel?'Compare 2 Sens':r.mode,
   score:r.mode==='Gridshot'?r.score:null,bestCombo:r.mode==='Gridshot'?r.bestCombo:null,
   hits:r.duel?total('hits'):r.hits,shots:r.duel?total('shots'):r.shots,
   seconds:Math.round(r.duel?total('seconds'):r.active),partial:!!partial,
