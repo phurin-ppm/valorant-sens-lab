@@ -158,7 +158,8 @@ return `<svg class="hero-range-art" viewBox="0 0 1200 420" preserveAspectRatio="
 </svg>`;
 }
 
-function uiArt(kind){const id='art-'+kind;const cross=(x,y,s=1)=>'<g transform="translate('+x+' '+y+') scale('+s+')" stroke="#f5f7fa" stroke-width="2" fill="none"><path d="M-20 0H-7 M7 0H20 M0 -20V-7 M0 7V20"/><circle r="3" fill="#ff4655" stroke="none"/></g>';const orb=(x,y,r)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="url(#'+id+'-orb)" stroke="#ff8490" stroke-width="1.5"/>';let scene='';if(kind==='mouse'||kind==='hero'){scene='<g transform="translate(210 112) rotate(-24)"><ellipse cy="48" rx="70" ry="18" fill="#000" opacity=".45"/><rect x="-49" y="-76" width="98" height="151" rx="48" fill="url(#'+id+'-metal)" stroke="#8492a7" stroke-width="2"/><path d="M0 -75V-14 M-47 -14H47" stroke="#10151f" stroke-width="3"/><rect x="-6" y="-53" width="12" height="27" rx="6" fill="#ff4655"/><path d="M-29 42Q0 65 29 42" fill="none" stroke="#ff4655" stroke-width="4"/></g><g opacity=".65" fill="none" stroke="#ff4655"><circle cx="210" cy="112" r="100" stroke-dasharray="6 12"/><circle cx="210" cy="112" r="86"/></g>';}else if(kind==='cross'){scene='<g fill="none" stroke="#657184"><circle cx="210" cy="110" r="77"/><circle cx="210" cy="110" r="55" stroke-dasharray="4 8"/><circle cx="210" cy="110" r="30"/></g>'+cross(210,110,2.5);}else if(kind==='tracking'){scene='<path d="M40 150Q120 15 210 110T380 65" fill="none" stroke="#ff4655" stroke-width="3" stroke-dasharray="7 8"/>'+orb(210,110,25)+cross(210,110,1.4);}else if(kind==='micro'){scene=orb(224,103,12)+cross(190,119,1.1)+'<path d="M190 119L224 103" stroke="#ff4655" stroke-dasharray="4 4"/>';}else if(kind==='compare'){scene=orb(115,110,35)+orb(305,110,35)+cross(115,110,1.5)+cross(305,110,1.5)+'<path d="M165 110H255 M240 98L255 110L240 122 M180 98L165 110L180 122" fill="none" stroke="#ff4655" stroke-width="3"/>';}else{scene=orb(100,142,23)+orb(210,65,31)+orb(330,137,19)+'<path d="M100 142L210 65L330 137" fill="none" stroke="#ff4655" stroke-width="2" stroke-dasharray="5 7"/>'+cross(210,65,1.7);}return '<svg class="ui-art" viewBox="0 0 420 220" aria-hidden="true" focusable="false"><defs><linearGradient id="'+id+'-bg" x2="1" y2="1"><stop stop-color="#111721"/><stop offset="1" stop-color="#38212c"/></linearGradient><linearGradient id="'+id+'-metal" x2="1" y2="1"><stop stop-color="#718096"/><stop offset=".5" stop-color="#303948"/><stop offset="1" stop-color="#141923"/></linearGradient><radialGradient id="'+id+'-orb" cx=".3" cy=".25"><stop stop-color="#ffc0c6"/><stop offset=".45" stop-color="#ff4655"/><stop offset="1" stop-color="#681d35"/></radialGradient></defs><rect width="420" height="220" fill="url(#'+id+'-bg)"/><g stroke="#7c899d" opacity=".18"><path d="M0 170H420 M0 185H420 M0 205H420 M210 110L0 220 M210 110L105 220 M210 110L210 220 M210 110L315 220 M210 110L420 220"/><path d="M0 25H420 M0 50H420 M0 75H420 M0 100H420 M0 125H420"/></g><path d="M0 0H110L0 110Z M420 220H310L420 110Z" fill="#ff4655" opacity=".12"/>'+scene+'</svg>'}let artSeq=0;function uniqueArt(kind){return uiArt(kind).replaceAll('art-'+kind,'art-'+kind+'-'+(++artSeq))}function visualCard(title,desc,button,kind){return '<div class="card visual-card">'+uniqueArt(kind)+'<div class="visual-body"><h3>'+title+'</h3><p>'+desc+'</p>'+button+'</div></div>'}
+function uiArt(kind){const id='art-'+kind;const cross=(x,y,s=1)=>'<g transform="translate('+x+' '+y+') scale('+s+')" stroke="#f5f7fa" stroke-width="2" fill="none"><path d="M-20 0H-7 M7 0H20 M0 -20V-7 M0 7V20"/><circle r="3" fill="#ff4655" stroke="none"/></g>';const orb=(x,y,r)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="url(#'+id+'-orb)" stroke="#ff8490" stroke-width="1.5"/>';let scene='';if(kind==='mouse'||kind==='hero'){scene='<g transform="translate(210 112) rotate(-24)"><ellipse cy="48" rx="70" ry="18" fill="#000" opacity=".45"/><rect x="-49" y="-76" width="98" height="151" rx="48" fill="url(#'+id+'-metal)" stroke="#8492a7" stroke-width="2"/><path d="M0 -75V-14 M-47 -14H47" stroke="#10151f" stroke-width="3"/><rect x="-6" y="-53" width="12" height="27" rx="6" fill="#ff4655"/><path d="M-29 42Q0 65 29 42" fill="none" stroke="#ff4655" stroke-width="4"/></g><g opacity=".65" fill="none" stroke="#ff4655"><circle cx="210" cy="112" r="100" stroke-dasharray="6 12"/><circle cx="210" cy="112" r="86"/></g>';}else if(kind==='cross'){scene='<g fill="none" stroke="#657184"><circle cx="210" cy="110" r="77"/><circle cx="210" cy="110" r="55" stroke-dasharray="4 8"/><circle cx="210" cy="110" r="30"/></g>'+cross(210,110,2.5);}else if(kind==='tracking'){scene='<path d="M40 150Q120 15 210 110T380 65" fill="none" stroke="#ff4655" stroke-width="3" stroke-dasharray="7 8"/>'+orb(210,110,25)+cross(210,110,1.4);}else if(kind==='movingswitch'){scene='<path d="M35 124H385 M70 111L55 124L70 137 M350 111L365 124L350 137" stroke="#ff6372" stroke-width="3" fill="none" stroke-dasharray="7 6"/>'+orb(85,124,25)+orb(205,75,25)+orb(328,130,25)+'<path d="M66 91H106 M186 42H226 M309 97H347" stroke="#5cf0c1" stroke-width="5" stroke-linecap="round"/>'+cross(210,110,1.3);
+ }else if(kind==='micro'){scene=orb(224,103,12)+cross(190,119,1.1)+'<path d="M190 119L224 103" stroke="#ff4655" stroke-dasharray="4 4"/>';}else if(kind==='compare'){scene=orb(115,110,35)+orb(305,110,35)+cross(115,110,1.5)+cross(305,110,1.5)+'<path d="M165 110H255 M240 98L255 110L240 122 M180 98L165 110L180 122" fill="none" stroke="#ff4655" stroke-width="3"/>';}else{scene=orb(100,142,23)+orb(210,65,31)+orb(330,137,19)+'<path d="M100 142L210 65L330 137" fill="none" stroke="#ff4655" stroke-width="2" stroke-dasharray="5 7"/>'+cross(210,65,1.7);}return '<svg class="ui-art" viewBox="0 0 420 220" aria-hidden="true" focusable="false"><defs><linearGradient id="'+id+'-bg" x2="1" y2="1"><stop stop-color="#111721"/><stop offset="1" stop-color="#38212c"/></linearGradient><linearGradient id="'+id+'-metal" x2="1" y2="1"><stop stop-color="#718096"/><stop offset=".5" stop-color="#303948"/><stop offset="1" stop-color="#141923"/></linearGradient><radialGradient id="'+id+'-orb" cx=".3" cy=".25"><stop stop-color="#ffc0c6"/><stop offset=".45" stop-color="#ff4655"/><stop offset="1" stop-color="#681d35"/></radialGradient></defs><rect width="420" height="220" fill="url(#'+id+'-bg)"/><g stroke="#7c899d" opacity=".18"><path d="M0 170H420 M0 185H420 M0 205H420 M210 110L0 220 M210 110L105 220 M210 110L210 220 M210 110L315 220 M210 110L420 220"/><path d="M0 25H420 M0 50H420 M0 75H420 M0 100H420 M0 125H420"/></g><path d="M0 0H110L0 110Z M420 220H310L420 110Z" fill="#ff4655" opacity=".12"/>'+scene+'</svg>'}let artSeq=0;function uniqueArt(kind){return uiArt(kind).replaceAll('art-'+kind,'art-'+kind+'-'+(++artSeq))}function visualCard(title,desc,button,kind){return '<div class="card visual-card">'+uniqueArt(kind)+'<div class="visual-body"><h3>'+title+'</h3><p>'+desc+'</p>'+button+'</div></div>'}
 
 const TARGET_COLORS=[
 {name:'Red',label:'แดง',color:'#ff4655'},
@@ -202,15 +203,16 @@ const safeNumber=v=>{const x=Number(v);return Number.isFinite(x)&&x>=0?x:0};
 const percent=(numerator,denominator)=>denominator>0?Math.min(100,Math.max(0,100*numerator/denominator)):null;
 const shortNum=(v,d=1)=>safeNumber(v).toFixed(d);
 const skillNames=['Flick','Micro','Tracking','Switching'];
+const reportableSkillNames=[...skillNames,'MovingSwitch'];
 function reportRounds(session){
- return Array.isArray(session.rounds)?session.rounds.filter(x=>x&&skillNames.includes(x.mode)):[];
+ return Array.isArray(session.rounds)?session.rounds.filter(x=>x&&reportableSkillNames.includes(x.mode)):[];
 }
 function reportMetric(label,value,detail){
  return '<div class="report-metric"><span>'+label+'</span><strong>'+value+'</strong><small>'+detail+'</small></div>';
 }
 function reportSkill(session,name){
  const rows=reportRounds(session).filter(x=>x.mode===name);
- const labels={Flick:'Flick · สะบัดเป้า',Micro:'Micro · ปรับละเอียด',Tracking:'Tracking · ตามเป้า',Switching:'Switching · เปลี่ยนเป้า'};
+ const labels={Flick:'Flick · สะบัดเป้า',Micro:'Micro · ปรับละเอียด',Tracking:'Tracking · ตามเป้า',Switching:'Switching · เปลี่ยนเป้า',MovingSwitch:'Moving Switching · X + HP'};
  if(!rows.length)return '<div class="report-skill missing"><div class="report-skill-title"><strong>'+labels[name]+'</strong><small>ยังไม่มีข้อมูล</small></div><p>ต้องเก็บผลจากโหมดนี้ก่อน</p></div>';
  const sum=k=>rows.reduce((v,x)=>v+safeNumber(x[k]),0);
  let value=0,metric='',hint='',extra='',enough=false;
@@ -228,7 +230,7 @@ function reportSkill(session,name){
   const isSideFlick=name==='Flick'&&rows.some(x=>Number.isFinite(x.flickSideShots));
   const hits=isSideFlick?rows.reduce((v,x)=>v+safeNumber(Number.isFinite(x.flickSideHits)?x.flickSideHits:x.hits),0):sum('hits');
   const shots=isSideFlick?rows.reduce((v,x)=>v+safeNumber(Number.isFinite(x.flickSideShots)?x.flickSideShots:x.shots),0):sum('shots');
-  const holdSwitch=name==='Switching'&&rows.some(x=>x.switchHoldMode);
+  const holdSwitch=(name==='Switching'||name==='MovingSwitch')&&rows.some(x=>x.switchHoldMode);
   const completed=holdSwitch?rows.filter(x=>x.switchHoldMode).reduce((v,x)=>v+safeNumber(x.switchKills),0):hits;
   const attempted=holdSwitch?rows.filter(x=>x.switchHoldMode).reduce((v,x)=>v+safeNumber(x.switchEngagements),0):shots;
   const rate=percent(completed,attempted);value=rate||0;enough=attempted>=(holdSwitch?5:isSideFlick?10:20);
@@ -253,6 +255,14 @@ function reportSkill(session,name){
 }
 function reportFocus(session){
  const rows=reportRounds(session);
+ if(session.mode==='MovingSwitch'){
+  const row=rows.find(x=>x.mode==='MovingSwitch');
+  const kills=safeNumber(row?.switchKills),engaged=safeNumber(row?.switchEngagements);
+  return {headline:session.partial?'Moving Switching ยังไม่ครบรอบ':'ฝึก Track → Hold → Switch ให้ต่อเนื่อง',
+   detail:engaged?'กำจัดเป้าเคลื่อนที่แนว X ได้ '+kills+' จาก '+engaged+' เป้าที่เริ่มลด HP':'ยังไม่มีข้อมูลการกำจัดเป้าเคลื่อนที่ในรอบนี้',
+   next:'พยายามตามเป้าแนวนอนให้ติดก่อนกดเมาส์ค้าง 0.10 วินาที แล้วสลับไปเป้าถัดไป'};
+ }
+
  if(session.partial)return {
   headline:'ทำแบบทดสอบให้ครบก่อนสรุปจุดอ่อน',
   detail:'ผลนี้เป็น Partial — ยังไม่ครบทุกช่วงของแบบทดสอบ จึงไม่ควรใช้ตัดสินว่า Sens ไหนเหมาะที่สุด',
@@ -306,14 +316,14 @@ function reportRoundDetails(session){
  rows.map(x=>{
   const n=safeNumber(x.trackN),track=x.mode==='Tracking'&&n>0;
   const score=track?shortNum(percent(safeNumber(x.onTarget),n)||0)+'% on target':
-   x.mode==='Flick'&&Number.isFinite(x.flickSideShots)?safeNumber(x.flickSideHits)+'/'+safeNumber(x.flickSideShots)+' side · '+safeNumber(x.flickCycles)+' cycles':x.mode==='Switching'&&x.switchHoldMode?safeNumber(x.switchKills)+' HP clears / '+safeNumber(x.switchEngagements)+' engaged · '+shortNum(x.switchHoldTime,1)+'s hold'+(Number.isFinite(x.switchHoldSeconds)?' · '+shortNum(x.switchHoldSeconds,2)+'s HP':''):safeNumber(x.hits)+'/'+safeNumber(x.shots)+' hits';
+   x.mode==='Flick'&&Number.isFinite(x.flickSideShots)?safeNumber(x.flickSideHits)+'/'+safeNumber(x.flickSideShots)+' side · '+safeNumber(x.flickCycles)+' cycles':(x.mode==='Switching'||x.mode==='MovingSwitch')&&x.switchHoldMode?safeNumber(x.switchKills)+' HP clears / '+safeNumber(x.switchEngagements)+' engaged · '+shortNum(x.switchHoldTime,1)+'s hold'+(Number.isFinite(x.switchHoldSeconds)?' · '+shortNum(x.switchHoldSeconds,2)+'s HP':''):safeNumber(x.hits)+'/'+safeNumber(x.shots)+' hits';
   const sens=Number.isFinite(x.sens)?x.sens.toFixed(3):'—';
   return '<tr><td>'+esc(x.mode)+'</td><td>'+sens+'</td><td>'+score+'</td><td>'+shortNum(x.seconds,0)+'s</td></tr>';
  }).join('')+'</tbody></table></div>';
 }
 function renderProgress(){
  if(!Array.isArray(history)||!history.length)return '<div class="report-empty"><h2>เริ่มบันทึกการฝึกครั้งแรก</h2><p>ฝึก Flick / Micro / Tracking / Switching แล้วกลับมาดูผลแยกตามทักษะพร้อมคำแนะนำ</p><button class="primary" onclick="go(\'Aim Training\')">เริ่ม Aim Training</button></div>';
- const s=history[0],isWarmup=s.mode==='Gridshot',isHoldSummary=s.mode==='Switching'&&reportRounds(s).some(r=>r.switchHoldMode),hits=safeNumber(s.hits),shots=safeNumber(s.shots),seconds=safeNumber(s.seconds);
+ const s=history[0],isWarmup=s.mode==='Gridshot',isHoldSummary=(s.mode==='Switching'||s.mode==='MovingSwitch')&&reportRounds(s).some(r=>r.switchHoldMode),hits=safeNumber(s.hits),shots=safeNumber(s.shots),seconds=safeNumber(s.seconds);
  const accuracy=percent(hits,shots);
  const rows=reportRounds(s),tracking=rows.filter(x=>x.mode==='Tracking'),tn=tracking.reduce((v,x)=>v+safeNumber(x.trackN),0),on=tracking.reduce((v,x)=>v+safeNumber(x.onTarget),0);
  const focus=isWarmup?warmupFocus(s):reportFocus(s);
@@ -321,7 +331,7 @@ function renderProgress(){
  const pace=shots&&seconds?shortNum(shots/seconds,2)+' /s':'—';
  const displayAccuracy=accuracy===null?'—':shortNum(accuracy)+'%';
  const mixed=rows.length&&new Set(rows.map(x=>Number(x.sens).toFixed(3))).size>1;
- const flag=isWarmup?'Gridshot Warm-up · ยิงโดน +100 / ยิงพลาด −25 · คะแนนสะสมจากการฝึก ไม่ใช่ผลแนะนำ Sens':s.partial?'ข้อมูลชุดนี้ยังไม่ครบทุกช่วงการทดสอบ จึงยังไม่สามารถสรุปหรือแนะนำการเปลี่ยน Sens ได้':
+ const flag=isWarmup?'Gridshot Warm-up · ยิงโดน +100 / ยิงพลาด −25 · คะแนนสะสมจากการฝึก ไม่ใช่ผลแนะนำ Sens':s.mode==='MovingSwitch'?'Moving Switching · X: ตามเป้าเคลื่อนแนวนอนและกดค้าง 0.10 วินาที · เป็นผลการฝึก ไม่ใช่ผลแนะนำ Sens':s.partial?'ข้อมูลชุดนี้ยังไม่ครบทุกช่วงการทดสอบ จึงยังไม่สามารถสรุปหรือแนะนำการเปลี่ยน Sens ได้':
   mixed?'รอบนี้ทดสอบ Sens หลายค่าในแต่ละทักษะ: ใช้ผลเป็นแนวทางฝึกเบื้องต้น ไม่ใช่การวัดทักษะที่ Sens เดียว':
   'ใช้ผลการฝึกเพื่อดูแนวโน้ม ไม่ใช่การพิสูจน์ว่า Sens ปัจจุบันดีที่สุด';
  const stamped=Number.isFinite(s.id)?new Date(s.id).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'}):'ผลบันทึกจากเวอร์ชันก่อน';
@@ -337,22 +347,22 @@ function renderProgress(){
   reportMetric('ACTIVE TIME',Math.round(seconds)+'s','ไม่รวมช่วงพัก'),
   reportMetric('SESSION',s.partial?'Partial':'Complete',stamped)
  ]).join('');
- const skillCards=skillNames.map(name=>reportSkill(s,name)).join('');
+ const skillCards=(s.mode==='MovingSwitch'?['MovingSwitch']:skillNames).map(name=>reportSkill(s,name)).join('');
  const oldNote=isWarmup?'':rows.length?'': '<p class="report-data-note">ผลเดิมไม่มีข้อมูลแยกรายทักษะ โดยระบบจะเริ่มเก็บข้อมูลละเอียดในการฝึกครั้งถัดไป</p>';
  const recent=history.slice(0,25).map((r,i)=>{
   const acc=percent(safeNumber(r.hits),safeNumber(r.shots));
   const label=esc(r.mode||'Training');
   const date=Number.isFinite(r.id)?new Date(r.id).toLocaleDateString('th-TH'):'ข้อมูลเก่า';
-  const suffix=r.mode==='Gridshot'&&Number.isFinite(r.score)?safeNumber(r.score).toLocaleString()+' PTS':acc===null?(reportRounds(r).some(x=>x.mode==='Tracking')?'Tracking':'ไม่มี Shots'):shortNum(acc)+'%';
+  const suffix=r.mode==='Gridshot'&&Number.isFinite(r.score)?safeNumber(r.score).toLocaleString()+' PTS':r.mode==='MovingSwitch'?safeNumber(r.hits)+' CLEARS':acc===null?(reportRounds(r).some(x=>x.mode==='Tracking')?'Tracking':'ไม่มี Shots'):shortNum(acc)+'%';
   return '<details class="report-history-row"><summary><span><strong>'+label+'</strong><small>'+date+' · '+(r.partial?'Partial':'Complete')+'</small></span><span class="report-history-value">'+suffix+' <b>⌄</b></span></summary>'+
-  '<div class="report-history-body"><p>'+safeNumber(r.hits)+' / '+safeNumber(r.shots)+' hits · '+Math.round(safeNumber(r.seconds))+'s · '+(r.partial?'Incomplete session':'Completed session')+'</p>'+
+  '<div class="report-history-body"><p>'+(r.mode==='MovingSwitch'?safeNumber(r.hits)+' HP clears / '+safeNumber(r.shots)+' engaged':safeNumber(r.hits)+' / '+safeNumber(r.shots)+' hits')+' · '+Math.round(safeNumber(r.seconds))+'s · '+(r.partial?'Incomplete session':'Completed session')+'</p>'+
   reportRoundDetails(r)+'</div></details>';
  }).join('');
  return '<div class="report-main">'+
  '<div class="report-intro"><div><span class="report-eyebrow">TRAINING INSIGHTS / LATEST</span><h2>'+esc(s.mode||'Training')+'</h2><p>'+flag+'</p></div><span class="report-session-status">'+status+'</span></div>'+
  '<div class="report-metrics">'+cards+'</div>'+sensAnalysisCard(s.analysis)+
  '<section class="report-focus"><div><span class="report-eyebrow">NEXT BEST STEP</span><h2>'+focus.headline+'</h2><p>'+focus.detail+'</p><p><strong>ฝึกต่อ:</strong> '+focus.next+'</p></div><button class="primary" onclick="go(\'Aim Training\')">เริ่มฝึก</button></section>'+
- (isWarmup?'<div class="report-section-heading"><h2>สรุป Gridshot Warm-up</h2><small>คะแนนจากการเล่นจริง · บันทึกในเบราว์เซอร์นี้</small></div><p class="report-data-note">+100 คะแนนต่อ Hit และ −25 คะแนนต่อ Miss (ต่ำสุด 0) · เป้า 3 ลูกตลอดรอบ · คะแนนไม่ใช้เพื่อเปลี่ยน Sens</p>':'<div class="report-section-heading"><h2>วิเคราะห์ 4 ทักษะ</h2><small>จากข้อมูลที่เก็บได้จริง · เกณฑ์ฝึกเป็นแนวทางเบื้องต้น</small></div>')+
+ (isWarmup?'<div class="report-section-heading"><h2>สรุป Gridshot Warm-up</h2><small>คะแนนจากการเล่นจริง · บันทึกในเบราว์เซอร์นี้</small></div><p class="report-data-note">+100 คะแนนต่อ Hit และ −25 คะแนนต่อ Miss (ต่ำสุด 0) · เป้า 3 ลูกตลอดรอบ · คะแนนไม่ใช้เพื่อเปลี่ยน Sens</p>':s.mode==='MovingSwitch'?'<div class="report-section-heading"><h2>ผลการฝึก Moving Switching · X</h2><small>เป้าเคลื่อนเฉพาะแกน X · Hold 0.10 วินาที</small></div>':'<div class="report-section-heading"><h2>วิเคราะห์ 4 ทักษะ</h2><small>จากข้อมูลที่เก็บได้จริง · เกณฑ์ฝึกเป็นแนวทางเบื้องต้น</small></div>')+
  (isWarmup?'':'<div class="report-skills">'+skillCards+'</div>')+oldNote+
  (isWarmup?'':'<p class="report-data-note">หมายเหตุ: เวลา Hit ไม่เท่ากับ Reaction Time ที่ผ่านการทดสอบ, โหมดต่างกันมีความยากต่างกัน และยังไม่มีข้อมูลเพียงพอวินิจฉัย Overshoot / Undershoot หรือความแม่นยำของ Sens</p>')+
  '<section class="report-history"><h2>ประวัติการฝึก</h2><p class="muted">กดแต่ละรายการเพื่อดูสถิติที่บันทึกในรอบนั้น</p>'+recent+'</section>'+
