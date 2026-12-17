@@ -19,4 +19,4 @@ jobs:
         with:
           node-version: '22'
       - name: Run dependency-free core checks
-        run: node --test tests/core.test.js
+        run: node --test tests/*.test.js
