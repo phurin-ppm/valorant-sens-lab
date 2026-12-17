@@ -598,7 +598,6 @@ function updateWeaponView(){
 function setWeaponVisible(enabled){
  settings.weaponView=enabled?1:0;save('vsl-settings',settings);
  if(typeof updateWeaponView==='function')updateWeaponView();
- if(!run)render();
 }
 function weaponKick(){
  if(!run||!(run.source==='aim'||run.source==='warmup')||settings.weaponView===0)return;
