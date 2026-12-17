@@ -1,5 +1,13 @@
 # Changelog
 
+## Build 01.38 — Reference-matched cinematic graphics and gun removal (2026-12-17)
+
+- Add bundled original WebP scene artwork to the real homepage: sunset/floating-city training range, silver-haired tactical character Sens card, glowing range Aim Training card, and an illuminated Crosshair Studio desk. Replace visible flat SVG cards and procedural 3D stage.
+- Refine the dark purple sidebar, hero background overlay, Sens card, CTA, three feature cards, mobile breakpoints, and live-data Progress & History treatment in a dedicated CSS layer.
+- Hide both low-quality procedural and fallback SVG weapon overlays in Aim Training/Warm-up. The gun setting remains stored but does not draw the rejected viewmodels. Continue to leave Finder gun-free.
+- Add regression checks for WebP assets, visual CSS wiring and disabled cosmetic overlays. Core aim tests and Sens algorithms remain unchanged.
+- Visual browser quality still requires acceptance on a real screen; automated Node checks alone do not prove pixel equivalence to the submitted reference.
+
 ## Build 01.37 — Cinematic visual dashboard and original interactive 3D weapon presentation (2026-12-17)
 
 - Recreate the approved premium dashboard composition: fixed left-hand navigation, atmospheric pink/purple range scene, Find Your Sens/Refine Your Aim hero, a sensitivity+DPI/eDPI card, three illustrated feature tiles and a progress strip. The site draws real settings and stored history; if there are no sessions, the graph honestly shows no data.
