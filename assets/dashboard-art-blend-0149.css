@@ -130,3 +130,66 @@
   background-position:64% 48%!important;
  }
 }
+
+/* On tablet / phone there is not enough horizontal room for copy, the
+   full Reyna illustration AND the editable sensitivity panel side by side.
+   Let the hero grow instead of making the agent a giant face behind text. */
+@media(min-width:631px) and (max-width:1099px){
+ #page .cin-dashboard .cin-hero{
+  display:block!important;
+  height:640px!important;min-height:640px!important;
+  padding:30px!important;
+  background:#100711!important;
+  background-image:
+   linear-gradient(180deg,#100711 0%,#100711 33%,#1007119c 49%,#10071124 69%,#100711 94%),
+   url("hero-cinematic-ref-0148.webp")!important;
+  background-size:100% 100%,120% auto!important;
+  background-position:center,center 260px!important;
+  background-repeat:no-repeat!important;
+ }
+ #page .cin-dashboard .cin-hero-copy{
+  width:100%!important;max-width:500px!important;
+  transform:none!important;align-self:flex-start!important;
+ }
+ #page .cin-dashboard .cin-sens-panel{
+  position:absolute!important;right:24px!important;bottom:19px!important;
+  width:280px!important;min-width:0!important;
+  flex-basis:auto!important;
+ }
+ #page .cin-dashboard .cin-feature:nth-child(3){
+  display:flex!important;flex-direction:column!important;
+  align-items:stretch!important;min-height:0!important;
+ }
+ #page .cin-dashboard .cin-feature:nth-child(3) .cin-feature-art{
+  width:100%!important;height:auto!important;
+  aspect-ratio:436/220!important;
+  align-self:auto!important;
+ }
+ #page .cin-dashboard .cin-feature:nth-child(3) .cin-feature-content{
+  margin-top:-36px!important;
+  min-height:116px!important;
+  background:linear-gradient(to bottom,transparent,#100810 70%)!important;
+ }
+}
+@media(max-width:630px){
+ #page .cin-dashboard .cin-hero{
+  height:775px!important;min-height:775px!important;
+  padding:24px 20px!important;
+  background:#100711!important;
+  background-image:
+   linear-gradient(180deg,#100711 0%,#100711 32%,#100711a6 43%,#10071129 63%,#100711 92%),
+   url("hero-cinematic-ref-0148.webp")!important;
+  background-size:100% 100%,auto 300px!important;
+  background-position:center,51% 274px!important;
+  background-repeat:no-repeat!important;
+ }
+ #page .cin-dashboard .cin-hero::before{
+  background:linear-gradient(180deg,#1007112c 0%,#1007113b 39%,transparent 67%,#100711a3 100%)!important;
+ }
+ #page .cin-dashboard .cin-hero-copy{
+  align-self:flex-start!important;transform:none!important;
+ }
+ #page .cin-dashboard .cin-sens-panel{
+  bottom:17px!important;right:15px!important;
+ }
+}
