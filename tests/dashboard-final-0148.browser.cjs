@@ -54,7 +54,10 @@ async function main(){
     assert.ok(child.rect.bottom<=m.history.bottom+5,size.width+' Progress & History overflow: '+JSON.stringify(child));
     assert.ok(child.rect.right<=m.history.right+5,size.width+' Progress & History horizontal overflow: '+JSON.stringify(child));
    }
-   if(size.width===768){assert.equal(m.sidebar.width,768,'tablet navigation must be full width rather than a 76px rail');}
+   if(size.width===768){
+    assert.equal(m.sidebar.width,768,'tablet navigation must be full width rather than a 76px rail');
+    assert.ok(m.sidebar.height<=100,'tablet navigation should fit one row, not stretch over 3 rows: '+m.sidebar.height);
+   }
    assert.ok(m.heroBackground.includes('hero-cinematic-ref-0148.webp'),'hero must use the full-body Reyna composition from the approved reference');
    assert.equal(m.hasDuplicatePortrait,false,'old fullPortrait agent must not be pasted over the composite hero');
    for(let i=0;i<3;i++){
