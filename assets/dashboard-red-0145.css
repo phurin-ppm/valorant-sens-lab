@@ -270,3 +270,27 @@ body:has(#page .cin-dashboard) #site-header .header-status:before{
  #page .cin-dashboard .cin-feature-art img{transition:none!important}
  #page .cin-dashboard .cin-feature:hover{transform:none}
 }
+
+/* Short desktop browser viewports: keep the History bar visible, not
+   clipped beneath the fold. Reductions target art height and spare padding,
+   not readable labels or live data. */
+@media (min-width:1150px) and (max-height:835px){
+ #page .cin-dashboard .cin-hero{
+  min-height:322px!important;
+  padding:33px 26px 20px!important;
+  margin-bottom:10px!important;
+ }
+ #page .cin-dashboard .cin-hero h1{margin-top:9px!important;font-size:clamp(47px,4.5vw,66px)!important}
+ #page .cin-dashboard .cin-sens-panel{margin-top:7px!important}
+ #page .cin-dashboard .cin-feature-art{height:197px!important}
+ #page .cin-dashboard .cin-feature-content{
+  min-height:117px!important;margin-top:-62px!important;
+  padding:13px 16px 15px!important;
+ }
+ #page .cin-dashboard .cin-progress{
+  min-height:108px!important;margin-top:10px!important;
+  padding:10px 15px!important;
+ }
+ #page .cin-dashboard .cin-progress-intro p{font-size:11px!important}
+ #page .cin-dashboard .cin-history-chart{height:85px!important}
+}
