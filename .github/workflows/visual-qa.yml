@@ -1,0 +1,34 @@
+name: Screenshot visual QA (branch only)
+on:
+  push:
+    branches:
+      - fix/ref-quality-finder-one-screen-0141
+    paths-ignore:
+      - 'qa/captures/**'
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - name: Capture rendered layouts and validate viewport fit
+        shell: bash
+        run: |
+          python3 -m http.server 8721 --bind 127.0.0.1 &
+          sleep 2
+          node .github/scripts/capture.mjs
+      - name: Keep screenshots on QA branch for comparison
+        shell: bash
+        run: |
+          git config user.name "GitHub Actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add qa/captures/*.png
+          git diff --cached --quiet || git commit -m "qa: capture actual UI rendering in Chromium"
+          git push origin HEAD:${{ github.ref_name }}
