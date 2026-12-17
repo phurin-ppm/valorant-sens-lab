@@ -12,7 +12,7 @@ test('01.53 activates ONLY surgical fix after good 01.50 baseline',()=>{
  assert.ok(html.includes(anchor)&&html.includes(updated));
  assert.ok(html.indexOf(updated)>html.indexOf(anchor));
  assert.ok(!html.includes('assets/dashboard-unified-0151.css?v=01.51'),'Rejected visual layer MUST be detached');
- assert.match(html,/brand-build">01\.52<\/span>/);
+ assert.match(html,/brand-build">01\.53<\/span>/);
 });
 
 test('No duplicate cover photo beneath menu text; one original image per card',()=>{
