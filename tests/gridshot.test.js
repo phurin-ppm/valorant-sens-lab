@@ -127,3 +127,12 @@ test('Gridshot 60-second warm-up remains separate from Sens Finder comparisons',
  assert.match(script,/const modes=\['Flick','Micro','Tracking','Switching'\]/);
  assert.match(script,/Gridshot Warm-up/);
 });
+
+test('Warm-up has a dedicated navigation entry and keeps Aim Training card',()=>{
+ assert.match(script,/'Aim Training','Warm-up','Valorant Training'/);
+ assert.match(script,/else if\(page==='Warm-up'\)/);
+ assert.match(script,/function gridshotWarmupPanel\(\)/);
+ assert.match(script,/h\+=gridshotWarmupPanel\(\)/);
+ assert.match(script,/onclick="startGridshot\(\)"/);
+ assert.match(script,/go\('Aim Training'\)/);
+});
