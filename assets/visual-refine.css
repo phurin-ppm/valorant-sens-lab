@@ -1,0 +1,52 @@
+/* Build 01.38 — photo-grade original graphics / reference layout refinement.
+   Visual layer only: existing Aim tests, Sens scoring and calibration are unaffected. */
+:root{--cin-violet:#b785ff;--cin-pink:#e37be4;--cin-text:#faf8ff}
+html{background:#0a0a1d}
+body{background:radial-gradient(ellipse at 79% 2%,#32204955,transparent 55%),#0b0b1e}
+#site-header{background:linear-gradient(168deg,#111125 0%,#0d1028 62%,#191333 100%);border-right:1px solid #6c5c8f55;box-shadow:12px 0 35px #03040f66}
+#site-header .site-brand{margin-bottom:10px!important}
+#site-header .brand-emblem{filter:drop-shadow(0 0 7px #d879ff62)}
+#site-header .brand-words small{color:#d091fc}
+#site-header nav button{letter-spacing:-.01em;transition:background .18s,border-color .18s,box-shadow .18s}
+#site-header nav button.active{background:linear-gradient(92deg,#6740aecc,#322451e5);border-color:#b37df3;box-shadow:inset 0 1px #f0ccff2a,0 0 21px #9252d43f}
+#site-header nav button:hover:not(.active){background:#382a5f9e}
+#site-header::after{background:linear-gradient(0deg,#140b30a1,#120e28e9 27%,transparent 100%),url("hero-cinematic.webp") 46% 76% / auto 280px no-repeat;opacity:.34;clip-path:none;height:225px}
+#site-header::before{z-index:0}
+body:not(.arena-running)>main{background:radial-gradient(ellipse at 92% 0,#29194126,transparent 56%);}
+#page .cin-hero{background-image:url("hero-cinematic.webp")!important;background-size:cover!important;background-position:center 50%!important;background-color:#16122a;border:0;box-shadow:0 18px 46px #05051155;min-height:420px}
+#page .cin-hero:before{background:linear-gradient(90deg,#0c0c22ed 0%,#101029d9 23%,#17132ba8 44%,#160e2766 65%,#1110256e 100%)}
+#page .cin-hero:after{height:88px;background:linear-gradient(0deg,#0c0d22d9,transparent)}
+#page .cin-hero .cin-kicker{color:#d3a5ff;text-shadow:0 2px 12px #05051f;font-size:11px;font-weight:800;letter-spacing:.16em}
+#page .cin-hero h1{font-weight:900;font-size:clamp(43px,4vw,69px);margin-top:22px;margin-bottom:15px;line-height:1.02;text-shadow:0 4px 22px #040515cc;letter-spacing:-.047em}
+#page .cin-hero h1 span{background:linear-gradient(100deg,#d6bdff,#e6a1fa 75%);background-clip:text;-webkit-background-clip:text}
+#page .cin-hero p{color:#e9e3f4;line-height:1.55;max-width:366px;font-size:13.5px;text-shadow:0 3px 14px #040516}
+.cin-cta{background:linear-gradient(105deg,#9a47ee,#6136d4)!important;border:1px solid #c18afc!important;border-radius:10px;box-shadow:inset 0 1px #ffffff35,0 8px 28px #9349e38c!important;min-height:49px}
+.cin-cta:focus-visible,.cin-feature-action:focus-visible,.cin-sens-edit:focus-visible{outline:2px solid #f5d7ff;outline-offset:3px}
+.cin-sens-panel{background:linear-gradient(145deg,#251e43ee,#191a38ef 62%,#36234bde);border:1px solid #be8afd;border-radius:15px;box-shadow:0 16px 46px #0d072e8f,0 0 21px #b568f35a,inset 0 1px #dcb6ff4a;backdrop-filter:blur(14px);margin-top:12px}
+.cin-sens-heading{color:#f7f1ff}
+.cin-sens-value{color:#d4b5ff;text-shadow:0 0 20px #a45dfc99}
+.cin-sens-stats span{background:linear-gradient(100deg,#2d254c,#2523429a);border-color:#7a6099a1}
+.cin-feature-grid{gap:13px;margin-top:-2px}
+.cin-feature{background:linear-gradient(150deg,#221d41,#17172e);border-color:#7862a1;border-radius:13px;box-shadow:0 10px 26px #08081b81,0 0 0 1px #ffffff08;overflow:hidden}
+.cin-feature:nth-child(1){border-color:#5f95d7;box-shadow:0 9px 27px #070a2185,0 0 0 1px #5e8ee414}
+.cin-feature:nth-child(2),.cin-feature:nth-child(3){border-color:#9762c0}
+.cin-feature:hover{border-color:#d39aff;transform:translateY(-2px);box-shadow:0 14px 30px #0d062886,0 0 24px #974de445}
+.cin-feature-art{height:180px;background:#13172e}
+.cin-feature-art::after{inset:55% 0 0;background:linear-gradient(0deg,#1b1936dc,transparent)}
+.cin-feature-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 47%;image-rendering:auto}
+.cin-feature-content{min-height:125px;padding:13px 55px 17px 18px;background:linear-gradient(180deg,#20203cdd,#1a1732)}
+.cin-feature-content h2{font-size:17px;color:#f8f4ff;letter-spacing:-.015em}
+.cin-feature-content p{font-size:11.3px;line-height:1.5;color:#d5cce6}
+.cin-feature-action{border:1px solid #8e68b8;background:linear-gradient(130deg,#403461,#32264e);border-radius:7px;font-size:22px}
+.cin-progress{margin-top:18px;background:linear-gradient(130deg,#24203d,#171832);border-color:#6b508f;border-radius:14px;box-shadow:inset 0 1px #ffffff18,0 11px 32px #04031362}
+.cin-progress-intro h2{color:#f9f4ff}
+.cin-metric{border-left:1px solid #9878b853}
+.cin-metric span{color:#96e6ba}
+.cin-history-button{border-color:#ae76e3!important;box-shadow:inset 0 1px #c19af34c}
+#arena #weapon-view,#arena #weapon-procedural{display:none!important}
+#arena.cin-procedural-on #weapon-view{display:none!important}
+@media(min-width:1450px){#page .cin-hero{min-height:430px}.cin-feature-art{height:194px}.cin-feature-content{min-height:131px}}
+@media(max-width:1100px){#page .cin-hero{min-height:380px}.cin-feature-art{height:150px}.cin-feature-content{min-height:130px}}
+@media(max-width:800px){#site-header::after{display:none}#page .cin-hero{min-height:385px}.cin-feature-art{height:144px}}
+@media(max-width:630px){#page .cin-hero{min-height:490px;background-position:57% center!important}#page .cin-hero:before{background:linear-gradient(180deg,#0b0c25ed 0%,#0d0f26de 54%,#13112b88 100%)}#page .cin-hero h1{font-size:clamp(37px,9.5vw,47px)}.cin-feature-art{height:180px}.cin-feature-content{min-height:90px}.cin-progress{padding:15px}}
+@media(prefers-reduced-motion:reduce){.cin-feature,.cin-cta{transition:none!important;transform:none!important}}
