@@ -1,0 +1,127 @@
+# Valorant Sens Lab — V2 Specification
+
+Status: Approved product requirements; implementation and validation pending.
+Target: VALORANT only. Slogan: Find Your Sens. Refine Your Aim.
+
+## 1. Product goals
+- Browser-based 3D aim training and evidence-based sensitivity recommendations.
+- Guest-only, no account; local history. Short, effective sessions; avoid fatigue before competitive play.
+- No recoil, spray, spread, reload, weapon simulation, agents or abilities. Single-click hitscan.
+- Independent project; no Riot affiliation or guarantee of identical game feel.
+
+## 2. UI and navigation
+Modern dark esports theme (black/red/gray), clean layout, modest effects. Approved dashboard concept: left navigation, top utilities, hero, three primary module cards, aim score/radar, current sensitivity, recommendation and recent activity. Mockup numbers are illustrative only; show empty states until real data exists.
+- Dashboard: Daily Benchmark, Smart Training / Recommended for Today.
+- Sensitivity Lab: Quick, Beginner, Advanced, Sens Duel.
+- Aim Training: Aim Routine, Warm-up, Free Practice, Weakness Fix, Recovery Aim.
+- Valorant Training: human-shaped bots and tactical drills.
+- Crosshair Studio, Progress & History, Settings.
+Keep new modes nested rather than adding excessive main navigation. Thai-friendly UI; English drill labels.
+
+## 3. Technology and architecture
+React, TypeScript, Vite, Three.js/WebGL, Tailwind CSS, Pointer Lock API, Web Audio API, Recharts, IndexedDB, Vitest, Playwright. Verify availability before setup. Shared modular 3D engine, input/calibration module, drill runner, telemetry, sensitivity search, analysis, persistence and UI. Prefer stable frame timing and low latency; support 60–360 Hz where hardware permits, configurable graphics. Handle WebGL/Pointer Lock failures and focus loss gracefully.
+
+## 4. Sensitivity engine
+- Perspective camera, centered crosshair, relative mouse movement via Pointer Lock; request unadjusted movement where supported and disclose fallback. No mouse acceleration or artificial smoothing in engine. Cannot override OS settings reliably.
+- Input DPI and in-game sensitivity; eDPI = DPI × sensitivity. Proposed VALORANT yaw 0.07 degrees/count per sensitivity unit; verify against game before claiming equivalence. cm/360 = 914.4 / (DPI × sensitivity × yaw). Example: 800 DPI, 0.327, yaw 0.07 ≈ 49.93 cm/360.
+- Store full precision; display sensitivity to 3 decimals. Adjustable FOV; verify horizontal/vertical conversion and aspect ratio against VALORANT. Optional ADS test only after calibration.
+- Raycast hits against actual 3D targets, varying depth and movement. Record trajectories, timestamps, target geometry, input conditions and frame timing. Pause invalid trials on focus loss or major frame drops.
+
+## 5. Arenas
+1. Precision Arena: spheres, flick and micro tasks, minimal distraction.
+2. Movement Arena: moving spheres, tracking and switching.
+3. Valorant Range: human-shaped bots at different distances.
+4. Tactical Arena: walls/corners for peek reaction and crosshair placement.
+Use shared engine and reusable geometry. Sensitivity Lab and general aim training use spheres; human bots are separate Valorant Training content.
+
+## 6. Sensitivity Lab
+All tests capped at 30 minutes elapsed including warm-up/rest. Default rounds 30–60 seconds, rests 10–15 seconds. Stop early only when sufficient evidence; if inconclusive at cap, show uncertainty and offer another session rather than forcing a winner.
+
+| Mode | Default | Maximum | Purpose |
+|---|---:|---:|---|
+| Quick | 5 min | 8 min | Meaningful initial screening across aim skills |
+| Beginner | 18 min | 20 min | Establish initial sensitivity without relying on existing preference |
+| Advanced | 20 min | 30 min | Detailed adaptive comparisons; typical 15–25 min |
+| Sens Duel | 2 min | 3 min | Blinded comparison of two values; preliminary if sample small |
+
+Beginner target schedule (18 min): familiarization 2, broad search 4, skill assessment 4, fine search 4, final validation 3, cumulative rest 1. Adjust actual rest/round allocation within cap; do not claim this schedule is empirically optimal. Start with accessible targets, allow adaptation, emphasize control rather than raw speed. Recommend recheck after 3–7 days of play.
+
+Search: broad low/mid/high range for beginners; for existing sens, candidate offsets e.g. ±5/10%, then refine (example step 0.005). Randomized/blinded balanced ordering, adaptation periods, repeated A/B validation. Match target difficulty and distributions across candidates. Do not adapt difficulty during comparison. Keep current sensitivity if supported; avoid false precision. Report range and uncertainty; insufficient evidence must not produce a definitive recommendation.
+
+Metrics: accuracy, reaction time (onset to movement), acquisition time, tracking RMSE/angular error and time on target, overshoot/undershoot from trajectories (not miss rate), flick error by angle, horizontal/vertical bias, consistency and stability over time. Define event detection and invalid-trial criteria explicitly. Preliminary weighting hypothesis: micro 25%, flick 25%, consistency 20%, acquisition 15%, tracking 10%, switching 5%; validate before production use. Confidence must derive from repeatability/sample quality, not fabricated percentages. Confirm in actual Practice Range/Deathmatch; browser results are not proof of in-game superiority.
+
+Results: three sections: recommended sensitivity/range (copy, eDPI, cm/360, uncertainty); current vs candidate measured analysis; practical improvement suggestions and personalized routine. Explain insufficient data and limitations.
+
+## 7. General Aim Training
+24 sphere drills × 3 difficulty levels (Easy/Normal/Hard) = 72 configurations.
+
+| Skill | Drills |
+|---|---|
+| Flick | Short, Wide, Vertical, Random |
+| Micro | Micro Precision, Head Correction, Micro Switching, Moving Micro |
+| Tracking | Smooth, Reactive, Speed, Strafe |
+| Switching | Close, Wide, Headshot, Dynamic |
+| Reaction & Acquisition | Random Spawn, Peek Reaction, Timed Target, Selective Reaction |
+| Precision & Stability | Static Precision, Controlled Flick, Hold Stability, Repeated Precision |
+
+- Aim Routine: personalized 5–15 min, 2–4 relevant drills.
+- Warm-up: 3/5/10 min, default 5 min, low/moderate intensity.
+- Free Practice: 1–5 min, user-selected drill/difficulty.
+- Weakness Fix: 3–5 min from measured weaknesses.
+- Recovery Aim: 2–3 min gentle control, only if not already fatigued; rest instead if discomfort.
+- Daily Benchmark: 3 min, equivalent standardized conditions, comparable history.
+- Smart Training: recommend a routine from recent results and available 3/5/10/15 min budget; include rests in displayed total. No invented recommendation if no data; offer generic warm-up.
+- Adaptive difficulty permitted for training only. Separate training progress from sensitivity search; no automatic sensitivity changes from routine fluctuations.
+- Fatigue management: avoid prolonged high-intensity flicks; offer rest/stop on declining performance, not a medical diagnosis. Allow stopping and saving partial results.
+
+## 8. Valorant Training 3D
+5–10 minute sessions; six core drills: Headshot Precision, Crosshair Placement, Strafe Shooting, Peek Reaction, Multi-Bot Switching, Distance Control. Add First Shot Precision (2–3 min), focused on initial shot acquisition and correction. No recoil simulation.
+Human-shaped bots: calibrate proportions/angular size against actual VALORANT Practice Range references at known distances. Exact official hitbox dimensions unverified; do not invent. Separate mesh and hitbox; outline must not enlarge hitbox. Enemy highlights: Red Default, Purple Tritanopia, Yellow Deuteranopia, Yellow Protanopia; approximate until verified. Use outline, not full-body fill.
+
+## 9. Customization and persistence
+Crosshair Studio: color, inner/outer lines, center dot, thickness, length, offset, outline, opacity, presets, JSON export/import; no claim of official Riot share code compatibility. Configurable sphere colors. Crisp low-latency hit sound only on confirmed hit, volume/mute, optional tracking sound, countdown/end sounds. Local settings and history via IndexedDB; no login. Allow reset/export of local data.
+
+## 10. Implementation roadmap (priority order)
+1. Verify tools/dependencies and initialize repository; dashboard/navigation matching approved concept.
+2. Build playable shared 3D engine and sensitivity calibration; verify math and input behavior.
+3. Implement Quick/Beginner/Advanced/Sens Duel and telemetry.
+4. Implement adaptive analysis, uncertainty and results UI.
+5. Implement all aim drills, routines, warm-up, benchmark and smart training.
+6. Implement Valorant bots and tactical drills; calibrate visual proportions.
+7. Crosshair, audio, settings, history and polish.
+8. Unit/integration/browser tests, performance profiling, build and usage documentation.
+First milestone: playable dashboard → arena → sensitivity settings → real target hits → measured result. Do not delay playable milestone for decorative assets. Deliver incremental working versions; clearly label incomplete features. No guarantee of full completion in one day.
+
+## 11. Acceptance criteria
+- Project installs, builds and runs with documented commands; no broken navigation.
+- Real 3D camera movement, depth, hits and configurable sensitivity; verified conversion unit tests.
+- All four sensitivity modes obey elapsed time limits and can stop safely; real measured results only.
+- Fair candidate comparisons and explicit inconclusive outcomes; no fabricated confidence or score.
+- All 24 drills and three difficulty settings, six core bot drills plus First Shot Precision, and approved auxiliary modes are functional before declaring V2 complete.
+- Crosshair and settings persist; guest history works; audio can be muted.
+- Handle pointer lock exit, focus loss, invalid input and frame drops; test on desktop browsers.
+- Document remaining calibration, performance and validation limitations; do not claim exact VALORANT parity without evidence.
+
+## 12. Instructions for Codex
+Inspect existing repository before editing. Preserve working code where appropriate. Treat this file as product requirements, not evidence of existing implementation. Build the first playable milestone, run tests/build, report actual results and remaining gaps, then proceed incrementally. Do not substitute mock UI or hard-coded statistics for working features. Ask only for genuinely blocking decisions. The approved visual mockup is not embedded in this file; use the written dashboard description or request the original image if exact visual matching is required.
+
+## UI clarification (Build 01.3)
+Crosshair Studio must be a separate navigation page, with live preview and no DPI/sensitivity controls. Settings contains mouse, FOV, calibration, audio and target color only.
+
+
+## Build 01.4 — Crosshair usability
+Five one-click presets (Dot, Classic, Small Cross, Cross + Dot, Plus), independent line/dot toggles, contextual sliders, color swatches, reset and Micro practice shortcut. Shared SVG renderer and local settings retained. Sensitivity engine unchanged.
+
+
+## Build 01.5
+Corrected vertical mouse pitch sign: positive movementY looks down. Sensitivity scaling and crosshair unchanged.
+
+Build 01.6 implementation note: Find Your Sensitivity navigation and preliminary multi-candidate comparisons; full adaptive analyzer pending.
+
+## Round transitions
+Require explicit Ready / Next Round click and five-second countdown before each round. Release pointer lock between rounds; exclude countdown from scoring. Preserve session time cap.
+
+Build 01.8: tracking time on target and angular RMS; equal normalized task scores; visible sensitivity check; provisional recommendations only.
+
+## Build 01.9
+All finder modes use Flick, Micro, Tracking, Switching. Quick 3 candidates x 4 x 25s; Beginner 5 x 4 x 2 x 22s; Advanced 5 x 4 x 2 x 34s. Duel 2 x 4 x 20s. Adaptive refinement and independent validation remain roadmap items.
