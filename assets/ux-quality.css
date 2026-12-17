@@ -135,3 +135,12 @@ body:not(.arena-running)>main{background:radial-gradient(ellipse at 95% 5%,#4222
  #site-header nav button:has([data-cin-separator]){margin-top:7px}
  #site-header .nav-more-content{z-index:100}
 }
+
+/* Asset-ratio guardrail. Do not enlarge the low-resolution legacy WebPs to
+   fill arbitrary tall boxes. Position the panoramic range against a dark
+   background instead of stretching/upscaling it across the full hero. */
+@media(min-width:801px){
+ #page .cin-hero{background-size:auto 100%!important;background-position:right center!important;background-repeat:no-repeat!important}
+ .cin-feature-art{height:auto!important;aspect-ratio:2.585 / 1}
+ .cin-feature-art img{object-fit:cover;object-position:center!important}
+}
