@@ -138,3 +138,11 @@ All finder modes use Flick, Micro, Tracking, Switching. Quick 3 candidates x 4 x
 - Fire input on target hits plays a brief higher-frequency tone; misses play a lower-frequency tone. The sound volume and on/off toggle are separate from the visual hit feedback toggle.
 - Targets use four quick presets (red #ff4655, purple #bb72ff, yellow #ffdf4e, cyan #48dcf2); selected color persists locally. Crosshair color remains separate.
 - Hit and miss audio do not alter shot/hit counts. Calibration and Tracking modes remain unaffected by click-based firing feedback.
+
+
+## Build 01.13 — Progress & History upgrade
+- Latest session report displays accuracy (where shots exist), attempts/second, active duration, complete/partial status, and an actionable next step.
+- Four separate skill panels: Flick, Micro, Tracking and Switching. Shooting modes show accuracy/attempts/acquisition delay; Tracking shows fraction of measured time centered on target and angular RMSE. Missing or insufficient data is explicitly marked.
+- Heuristic coaching cues suggest limited drills, not proven causes. Incomplete sessions must not be used to select sensitivity, and multi-sensitivity results must not be conflated with a single-sensitivity baseline.
+- All subsequent sessions save per-round mode, sensitivity, hits/shots, active seconds, Tracking on-target duration and squared-error accumulators, mean target-to-hit delay and longest miss streak. Browser localStorage remains the storage mechanism.
+- Legacy records lack per-skill details and remain visible without fabricated statistics. Overshoot/undershoot, true reaction time, horizontal/vertical bias, stability and statistically valid confidence are still not implemented or validated.
