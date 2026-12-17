@@ -6,6 +6,8 @@ An experimental browser-based VALORANT sensitivity finder and aim training proto
 
 ## Latest visual refresh
 
+- **Build 01.38 (visual quality correction):** replace the earlier flat illustration surfaces with four original bundled cinematic WebP graphics for the shooting-range hero, sensitivity card, aim-training card, and crosshair station. The website now uses the actual graphics rather than a standalone image mockup. Tighten reference-inspired dark-purple layout, lighting, type hierarchy, spacing and glow. No invented performance metrics are shown.
+- **Weapon visuals paused:** low-quality placeholder 3D and SVG held-weapon overlays are hidden in training until a convincingly detailed, tested asset is available. Aim input, hits and Sens analysis are unchanged.
 - **Build 01.37 (reference-inspired dashboard):** desktop left sidebar, pink/violet sunset training-range hero, live sensitivity/eDPI panel, three premium feature cards (Find Sens, Aim Training, Crosshair Studio) and real-data Progress & History chart. The hero and two illustrated cards are locally hosted original SVG graphics; no screenshot overlay is used.
 - **Interactive 3D weapons:** original Ghost-style suppressed pistol and Phantom-style rifle are constructed from XYZ polygon geometry and perspective-rendered on a canvas. Drag to orbit the dashboard showcase and switch weapons; a lightweight decorative held-weapon view appears in supported Aim Training/Warm-up modes, with existing SVGs retained as fallback. 3D viewmodels are illustrative, not Riot weapon assets or validated game visual parity. Sens Finder remains gun-free.
 - **Data integrity:** homepage values come from this browser's settings and completed local history; unavailable metrics are shown as missing, not made-up scores. Training logic, scoring, and Pointer Lock behavior are unchanged.
@@ -21,7 +23,7 @@ An experimental browser-based VALORANT sensitivity finder and aim training proto
 
 Open `index.html` in a modern desktop browser (Chrome or Edge recommended). The game uses Pointer Lock; click to activate the training arena. Settings are stored locally in your browser.
 
-## Build status — 01.37
+## Build status — 01.38
 
 - Finder modes: Quick, Beginner, Advanced, Sens Duel.
 - All finder modes cover Flick, Micro Adjustment, Tracking, and Target Switching.

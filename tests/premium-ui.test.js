@@ -169,11 +169,11 @@ test('Weapon overlay can be turned off without disabling scoring or other Aim mo
  assert.equal(element.className,'weapon-ghost');
  s.run={mode:'Switching'};s.updateWeaponView();
  assert.equal(element.style.display,'none','Finder must remain free of decorative gun');
- assert.match(js,/แสดงปืนมุมมอง FPS ใน Aim Training/);
+ assert.match(js,/สนามฝึกแสดงเป้าหมายเต็มพื้นที่/);
  assert.match(js,/function weaponKick\(\)/);
 });
-test('Build 01.37 adds the cinematic layer without breaking original game art',()=>{
- assert.match(html,/brand-build">01\.37</);
+test('Build 01.38 refines the cinematic layer without breaking original game art',()=>{
+ assert.match(html,/brand-build">01\.38</);
  assert.match(html,/assets\/premium-ui\.css\?v=01\.36/);
  assert.match(js,/assets\/ghost-first-person\.svg\?v=01\.36/);
  assert.match(js,/assets\/phantom-first-person\.svg\?v=01\.36/);

@@ -36,9 +36,9 @@ function dashboard(settings,history){
  '</div><div class="cin-sens-panel"><div class="cin-sens-heading"><span>⌖ &nbsp;My Sensitivity</span><button class="cin-sens-edit" type="button" title="Edit sensitivity" aria-label="Edit sensitivity" onclick="go(\'Settings\')">✎</button></div>'+
  '<strong class="cin-sens-value">'+sens.toFixed(3)+'</strong><span class="cin-sens-sub">In-Game Sensitivity</span><div class="cin-sens-stats"><span>♧ &nbsp;<strong>'+Math.round(dpi)+'</strong> DPI</span><span>▱ &nbsp;<strong>'+Math.round(dpi*sens)+'</strong> eDPI</span></div></div></section>'+
  '<section class="cin-feature-grid" aria-label="Featured training tools">'+
- '<article class="cin-feature"><div class="cin-feature-art"><img src="assets/illustration-sensitivity.svg" loading="lazy" alt="Original silver-haired tactical agent with futuristic aiming interface"></div><div class="cin-feature-content"><h2>◎ &nbsp;Find Your Sens</h2><p>Discover a sensitivity range that fits your playstyle with guided tests and transparent analysis.</p><button class="cin-feature-action" type="button" aria-label="Open Find Your Sensitivity" onclick="go(\'Find Your Sensitivity\')">›</button></div></article>'+
- '<article class="cin-feature"><div class="cin-feature-art"><img src="assets/illustration-training.svg" loading="lazy" alt="Original tactical athlete practicing with a futuristic suppressed rifle"></div><div class="cin-feature-content"><h2>⌖ &nbsp;Aim Training</h2><p>Practice Flick, Micro, Tracking, Switching and Moving Switching in immersive FPS scenarios.</p><button class="cin-feature-action" type="button" aria-label="Open Aim Training" onclick="go(\'Aim Training\')">›</button></div></article>'+
- '<article class="cin-feature"><div class="cin-weapon-stage"><canvas id="cin-weapon-preview" aria-label="Interactive original 3D Ghost and Phantom-inspired weapon models. Drag to rotate." role="img"></canvas><div class="cin-weapon-tabs"><button type="button" data-cin-weapon="ghost" class="active" aria-pressed="true">GHOST</button><button type="button" data-cin-weapon="phantom" aria-pressed="false">PHANTOM</button></div><span class="cin-weapon-label" id="cin-weapon-label">GHOST<small>3D SIDEARM</small></span><span class="cin-weapon-hint">DRAG TO ROTATE · 3D</span></div><div class="cin-feature-content"><h2>⌖ &nbsp;Crosshair Studio</h2><p>Customize your crosshair, preview weapons in 3D and test your settings in the range.</p><button class="cin-feature-action" type="button" aria-label="Open Crosshair Studio" onclick="go(\'Crosshair Studio\')">›</button></div></article>'+
+ '<article class="cin-feature"><div class="cin-feature-art"><img src="assets/card-find-sens.webp" loading="lazy" alt="Cinematic illustration of a tactical athlete and live sensitivity controls"></div><div class="cin-feature-content"><h2>◎ &nbsp;Find Your Sens</h2><p>Discover a sensitivity range that fits your playstyle with guided tests and transparent analysis.</p><button class="cin-feature-action" type="button" aria-label="Open Find Your Sensitivity" onclick="go(\'Find Your Sensitivity\')">›</button></div></article>'+
+ '<article class="cin-feature"><div class="cin-feature-art"><img src="assets/card-aim-training.webp" loading="lazy" alt="Cinematic tactical practice range illustration"></div><div class="cin-feature-content"><h2>⌖ &nbsp;Aim Training</h2><p>Practice Flick, Micro, Tracking, Switching and Moving Switching in immersive FPS scenarios.</p><button class="cin-feature-action" type="button" aria-label="Open Aim Training" onclick="go(\'Aim Training\')">›</button></div></article>'+
+ '<article class="cin-feature"><div class="cin-feature-art"><img src="assets/card-crosshair-studio.webp" loading="lazy" alt="Cinematic crosshair customization workstation"></div><div class="cin-feature-content"><h2>⌖ &nbsp;Crosshair Studio</h2><p>Design your crosshair with a live preview, useful presets and precision controls.</p><button class="cin-feature-action" type="button" aria-label="Open Crosshair Studio" onclick="go(\'Crosshair Studio\')">›</button></div></article>'+
  '</section>'+
  '<section class="cin-progress"><div class="cin-progress-intro"><h2>▥ &nbsp;Progress &amp; History</h2><p>Real practice sessions and accuracy trends — no placeholder scores.</p></div>'+
  historyGraph(history)+'<div class="cin-metrics">'+
@@ -209,14 +209,11 @@ function ensureLoop(){
  state.loop=global.requestAnimationFrame(frame);
 }
 function updateInGameWeapon(run,settings){
- state.run=run;state.settings=settings;
- const arena=D.getElementById('arena');if(!arena)return;
- let cv=state.ingame;
- if(!cv){cv=D.createElement('canvas');cv.id='weapon-procedural';cv.setAttribute('aria-hidden','true');arena.appendChild(cv);state.ingame=cv}
- const visible=!!run&&settings&&settings.weaponView!==0&&(run.source==='aim'||run.source==='warmup');
- if(!visible){cv.style.display='none';arena.classList.remove('cin-procedural-on');if(!state.preview){/* frame loop finishes on following frame */}return}
- cv.className=(run.mode==='Switching'||run.mode==='MovingSwitch')?'phantom':'ghost';
- cv.style.display='block';arena.classList.add('cin-procedural-on');ensureLoop();
+ // The placeholder procedural models did not meet the project's visual quality bar.
+ // Hide cosmetic weapons without touching target hitboxes, scores, mouse input or aim tests.
+ state.run=null;
+ const arena=D.getElementById('arena');if(arena)arena.classList.remove('cin-procedural-on');
+ if(state.ingame)state.ingame.style.display='none';
 }
 function weaponKick(){state.kickAt=global.performance&&global.performance.now?global.performance.now():Date.now()}
 global.CinematicV2={decorate,updateInGameWeapon,weaponKick,setWeapon,renderModel,historyGraph};
