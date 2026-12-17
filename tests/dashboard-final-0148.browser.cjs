@@ -35,7 +35,9 @@ async function main(){
      titles:cards.map(e=>({text:e.querySelector('h2').textContent,size:parseFloat(getComputedStyle(e.querySelector('h2')).fontSize)})),
      paragraphs:cards.map(e=>({text:e.querySelector('p').textContent,size:parseFloat(getComputedStyle(e.querySelector('p')).fontSize)})),
      cardPseudo:cards.map(e=>getComputedStyle(e,'::after').content),
-     history:qr(q('.cin-progress')),sens:qr(q('.cin-sens-panel')),
+     history:qr(q('.cin-progress')),
+     historyChildren:Array.from(q('.cin-progress').children).map(e=>({tag:e.tagName,cls:typeof e.className==='string'?e.className:'chart',rect:qr(e)})),
+     sens:qr(q('.cin-sens-panel')),
      heroBackground:getComputedStyle(hero).backgroundImage,
      hasDuplicatePortrait:!!q('.cin-hero-reyna'),
      links:cards.map(e=>({tag:e.tagName,tabIndex:e.tabIndex,href:e.getAttribute('href')})),
@@ -48,6 +50,11 @@ async function main(){
    assert.deepEqual(errors,[],size.width+' JS errors');
    assert.equal(m.cards.length,3,'must have 3 feature cards');
    assert.equal(m.horizontalOverflow,false,size.width+' document horizontally overflowing: '+JSON.stringify({width:m.windowWidth,document:m.documentWidth}));
+   for(const child of m.historyChildren){
+    assert.ok(child.rect.bottom<=m.history.bottom+5,size.width+' Progress & History overflow: '+JSON.stringify(child));
+    assert.ok(child.rect.right<=m.history.right+5,size.width+' Progress & History horizontal overflow: '+JSON.stringify(child));
+   }
+   if(size.width===768){assert.equal(m.sidebar.width,768,'tablet navigation must be full width rather than a 76px rail');}
    assert.ok(m.heroBackground.includes('hero-cinematic-ref-0148.webp'),'hero must use the full-body Reyna composition from the approved reference');
    assert.equal(m.hasDuplicatePortrait,false,'old fullPortrait agent must not be pasted over the composite hero');
    for(let i=0;i<3;i++){
