@@ -80,7 +80,7 @@ test('Sensitivity comparison scores HP clears per second, not click rate',()=>{
  assert.equal(s.scoreSensRound({...row,complete:false}),null);
 });
 test('Switching input only uses the hold mechanic while other drills retain click hits',()=>{
- assert.match(js,/function isHoldSwitching\(\)\{return !!run&&run\.mode==='Switching'\}/);
+ assert.match(js,/function isHoldSwitching\(\)\{return !!run&&\(run\.mode==='Switching'\|\|run\.mode==='MovingSwitch'\)\}/);
  assert.match(js,/if\(isHoldSwitching\(\)\)\{if\(run\.locked&&run\.phase==='playing'\)run\.holding=true;return\}/);
  assert.match(js,/document\.addEventListener\('mouseup'/);
  assert.match(js,/run\.holding=false/);
