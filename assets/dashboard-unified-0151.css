@@ -172,3 +172,53 @@
  #page .cin-dashboard .cin-feature-content p{font-size:14px!important;line-height:1.48!important}
  #page .cin-dashboard .cin-progress{margin-top:14px!important}
 }
+
+/* Full-bleed art direction: the artwork is visible behind the LIVE heading and
+   description, not replaced by a solid black text slab. Each tile has a
+   cinematic background continuing under its separate ratio-correct image. */
+#page .cin-dashboard .cin-feature:nth-child(1){
+ background-image:
+  linear-gradient(180deg,rgba(11,4,12,.015) 0%,rgba(11,4,12,.04) 47%,rgba(15,5,13,.30) 72%,rgba(15,5,13,.53) 100%),
+  url("card-sens-ref-0148.webp")!important;
+ background-size:100% 100%,cover!important;
+ background-position:center,center!important;
+ background-repeat:no-repeat!important;
+}
+#page .cin-dashboard .cin-feature:nth-child(2){
+ background-image:
+  linear-gradient(180deg,rgba(11,4,12,.015) 0%,rgba(11,4,12,.04) 47%,rgba(15,5,13,.30) 72%,rgba(15,5,13,.53) 100%),
+  url("card-aim-ref-0148.webp")!important;
+ background-size:100% 100%,cover!important;
+ background-position:center,center!important;
+ background-repeat:no-repeat!important;
+}
+#page .cin-dashboard .cin-feature:nth-child(3){
+ background-image:
+  linear-gradient(180deg,rgba(11,4,12,.015) 0%,rgba(11,4,12,.04) 47%,rgba(15,5,13,.30) 72%,rgba(15,5,13,.53) 100%),
+  url("card-crosshair-ref-0148.webp")!important;
+ background-size:100% 100%,cover!important;
+ background-position:center,center!important;
+ background-repeat:no-repeat!important;
+}
+#page .cin-dashboard .cin-feature-art{
+ background:transparent!important;
+}
+#page .cin-dashboard .cin-feature-art img{
+ -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 77%,rgba(0,0,0,.82) 86%,rgba(0,0,0,.23) 97%,transparent 100%)!important;
+ mask-image:linear-gradient(180deg,#000 0%,#000 77%,rgba(0,0,0,.82) 86%,rgba(0,0,0,.23) 97%,transparent 100%)!important;
+}
+#page .cin-dashboard .cin-feature-art::after{
+ height:32%!important;
+ background:linear-gradient(180deg,transparent,rgba(18,7,16,.09) 60%,rgba(18,7,16,.19) 100%)!important;
+}
+#page .cin-dashboard .cin-feature-content,
+#page .cin-dashboard .cin-feature:nth-child(3) .cin-feature-content{
+ background:linear-gradient(180deg,rgba(13,5,14,.035) 0%,rgba(13,5,14,.22) 38%,rgba(13,5,14,.48) 100%)!important;
+}
+#page .cin-dashboard .cin-feature-content h2{
+ text-shadow:0 2px 3px #09030c,0 0 8px #09030c,0 0 14px rgba(5,2,8,.83)!important;
+}
+#page .cin-dashboard .cin-feature-content p{
+ color:#fff4f6!important;
+ text-shadow:0 1px 3px #050209,0 0 8px #050209,0 0 12px rgba(5,2,8,.70)!important;
+}
