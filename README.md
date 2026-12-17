@@ -8,7 +8,7 @@ An experimental browser-based VALORANT sensitivity finder and aim training proto
 
 Open `index.html` in a modern desktop browser (Chrome or Edge recommended). The game uses Pointer Lock; click to activate the training arena. Settings are stored locally in your browser.
 
-## Build status — 01.26
+## Build status — 01.27
 
 - Finder modes: Quick, Beginner, Advanced, Sens Duel.
 - All finder modes cover Flick, Micro Adjustment, Tracking, and Target Switching.
@@ -22,6 +22,7 @@ Open `index.html` in a modern desktop browser (Chrome or Edge recommended). The 
 - Quality-gated candidate comparisons, matched by skill/repetition, with provisional results and explicit inconclusive outcomes.
 - Automatic restart of interrupted rounds and rejection of unstable frame samples for sensitivity selection.
 - **Aim Training (Aimlabs-inspired fundamentals, originally implemented):** Center Flick / Micro Precision / Smooth Tracking / Static Switching plus a new **3-target Gridshot Warm-up**. Micro stays inside the fixed arena; Tracking follows a smooth two-axis X/Y path and highlights contact in green; Switching and Gridshot replace only successfully shot targets. No target teleports just because the mouse turns.
+- **Warm-up menu:** a dedicated navigation item opens the Gridshot card with Start, rules and Personal Best; also available from Aim Training.
 - **Warm-up scoring:** +100 per hit, -25 per miss (minimum 0). Score, best combo, accuracy, and history are stored locally in Progress; completed sessions set personal bests. Warm-up scores are not sensitivity recommendations.\n- **Flick center → side → center loop:** after READY countdown, the clearly outlined center target is visible first. A brief 700 ms click-safety window prevents accidental first hits when entering the round. Hit center intentionally, then the randomly placed peripheral target, then return to center. The center remains visible as a non-clickable reference during the peripheral step. The side target stays inside the fixed room and never teleports with camera movement. Side shots are analyzed separately from easy center shots. Settings → Training Background → Auto chooses Competitive for Sens Finder and Range for Aim Training.
 
 **Limitations:** True in-game VALORANT mouse-feel equivalence and recommendation accuracy are not validated. Adaptive fine search and independent final validation are still planned. Browser testing on the user's PC is outstanding.
