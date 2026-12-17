@@ -175,3 +175,12 @@ All finder modes use Flick, Micro, Tracking, Switching. Quick 3 candidates x 4 x
 - Display neutral room walls, floor, ceiling, far training bay using camera-projected quads. Environmental shapes are visual only, not physical blockers, and are deliberately low-contrast relative to target colors.
 - Auto background selection: Competitive for Sens Finder / calibration, Range for Aim Training; manual Competitive, Range, Immersive options. Previous Minimal maps to Auto, Standard maps to Range, and legacy Immersive remains recognized.
 - Add automated Node tests for FOV/spawn calculations over multiple window ratios and FOVs. Validate visually on actual desktop hardware before asserting final comfort or performance.
+
+
+## Build 01.18 — Runtime target view bounds (follow-up to Build 01.17)
+- User screenshots showed a target leaving the central training bay as the player turned the camera: the spawn-time inverse projection stayed valid, but old targets are anchored in world space as yaw/pitch change.
+- Limit new target centers to tighter near-center FOV bands, expand the rectangular rear-bay visual geometry, and reduce Tracking lateral movement so targets do not drift into corners under stationary view.
+- Each active training frame checks the actual projected target circle against a central region (approximately 54% horizontal and 47% vertical of the viewport half-extent). If outside for 280 ms, reposition to a new location relative to the current camera. Do not clamp camera yaw/pitch, distort sensitivity calculations, or fabricate shots/hits.
+- Maintain per-round repositions and out-of-view time. Comparison quality-gates reject runs with more than two reposition events or 1.4 seconds outside. Preserve existing scoring and local history compatibility.
+- The redrawn target resets acquisition timing for the new target. Brief offscreen periods are possible for real camera movement; the intent is to avoid stranded targets that require searching outside the visible training area.
+- Regression test with deliberate camera rotations, aiming mode transitions and stationary Tracking to ensure visibility and no false Hit/Miss events. Real game-feel validation remains outstanding.
