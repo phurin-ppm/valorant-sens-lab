@@ -6,13 +6,13 @@ const css=fs.readFileSync('assets/dashboard-recovery-0152.css','utf8');
 const history=fs.readFileSync('docs/visual-qa-lessons.md','utf8');
 const spec=fs.readFileSync('spec.md','utf8');
 
-test('01.53 activates ONLY surgical fix after good 01.50 baseline',()=>{
+test('01.54 activates ONLY surgical fix after good 01.50 baseline',()=>{
  const anchor='assets/dashboard-polish-0150.css?v=01.50';
- const updated='assets/dashboard-recovery-0152.css?v=01.53';
+ const updated='assets/dashboard-recovery-0152.css?v=01.54';
  assert.ok(html.includes(anchor)&&html.includes(updated));
  assert.ok(html.indexOf(updated)>html.indexOf(anchor));
  assert.ok(!html.includes('assets/dashboard-unified-0151.css?v=01.51'),'Rejected visual layer MUST be detached');
- assert.match(html,/brand-build">01\.53<\/span>/);
+ assert.match(html,/brand-build">01\.54<\/span>/);
 });
 
 test('No duplicate cover photo beneath menu text; one original image per card',()=>{

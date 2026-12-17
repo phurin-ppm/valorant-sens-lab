@@ -7,7 +7,7 @@ const DIR='qa/dashboard-0150';
 const sizes=[
  {width:1672,height:941},{width:1672,height:812},
  {width:1440,height:810},{width:1366,height:768},
- {width:1100,height:740},{width:768,height:900},{width:390,height:844}
+ {width:1100,height:740},{width:1024,height:768},{width:960,height:780},{width:768,height:900},{width:390,height:844}
 ];
 async function run(){
  fs.mkdirSync(DIR,{recursive:true});
@@ -79,7 +79,7 @@ async function run(){
     assert.equal(c.tabIndex,0,'whole card keyboard reachable');
     assert.ok(c.loaded&&c.naturalWidth>=430,'Art source unavailable '+i);
     assert.equal(c.fit,'contain','Do not crop art '+i);
-    if(size.width>=1100)assert.ok(!c.cardImage.includes('url('),'No duplicate photograph as card background '+i);
+    if(size.width>=631)assert.ok(!c.cardImage.includes('url('),'No duplicate photograph as card background '+i);
     assert.ok(Math.abs(c.aspect-436/220)<.04,'Art image frame stretched '+i);
     assert.ok(Math.abs(c.imageRatio-436/220)<.04,'Unexpected image source '+i);
     assert.notEqual(c.mask,'none','Gradual image/text blend required');
@@ -97,6 +97,15 @@ async function run(){
     assert.ok(c.titlePx>=(size.width>=1250?22:19),'Card title too small '+i);
     assert.ok(c.pseudo==='none'||c.pseudo==='normal'||c.pseudo==='""','No arrow badges');
    }
+   if(size.width>=631&&size.width<=1099){
+    const third=data.cards[2];
+    assert.ok(third.mask.includes('right')||third.mask.includes('90deg'),
+      'The zoom/tablet third card must feather its IMAGE HORIZONTALLY');
+    assert.ok(third.art.right>third.content.x+48,
+      'The single crosshair image must feather UNDER text instead of ending at a hard vertical edge');
+    for(let i=0;i<2;i++)assert.ok(data.cards[i].mask.includes('bottom')||data.cards[i].mask.includes('180deg'),
+      'First two cards must feather vertically');
+   }
    if(size.width>=1100){
     for(let i=0;i<2;i++)assert.ok(data.cards[i].box.right<data.cards[i+1].box.x-7,'Cards have no separation');
     assert.ok(data.cards[0].box.height>=(size.width<=1240?210:240),'Cards too shallow for imagery and copy');
@@ -109,7 +118,7 @@ async function run(){
    fs.writeFileSync(DIR+'/'+size.width+'x'+size.height+'.json',JSON.stringify(data,null,2));
    await page.screenshot({path:DIR+'/'+size.width+'x'+size.height+'.png',fullPage:size.width<=1100});
    if(process.env.VSL_PRINT_PREVIEW==='1'&&
-     ((size.width===1672&&(size.height===812||size.height===941))||size.width===768||size.width===390)){
+     ((size.width===1672&&(size.height===812||size.height===941))||size.width===960||size.width===768||size.width===390)){
      const jpeg=await page.screenshot({type:'jpeg',quality:47,fullPage:size.width===390,animations:'disabled'});
      console.log('VSL_QA_PREVIEW_'+size.width+'x'+size.height+':'+jpeg.toString('base64'));
    }

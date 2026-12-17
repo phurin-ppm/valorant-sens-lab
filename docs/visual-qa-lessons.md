@@ -18,6 +18,10 @@ The 01.52 live screenshot still had very large **outside** gutters around the th
 
 **Build 01.53 Chromium regression:** Desktop 1366×768 initially failed `Description covers photograph 0` while 1440 and 1672 passed. Root cause: combining a -38px overlap with compact-desktop 9px top padding and 22.54px heading moved the description only ~4px below the image boundary. Corrective action: reduce overlap to -33px while softening the mismatched image-bottom and copy-top overlays (previous .48 vs .17) into a continuous colored fade. Do not weaken/remove the layout assertion; apply it to desktop across breakpoints. Keep one `<img>` per menu tile and no CSS photographic background.
 
+## Build 01.54 zoom-responsive vertical seam (2026-12-18)
+
+User screenshot at high Chrome zoom revealed a previously untested **vertical hard-cut** on the third Crosshair Studio card: CSS at **631–1099px** from Build 01.50 used a two-column editorial grid, with a complete rectangular image on the left and a distinct dark opaque text pane on the right. Earlier 01.53 fixes applied mainly at >=1100px, so the defect persisted when browser zoom reduced the CSS viewport width. Fix **only** the tablet/zoom card-art transition: one original `img` with a gradual right-edge mask and small real overlap under a translucent text pane, and gentle bottom-edge fade for the first two cards. Never render the same art twice as background images. Add browser visual cases 1024×768 and 960×780 (simulating zoom CSS viewport) and verify card 3 right-edge feather + overlapping geometry in Chromium. Keep all approved 01.53 hero/nav/desktop spacing/Progress/engine unchanged. Avoid conflating "CI pass" with confirmed design quality.
+
 ## Non-negotiable change workflow (all modules)
 
 1. **Translate the requested delta** into a short written edit scope: (a) elements allowed to change; (b) elements explicitly frozen; (c) target visual behavior; (d) real-browser viewport sizes. No unsolicited redesign, re-layout, image replacement or altered metrics.
