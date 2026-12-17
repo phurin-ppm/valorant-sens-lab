@@ -457,12 +457,17 @@ function targetInView(target){
 }
 function recoverOffscreenTargets(now,dt){
  if(!run||run.mode==='Calibration'||!targets.length)return false;
+ // Avoid repeated random sampling when the camera points away from the only
+ // permitted (front) hemisphere and no on-screen location can be valid.
+ const signedYaw=Math.atan2(Math.sin(yaw),Math.cos(yaw));
+ const maxViewOffset=Math.atan(.44*Math.tan(settings.fov*rad/2));
+ const facingArena=Math.abs(signedYaw)<Math.PI/2-.14+maxViewOffset;
  let anyOutside=false;
  targets.forEach((t,i)=>{
   if(targetInView(t)){t.outsideSince=null;return}
   anyOutside=true;
   if(t.outsideSince==null)t.outsideSince=now;
-  if(now-t.outsideSince<280)return;
+  if(now-t.outsideSince<280||!facingArena)return;
   const remaining=targets.filter((_,k)=>k!==i&&targetInView(targets[k]));
   const next=spawn(run.mode,run.random,remaining,true);
   if(!next)return; // The camera is facing outside the front hemisphere.
