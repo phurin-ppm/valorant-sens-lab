@@ -2,18 +2,26 @@
 
 **Find Your Sens. Refine Your Aim.**
 
-Browser-based VALORANT sensitivity testing and aim-training prototype.
+An experimental browser-based VALORANT sensitivity finder and aim training prototype, not affiliated with Riot Games.
 
-## Release status
+## Run locally
 
-The previous local prototype was **Build 01.9**. This repository is being prepared as the canonical source. The working `index.html` and complete `spec.md` must be added before the site is ready to publish. Until then, this is a repository setup, not a deployed game.
+Open `index.html` in a modern desktop browser (Chrome or Edge recommended). The game uses Pointer Lock; click to activate the training arena. Settings are stored locally in your browser.
+
+## Build status — 01.9
+
+- Finder modes: Quick, Beginner, Advanced, Sens Duel.
+- All finder modes cover Flick, Micro Adjustment, Tracking, and Target Switching.
+- Between rounds, choose Ready/Next Round and complete a 5-second countdown.
+- Crosshair Studio and mouse sensitivity settings are separate.
+- Sensitivity Check for comparing two different values.
+
+**Limitations:** True in-game VALORANT mouse-feel equivalence and recommendation accuracy are not validated. Adaptive fine search and independent final validation are still planned. Browser testing on the user's PC is outstanding.
+
+## Publish the site
+
+In this repository open **Settings → Pages**, select **Deploy from a branch**, choose `main` and `/ (root)`, then save. The project URL will be `https://phurin-ppm.github.io/valorant-sens-lab/` after GitHub Pages deployment completes.
 
 ## Versioning
 
-Use Git commits and version tags to preserve builds and revert changes. Keep `main` as the stable current version and add changes on feature branches or pull requests. Avoid overwriting older versions without a commit.
-
-## Accuracy note
-
-In-browser mouse input and VALORANT in-game sensitivity may not be equivalent without calibration. Current testing and recommendation algorithms are prototypes and are not scientifically validated.
-
-Not affiliated with or endorsed by Riot Games.
+The `main` branch holds the current version. Git history preserves prior versions; use commits or release tags to restore an earlier build. See `CHANGELOG.md` for milestone notes. Future updates should be committed or proposed by pull requests, not distributed as a new download each time.
