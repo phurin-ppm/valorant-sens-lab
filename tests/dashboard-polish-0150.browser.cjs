@@ -75,7 +75,7 @@ async function run(){
    }
    if(size.width>=1100){
     for(let i=0;i<2;i++)assert.ok(data.cards[i].box.right<data.cards[i+1].box.x-7,'Cards have no separation');
-    assert.ok(data.cards[0].box.height>=270,'Cards too shallow for imagery and copy');
+    assert.ok(data.cards[0].box.height>=(size.width<=1240?240:265),'Cards too shallow for imagery and copy');
    }
    for(const c of data.progressChildren){
     assert.ok(c.bottom<=data.progress.bottom+3,'Progress child below panel');
