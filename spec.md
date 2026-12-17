@@ -1,8 +1,20 @@
 > **Dashboard-only visual QA candidate (2026-12-17, draft PR #6, NOT MERGED).** Branch `fix/dashboard-visual-fidelity-0142` contains `assets/dashboard-0142.css` and `.github/workflows/dashboard-qa.yml`. Automated Node regression checks passed and genuine headless Chrome Dashboard captures were collected at 1100×740, 1440×810 and 1649×820; the second iteration fits the Progress & History section in-frame at 1440×810 and 1649×820. **However the artwork itself is still below the user's cinematic reference. Do NOT call this release complete or merge by default.** Existing 2600×1000 hero ratio ≈2.6:1, while a typical dashboard hero viewport is roughly 3.5–4:1; `background-size: cover` necessarily crops a large vertical portion. Replacing the source with a genuinely high-detail, correctly composed, wide-aspect hero and properly framed card artwork is the remaining visual gate. Do not try to fix missing source detail by multiplying CSS filters or endlessly tweaking `object-position`. The user's explicit instruction is to perfect **Dashboard only** before continuing other pages.
 
-> **Handoff / Continuation (updated 2026-12-17, UI Build 01.41).** Start here when a chat reaches its limit. This file distinguishes the existing implementation from the long-term product specification below. The older V2 requirements remain preserved; they are *not* all implemented.
+> **Handoff / Continuation (updated 2026-12-17, UI Build 01.43).** Start here when a chat reaches its limit. This file distinguishes the existing implementation from the long-term product specification below. The older V2 requirements remain preserved; they are *not* all implemented.
 
 # CURRENT PROJECT HANDOFF — READ FIRST
+
+## Dashboard-only Build 01.43 — original graphics and screenshot acceptance (2026-12-17)
+
+- User scope: **Dashboard only**. Other routes, gameplay scoring, sensitivity engine, Aim Coach, and session data must remain unchanged.
+- The real **original-source AI-rendered images** for this release were taken from the previously generated 1774×887 pink/violet training-range artwork and 2172×724 cinematic triptych rather than the tiny previously compressed dashboard crops. The actual files committed in GitHub are `assets/hero-cinematic-hq.webp`, `assets/card-find-sens-hq.webp`, `assets/card-aim-training-hq.webp`, and `assets/card-crosshair-studio-hq.webp`. These are genuine 1774×887 and 724×374 source-resolution WebP files, not AI upscaling of the old 3–4 KB files.
+- `assets/dashboard-0142.css` manages responsive composition; `assets/dashboard-0143.css` contains the final hero crop, integrated photographic feature-card overlays, larger readable titles and descriptions, and single-line Progress & History header.
+- The same existing GitHub Actions browser-screenshot workflow also captures real static-site Chrome images at **1672×941 (matching the pixel dimensions of the original visual reference)**, 1649×820, 1440×810, 1366×768, and 1100×740. A passing screenshot workflow only means screenshots were produced; the user should personally judge likeness.
+- Visual reference: `a_highly_detailed_cinematic_neon_lit_valorant.png` from the earlier conversation. It is a **mockup**, not a screenshot of the live application. Do **not** claim the implementation reproduces it pixel-perfectly. The reference contains invented example session metrics; the actual site must never fabricate them.
+- Dashboard cards are full-surface clickable and keyboard focusable; no small decorative arrow buttons. Custom SVG navigation icons remain. No low-poly gun overlays.
+- Dashboard screenshot comparison should always show the **original reference as supplied** next to a **Chromium screenshot of the real running website**, with source labels, identical 1672×941 viewports and an explanation that values like 0.320/0.252 and history differ because the website uses local data.
+- If user rejects the Dashboard's graphic standard, **pivot to a cohesive Dark Precision design deliberately feasible with first-party vector/CSS** rather than endlessly adding glow/sharpen filters to compressed art. Do not rewrite core testing engine while changing the dashboard visuals.
+
 
 ## CURRENT PRIORITIES AND QA — Build 01.41
 
