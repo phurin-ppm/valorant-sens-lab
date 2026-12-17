@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths:
       - 'assets/dashboard-0142.css'
+      - 'assets/dashboard-0143.css'
+      - 'assets/hero-cinematic-hq.webp'
+      - 'assets/card-*-hq.webp'
       - 'index.html'
       - '.github/workflows/dashboard-qa.yml'
       - 'tests/dashboard-0142.test.js'
@@ -27,6 +30,8 @@ jobs:
           CHROME="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
           "$CHROME" --headless=new --no-sandbox --disable-dev-shm-usage --disable-gpu --hide-scrollbars --window-size=1440,810 --screenshot=qa/dashboard-0142/dashboard-1440x810.png http://127.0.0.1:8123/
           "$CHROME" --headless=new --no-sandbox --disable-dev-shm-usage --disable-gpu --hide-scrollbars --window-size=1649,820 --screenshot=qa/dashboard-0142/dashboard-1649x820.png http://127.0.0.1:8123/
+          "$CHROME" --headless=new --no-sandbox --disable-dev-shm-usage --disable-gpu --hide-scrollbars --window-size=1672,941 --virtual-time-budget=2500 --screenshot=qa/dashboard-0142/dashboard-1672x941.png http://127.0.0.1:8123/
+          "$CHROME" --headless=new --no-sandbox --disable-dev-shm-usage --disable-gpu --hide-scrollbars --window-size=1366,768 --virtual-time-budget=2500 --screenshot=qa/dashboard-0142/dashboard-1366x768.png http://127.0.0.1:8123/
           "$CHROME" --headless=new --no-sandbox --disable-dev-shm-usage --disable-gpu --hide-scrollbars --window-size=1100,740 --screenshot=qa/dashboard-0142/dashboard-1100x740.png http://127.0.0.1:8123/
       - name: Save dashboard screenshot artifact
         if: always()
