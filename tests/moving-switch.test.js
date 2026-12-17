@@ -55,13 +55,15 @@ test('Moving Switching creates exactly three full-HP targets in the original fro
  assert.ok(s.targets.every(t=>s.inFrontStage(t,t.r)));
  assert.ok(s.targets.every(t=>t.viewYaw===0&&t.viewPitch===0));
  assert.equal(s.isHoldSwitching(),true);
- assert.equal(s.SWITCH_HOLD_SECONDS,.1);
+ assert.equal(vm.runInContext('SWITCH_HOLD_SECONDS',s),.1);
 });
 test('All moving targets travel horizontally while retaining exact Y, Z, HP and reference identity',()=>{
- const s=setup(),original=s.targets.slice();
+ const s=setup();
  for(const [w,h] of [[1920,1080],[3440,1440],[1080,1920]])
  for(const fov of [60,103,120,130]){
   s.cv.width=w;s.cv.height=h;s.settings.fov=fov;
+  s.resetTargets(); // round initialization must use current FOV and screen ratio
+  const original=s.targets.slice();
   for(const t of original){
    let minX=Infinity,maxX=-Infinity;
    for(let sec=0;sec<=60;sec+=.13){
@@ -76,8 +78,8 @@ test('All moving targets travel horizontally while retaining exact Y, Z, HP and 
    }
    assert.ok(maxX-minX>1,'moving sphere must sweep perceptibly along X');
   }
+  for(let i=0;i<3;i++)assert.equal(s.targets[i],original[i],'movement must not respawn a target');
  }
- for(let i=0;i<3;i++)assert.equal(s.targets[i],original[i],'movement must not respawn a target');
 });
 test('100ms HP damage uses the MOVING location, and only depleted target respawns',()=>{
  const s=setup(),old=s.targets.slice();
@@ -117,7 +119,7 @@ test('Moving Switching results retain HP, X-only metadata, and appear in History
  assert.equal(row.switchHoldSeconds,.1);
  assert.equal(row.switchKills,1);
  assert.equal(row.switchEngagements,1);
- const reports=slice('const skillNames=','function gridshotWarmupPanel(){');
+ const reports=slice('const safeNumber=','function gridshotWarmupPanel(){');
  const r={Math,Date,history:[{id:Date.now(),mode:'MovingSwitch',hits:1,shots:1,
   seconds:60,partial:false,rounds:[row]}],esc:x=>String(x),sensAnalysisCard:()=>''};
  vm.createContext(r);vm.runInContext(reports,r);
