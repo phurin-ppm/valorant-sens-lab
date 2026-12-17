@@ -109,3 +109,61 @@ test('Gameplay input, sensitivity scorer, and Aim Coach remain unchanged by pres
  assert.match(js,/run\.source='aim';run\.duration=60;run\.limit=90;if\(typeof updateWeaponView/);
  assert.match(js,/run\.source='warmup';run\.duration=60;run\.limit=90;if\(typeof updateWeaponView/);
 });
+
+
+test('Fullscreen Aim Training never leaves a browser scrollbar over the playfield',()=>{
+ assert.match(css,/body\.arena-running\{overflow:hidden!important\}/);
+ assert.match(js,/document\.body\.classList\.add\('arena-running'\)/);
+ assert.match(js,/document\.body\?\.classList\?\.remove\('arena-running'\)/);
+ assert.match(css,/#arena #hud\{[^}]*backdrop-filter:blur\(/);
+ assert.match(css,/#arena #overlay>div\{/);
+ assert.match(js,/function drawRangeDetails\(mode\)/);
+ assert.match(js,/if\(mode==='competitive'\)return/);
+ assert.match(js,/Open skylight between dark structural edges/);
+});
+test('Enlarged first-person weapon crops keep gloved hands on screen and do not block clicking',()=>{
+ assert.match(css,/#arena #weapon-view\{[^}]*pointer-events:none!important/);
+ assert.match(css,/#arena #weapon-view\.weapon-ghost\{width:clamp\(470px,53vw,900px\)/);
+ assert.match(css,/#arena #weapon-view\.weapon-phantom\{width:clamp\(540px,59vw,980px\)/);
+ assert.match(css,/right:-4\.5vw;bottom:-13vh;transform:rotate\(4deg\)/);
+ assert.match(css,/right:-4\.5vw;bottom:-13vh;transform:rotate\(3deg\)/);
+ assert.match(css,/@media\(max-width:540px\)/);
+ assert.match(css,/@media\(prefers-reduced-motion:reduce\)/);
+ for(const [source,kind] of [[ghost,'Ghost'],[phantom,'Phantom']]){
+  assert.match(source,/Perspective/);
+  assert.match(source,/rotate\(/);
+  assert.match(source,/cuff|lower arm|right-arm|forearm/i);
+  assert.equal((source.match(/<g(?:\s|>)/g)||[]).length,
+    (source.match(/<\/g>/g)||[]).length,kind+' SVG must have balanced groups');
+ }
+});
+test('Weapon overlay can be turned off without disabling scoring or other Aim modes',()=>{
+ const weaponScript=section('function updateWeaponView(){','function render(){');
+ const element={style:{display:'none'},className:'',src:'',getAttribute(k){return k==='src'?this.src:null},
+  setAttribute(k,v){if(k==='src')this.src=v}};
+ const s={run:{mode:'Flick',source:'aim'},settings:{weaponView:1},
+  $:()=>element,save(k,v){s.saved={k,v}},render(){s.renders=(s.renders||0)+1}};
+ vm.createContext(s);vm.runInContext(weaponScript,s);
+ s.updateWeaponView();
+ assert.equal(element.style.display,'block');
+ s.setWeaponVisible(false);
+ assert.equal(element.style.display,'none');
+ assert.equal(s.saved.k,'vsl-settings');assert.equal(s.saved.v.weaponView,0);
+ s.setWeaponVisible(true);
+ assert.equal(element.style.display,'block');
+ s.run.mode='Switching';s.updateWeaponView();
+ assert.equal(element.className,'weapon-phantom');
+ s.run={mode:'Micro',source:'aim'};s.updateWeaponView();
+ assert.equal(element.className,'weapon-ghost');
+ s.run={mode:'Switching'};s.updateWeaponView();
+ assert.equal(element.style.display,'none','Finder must remain free of decorative gun');
+ assert.match(js,/แสดงปืนมุมมอง FPS ใน Aim Training/);
+ assert.match(js,/function weaponKick\(\)/);
+});
+test('Build 01.35 refreshes all externally loaded presentation assets',()=>{
+ assert.match(html,/brand-build">01\.35</);
+ assert.match(html,/assets\/premium-ui\.css\?v=01\.35/);
+ assert.match(js,/assets\/ghost-first-person\.svg\?v=01\.35/);
+ assert.match(js,/assets\/phantom-first-person\.svg\?v=01\.35/);
+ assert.match(js,/const SWITCH_HOLD_SECONDS=\.10/);
+});
