@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 360">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#131932"/><stop offset=".58" stop-color="#2c285b"/><stop offset="1" stop-color="#181334"/></linearGradient><linearGradient id="skin" x2=".8" y2="1"><stop stop-color="#e6bba5"/><stop offset=".7" stop-color="#b3787c"/><stop offset="1" stop-color="#764f69"/></linearGradient><linearGradient id="tac" x2="1" y2="1"><stop stop-color="#8396ba"/><stop offset=".45" stop-color="#323f6e"/><stop offset="1" stop-color="#121b39"/></linearGradient><linearGradient id="gun" x2=".6" y2="1"><stop stop-color="#8e99b5"/><stop offset=".36" stop-color="#38435e"/><stop offset="1" stop-color="#171b32"/></linearGradient><filter id="bloom"><feGaussianBlur stdDeviation="7"/></filter></defs>
+<path d="M0 0h620v360H0Z" fill="url(#bg)"/>
+<path d="M0 165 380 85l240 63v212H0Z" fill="#292849" opacity=".52"/>
+<path d="M360 50v300m70-300v300m70-300v300m-220-130h340m-340 68h340" fill="none" stroke="#a97dcb" opacity=".17"/>
+<g transform="translate(490 82)"><rect x="-40" y="-11" width="80" height="164" rx="5" fill="#261b42" stroke="#e066cc" stroke-width="4"/><circle cy="68" r="25" fill="none" stroke="#ff7cd6" stroke-width="4"/><path d="M0 40v55m-28-27h56" stroke="#ff8ade" stroke-width="3"/><circle cy="68" r="8" fill="#ffa3e8"/></g>
+<!-- tactical athlete silhouette and profile -->
+<path d="M8 358q-8-107 92-151l115-8 95 60 76 101Z" fill="url(#tac)" stroke="#6173ad" stroke-width="6"/>
+<path d="M80 350q6-73 66-104l91 75-1 39Z" fill="#1e294d"/>
+<path d="M90 236q45-61 129-58l47 81-54 45Z" fill="#424d7a" stroke="#a09bc2" stroke-width="5"/>
+<path d="M161 121q18-46 66-38 63 16 60 80l-26 55-57 13-40-29Z" fill="url(#skin)"/>
+<path d="M157 132q-2-76 62-93 50-4 72 42l-28 20-39-29-49 63Z" fill="#1c203a"/>
+<path d="M177 97 197 48l18 41 26-49 8 55 35-24-7 50-31-8-36 10Z" fill="#313449" stroke="#64546a" stroke-width="3"/>
+<path d="M247 143q21-5 36 2l-10 7-21-2Z" fill="#2a172f"/>
+<path d="M259 176l27-5-21 11Z" fill="#8b5165"/>
+<path d="M147 188l72 31 52-20-19 77-77 31-53-49Z" fill="#293755" stroke="#8291bb" stroke-width="5"/>
+<!-- shoulders/hands holding weapon -->
+<path d="M195 270q76-75 179-52l13 38q-79 19-126 63Z" fill="url(#tac)" stroke="#778bb7" stroke-width="5"/>
+<path d="M252 260q47-38 80-33l21 29-55 48Z" fill="url(#skin)"/>
+<path d="M293 280 322 264l30 10-26 35Z" fill="#20253e" stroke="#8a8ca3" stroke-width="4"/>
+<!-- original long tactical Phantom-inspired rifle -->
+<g transform="translate(264 202) rotate(-6)">
+<path d="M-8 21-56 0l-10 13 49 36Z" fill="#252b43" stroke="#8895b5" stroke-width="4"/>
+<rect x="5" y="-20" width="218" height="43" rx="6" fill="url(#gun)" stroke="#9aa2c5" stroke-width="4"/>
+<path d="M30-18h95l24 12-3 18-110 4Z" fill="#7b6eae" opacity=".42"/>
+<path d="M130-15h96v26h-96Z" fill="#20253c" stroke="#697da8" stroke-width="3"/>
+<rect x="206" y="-9" width="121" height="14" rx="5" fill="#1a1e33" stroke="#8395b5" stroke-width="3"/>
+<rect x="310" y="-10" width="68" height="16" rx="5" fill="#343856" stroke="#9b9abf" stroke-width="3"/>
+<path d="M75 25 102 25 113 87 85 94Z" fill="#1b233d" stroke="#889abb" stroke-width="4"/>
+<path d="M78 28q2 37-30 33" fill="none" stroke="#8e9aba" stroke-width="8"/>
+<rect x="65" y="-36" width="80" height="11" rx="3" fill="#353957"/><rect x="91" y="-48" width="23" height="13" rx="2" fill="#1e2947" stroke="#a5afd7" stroke-width="3"/>
+<path d="M26-1h43m62 0h57" stroke="#bd77f5" stroke-width="4"/><path d="M54 12h14" stroke="#e65ab3" stroke-width="5"/>
+<circle cx="386" cy="-2" r="14" fill="#ffa6db" opacity=".65" filter="url(#bloom)"/>
+<path d="m379-1 51-27-20 29 39 18-55-3-16 38-5-45-40-3Z" fill="#ff9bb9" opacity=".9"/>
+</g>
+</svg>
