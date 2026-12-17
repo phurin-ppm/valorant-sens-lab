@@ -54,7 +54,7 @@ test('Weapon visuals map all Aim Training modes to Ghost or Phantom without affe
  const element={style:{display:'none'},className:'',src:'',
   getAttribute(k){return k==='src'?this.src:null},
   setAttribute(k,v){if(k==='src')this.src=v}};
- const s={Math,document:{querySelectorAll(){return []}},page:'Dashboard',
+ const s={Math,settings:{weaponView:1},document:{querySelectorAll(){return []}},page:'Dashboard',
   run:null, uniqueArt:()=>'<svg></svg>',
   $:id=>id==='weapon-view'?element:{innerHTML:'',textContent:''}};
  vm.createContext(s);vm.runInContext(code,s);
