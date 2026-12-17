@@ -717,7 +717,7 @@ function coachFresh(){return {next:0,lastAt:0,seen:0,samples:0,sumSq:0,on:0,
  near:0,biasX:0,biasY:0,jitter:0,jitterTime:0,overshoots:0,corrections:0,
  attempts:0,rawMoves:0,travelX:0,travelY:0,
  current:null,segment:[],lastX:null,lastY:null,deltaX:0,startedFar:false,
- segmentOver:false,segmentCorrections:0,clip:null,clipRank:-1};}
+ segmentOver:false,segmentCorrections:0,crossedDirection:0,clip:null,clipRank:-1};}
 function coachTarget(){
  if(!run||!targets.length||run.mode==='Calibration')return null;
  if(run.mode==='Flick')return targets.find(t=>t.flickRole===run.flickStage)||null;
@@ -763,7 +763,7 @@ function coachSample(dt){
   }
   c.current=target;c.segment=[];c.lastX=null;c.lastY=null;c.deltaX=0;
   c.startedFar=Math.abs(ex)>Math.max(2.5,2*radius);
-  c.segmentOver=false;c.segmentCorrections=0;
+  c.segmentOver=false;c.segmentCorrections=0;c.crossedDirection=0;
  }
  const sx=Number(ex.toFixed(2)),sy=Number(ey.toFixed(2)),sr=Number(radius.toFixed(2));
  c.segment.push({t:Number(r.active.toFixed(3)),x:sx,y:sy,r:sr});
@@ -779,10 +779,15 @@ function coachSample(dt){
  }
  if(c.lastX!==null&&(r.mode==='Flick'||r.mode==='Micro')){
   const dx=ex-c.lastX;
-  if(c.startedFar&&!c.segmentOver&&c.lastX*ex<0&&
-     Math.abs(ex)>Math.max(.4,radius*1.25)&&
-     Math.abs(c.lastX)>Math.max(.4,radius*.7)){
-   c.segmentOver=true;c.overshoots++;
+  // Detect overshoot in two stages: first crossing the desired bearing,
+  // then drifting beyond the target radius. A gradual 25Hz sweep must count
+  // even when it crosses zero between small consecutive samples.
+  if(c.startedFar&&!c.segmentOver){
+   if(c.lastX*ex<0)c.crossedDirection=Math.sign(ex);
+   if(c.crossedDirection&&Math.sign(ex)===c.crossedDirection&&
+       Math.abs(ex)>Math.max(.4,radius*1.25)){
+    c.segmentOver=true;c.overshoots++;
+   }
   }
   if(dist<Math.max(4,3*radius)&&c.deltaX*dx<0&&
      Math.abs(c.deltaX)>.2&&Math.abs(dx)>.2){
