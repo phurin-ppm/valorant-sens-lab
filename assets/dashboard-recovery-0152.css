@@ -1,0 +1,102 @@
+/* VALO // SENS LAB | Dashboard 01.52: surgical recovery from 01.51
+   Source of truth: approved-near-final 01.50 visual proportions.
+   Change ONLY the three feature cards + the hero's bottom seam.
+   Never load dashboard-unified-0151.css with this file.
+   No alterations to Reyna scale, sensitivity panel, history, sidebar,
+   Finder, exercises, crosshair tools, or JavaScript calculations. */
+
+/* Only remove the dividing rule; leave Reyna's 01.50 background-size
+   (auto 100%) and the rest of the hero composition completely unchanged. */
+#page .cin-dashboard .cin-hero {
+ border-bottom:0!important;
+ box-shadow:none!important;
+}
+#page .cin-dashboard .cin-hero::after {
+ height:58px!important;
+ background:linear-gradient(180deg,transparent 0%,rgba(16,7,17,.25) 50%,#100711 100%)!important;
+ pointer-events:none!important;
+}
+
+/* Retain a nearly full-width row. Do NOT constrain to 1288px or center the
+   Progress bar with the cards as 01.51 did: both created empty gutters. */
+@media(min-width:1100px) {
+ #page .cin-dashboard .cin-feature-grid {
+  box-sizing:border-box!important;
+  width:calc(100% - 16px)!important;
+  max-width:1348px!important;
+  margin:11px auto 0!important;
+  padding:3px 3px 5px!important;
+  gap:22px!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ }
+ /* ONE source image per card. No duplicated background photo on the anchor.
+    The image is kept at its intrinsic 436:220 ratio, never cover-cropped. */
+ #page .cin-dashboard .cin-feature {
+  background:#120710!important;
+  background-image:none!important;
+  height:auto!important;
+  min-height:0!important;
+ }
+ #page .cin-dashboard .cin-feature-art {
+  aspect-ratio:436 / 220!important;
+  width:100%!important;
+  height:auto!important;
+  background:#120710!important;
+ }
+ #page .cin-dashboard .cin-feature-art img {
+  object-fit:contain!important;
+  width:100%!important;
+  height:100%!important;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 86%,rgba(0,0,0,.9) 90%,rgba(0,0,0,.55) 96%,transparent 100%)!important;
+  mask-image:linear-gradient(180deg,#000 0%,#000 86%,rgba(0,0,0,.9) 90%,rgba(0,0,0,.55) 96%,transparent 100%)!important;
+ }
+ #page .cin-dashboard .cin-feature-art::after {
+  height:20%!important;
+  background:linear-gradient(180deg,transparent 0%,rgba(18,7,16,.18) 62%,#120710 100%)!important;
+ }
+ /* Text stays largely BELOW the artwork. Only 7px of the title can
+    enter its fading tail; descriptive copy never covers the subject. */
+ #page .cin-dashboard .cin-feature-content {
+  box-sizing:border-box!important;
+  height:auto!important;
+  min-height:103px!important;
+  margin-top:-17px!important;
+  padding:10px 15px 12px!important;
+  gap:6px!important;
+  background:linear-gradient(180deg,rgba(18,7,16,.22) 0%,rgba(18,7,16,.88) 32%,#120710 82%)!important;
+ }
+ #page .cin-dashboard .cin-feature-content h2 {
+  font-size:clamp(23px,1.64vw,27px)!important;
+  line-height:1.2!important;
+ }
+ #page .cin-dashboard .cin-feature-content p {
+  font-size:14.5px!important;
+  line-height:1.5!important;
+ }
+}
+/* Shorter laptops: allow Thai descriptions to wrap and raise card height
+   naturally instead of cropping content to hit an arbitrary pixel target. */
+@media(min-width:1100px) and (max-width:1499px) {
+ #page .cin-dashboard .cin-feature-grid {gap:18px!important}
+ #page .cin-dashboard .cin-feature-content {
+  min-height:108px!important;
+  padding:9px 13px 11px!important;
+ }
+ #page .cin-dashboard .cin-feature-content h2 {
+  font-size:clamp(21px,1.65vw,25px)!important;
+ }
+ #page .cin-dashboard .cin-feature-content p {
+  font-size:14px!important;line-height:1.48!important;
+ }
+}
+@media(min-width:1100px) and (max-width:1240px) {
+ #page .cin-dashboard .cin-feature-grid {gap:14px!important}
+ #page .cin-dashboard .cin-feature-content {
+  min-height:129px!important;
+  padding:9px 11px 12px!important;
+ }
+ #page .cin-dashboard .cin-feature-content h2 {font-size:20px!important}
+ #page .cin-dashboard .cin-feature-content p {font-size:13.5px!important}
+}
+/* The 01.50 mobile/tablet component layouts and touch-target sizes are
+   intentionally untouched, except for the removed hero divider above. */
