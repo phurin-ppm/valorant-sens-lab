@@ -8,7 +8,7 @@ An experimental browser-based VALORANT sensitivity finder and aim training proto
 
 Open `index.html` in a modern desktop browser (Chrome or Edge recommended). The game uses Pointer Lock; click to activate the training arena. Settings are stored locally in your browser.
 
-## Build status — 01.16
+## Build status — 01.17
 
 - Finder modes: Quick, Beginner, Advanced, Sens Duel.
 - All finder modes cover Flick, Micro Adjustment, Tracking, and Target Switching.
@@ -21,7 +21,7 @@ Open `index.html` in a modern desktop browser (Chrome or Edge recommended). The 
 - An original tactical practice range illustration on the Dashboard instead of repeating the sensitivity mouse card.
 - Quality-gated candidate comparisons, matched by skill/repetition, with provisional results and explicit inconclusive outcomes.
 - Automatic restart of interrupted rounds and rejection of unstable frame samples for sensitivity selection.
-- Distraction-free **Minimal Dark** training background by default; change to Standard or Immersive in Settings.
+- FOV-safe target spawning and bounded tactical training lane. Settings → Training Background → Auto uses Competitive for Sens Finder and Range for Aim Training (manual options available).
 
 **Limitations:** True in-game VALORANT mouse-feel equivalence and recommendation accuracy are not validated. Adaptive fine search and independent final validation are still planned. Browser testing on the user's PC is outstanding.
 
@@ -30,7 +30,7 @@ Open `index.html` in a modern desktop browser (Chrome or Edge recommended). The 
 From the repository root with Node.js installed:
 
 ```bash
-node --test tests/core.test.js
+node --test tests/*.test.js
 ```
 
 These tests check code parsing and Sens-selection rules using synthetic data; they do not verify real browser input latency, Valorant mouse parity, or statistically valid human testing.
