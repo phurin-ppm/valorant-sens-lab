@@ -30,7 +30,7 @@ test('Aim Coach records real angular mouse-to-target path with bounded, local sa
  const s=setup(),target={x:2.2,y:0,z:14,r:.28,flickRole:'side'};
  s.targets=[target];
  for(let n=0;n<300;n++){
-  s.yaw=(7+4*Math.sin(n*.1))*Math.PI/180;
+  s.yaw=(n===0?0:7+4*Math.sin(n*.1))*Math.PI/180;
   s.run.active+=.05;s.coachSample(.05);
  }
  const c=s.run.coach;
