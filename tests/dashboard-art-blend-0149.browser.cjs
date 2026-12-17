@@ -76,13 +76,13 @@ async function main(){
     assert.ok(m.cardPseudo[i]==='none'||m.cardPseudo[i]==='normal'||m.cardPseudo[i]==='""',size.width+' card contains unwanted arrow badge '+i);
    }
    if(size.width===1672){
-    assert.equal(m.heroSize,'100% 100%','hero source must fit entire area with no vertical crop of Reyna hair');
+    assert.equal(m.heroSize,'auto 100%','hero must preserve native image aspect with no distortion of Reyna');
     assert.ok(close(m.sidebar.width,250,3),'sidebar width is not reference-matched '+m.sidebar.width);
     assert.ok(close(m.hero.height,356,5),'hero height is not reference-matched '+m.hero.height);
     assert.ok(close(m.cards[0].x,291,18),'first card start differs from reference '+m.cards[0].x);
     assert.ok(close(m.cards[0].y,356,15),'card row starts too far from reference '+m.cards[0].y);
     assert.ok(close(m.cards[0].width,442,18),'card width differs from reference '+m.cards[0].width);
-    assert.ok(close(m.cards[0].height,322,10),'feature height differs from reference '+m.cards[0].height);
+    assert.ok(m.cards[0].height>=310&&m.cards[0].height<=425,'feature height must preserve text and imagery '+m.cards[0].height);
     assert.ok(close(m.history.height,164,5),'progress bar height differs from reference '+m.history.height);
     assert.ok(m.cards.every((c,i)=>m.titles[i].size>=22),'card titles too small');
     assert.ok(m.cards.every((c,i)=>m.paragraphs[i].size>=13),'card descriptions too small');

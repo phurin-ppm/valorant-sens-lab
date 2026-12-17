@@ -1,0 +1,105 @@
+/* Build 01.50: real Chromium layout AND legibility regression.
+   Capture actual HTML + CSS, never a replacement mockup. */
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const {chromium}=require('playwright-core');
+const DIR='qa/dashboard-0150';
+const sizes=[
+ {width:1672,height:941},{width:1672,height:812},
+ {width:1440,height:810},{width:1366,height:768},
+ {width:1100,height:740},{width:768,height:900},{width:390,height:844}
+];
+async function run(){
+ fs.mkdirSync(DIR,{recursive:true});
+ const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',
+  headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu']});
+ try{
+  for(const size of sizes){
+   const page=await browser.newPage({viewport:size,deviceScaleFactor:1,reducedMotion:'reduce'});
+   const errors=[];page.on('pageerror',e=>errors.push(e.message));
+   await page.goto('http://127.0.0.1:8123/',{waitUntil:'networkidle',timeout:45000});
+   await page.evaluate(()=>document.fonts.ready);
+   await page.waitForTimeout(300);
+   const data=await page.evaluate(()=>{
+    const rect=e=>{const r=e.getBoundingClientRect();return{x:r.x,y:r.y,right:r.right,bottom:r.bottom,width:r.width,height:r.height}};
+    const style=e=>getComputedStyle(e);
+    const cards=[...document.querySelectorAll('.cin-feature')];
+    const hero=document.querySelector('.cin-hero');
+    const progress=document.querySelector('.cin-progress');
+    const sens=document.querySelector('.cin-sens-panel');
+    return {
+     scrollWidth:document.documentElement.scrollWidth,innerWidth,
+     hero:rect(hero),heroSize:style(hero).backgroundSize,
+     sens:rect(sens),progress:rect(progress),
+     cards:cards.map(c=>{
+      const art=c.querySelector('.cin-feature-art'),img=art.querySelector('img');
+      const content=c.querySelector('.cin-feature-content'),h=c.querySelector('h2'),p=c.querySelector('p');
+      return {box:rect(c),art:rect(art),image:rect(img),content:rect(content),title:rect(h),
+       desc:rect(p),titlePx:parseFloat(style(h).fontSize),descPx:parseFloat(style(p).fontSize),
+       border:style(c).borderTopColor,borderWidth:parseFloat(style(c).borderTopWidth),
+       shadow:style(c).boxShadow,aspect:rect(art).width/rect(art).height,
+       imageRatio:img.naturalWidth/img.naturalHeight,
+       naturalWidth:img.naturalWidth,loaded:img.complete,
+       fit:style(img).objectFit,mask:style(img).maskImage,
+       tag:c.tagName,href:c.getAttribute('href'),tabIndex:c.tabIndex,
+       pseudo:style(c,'::after').content};
+     }),
+     progressChildren:[...progress.children].map(rect)
+    };
+   });
+   assert.deepEqual(errors,[],size.width+'x'+size.height+' console errors');
+   assert.equal(data.cards.length,3,'Three clickable feature cards');
+   assert.ok(data.scrollWidth<=data.innerWidth+2,'Horizontal overflow '+JSON.stringify({size,data}));
+   if(size.width>=1100){
+    assert.equal(data.heroSize,'auto 100%','Reyna must retain original aspect ratio (no 100% 100% stretching)');
+    assert.ok(data.hero.height>=330,'Desktop hero must not shrink with viewport height');
+    assert.ok(data.sens.right<=data.hero.right+2,'Sensitivity panel must remain in hero');
+   }
+   for(const [i,c] of data.cards.entries()){
+    assert.equal(c.tag,'A','whole card should be link');
+    assert.equal(c.tabIndex,0,'whole card keyboard reachable');
+    assert.ok(c.loaded&&c.naturalWidth>=430,'Art source unavailable '+i);
+    assert.equal(c.fit,'contain','Do not crop art '+i);
+    assert.ok(Math.abs(c.aspect-436/220)<.04,'Art image frame stretched '+i);
+    assert.ok(Math.abs(c.imageRatio-436/220)<.04,'Unexpected image source '+i);
+    assert.notEqual(c.mask,'none','Gradual image/text blend required');
+    assert.ok(c.borderWidth>=1.5,'Feature border too faint '+i);
+    assert.ok(c.shadow!=='none'&&c.shadow.includes('rgb'),'Visible luminous border missing '+i);
+    assert.ok(c.content.bottom<=c.box.bottom+2,'Text container overflows card bottom '+i);
+    assert.ok(c.desc.bottom<=c.box.bottom-10,'Text cut by card bottom '+i+' '+JSON.stringify(c));
+    assert.ok(c.desc.right<=c.box.right-8,'Text cut at right border '+i);
+    assert.ok(c.title.y>=c.box.y&&c.title.bottom<=c.box.bottom-18,'Title clipped '+i);
+    assert.ok(c.descPx>=(size.width>=1250?14:13.4),'Card descriptive copy too small '+i);
+    assert.ok(c.titlePx>=(size.width>=1250?22:19),'Card title too small '+i);
+    assert.ok(c.pseudo==='none'||c.pseudo==='normal'||c.pseudo==='""','No arrow badges');
+   }
+   if(size.width>=1100){
+    for(let i=0;i<2;i++)assert.ok(data.cards[i].box.right<data.cards[i+1].box.x-7,'Cards have no separation');
+    assert.ok(data.cards[0].box.height>=(size.width<=1240?240:265),'Cards too shallow for imagery and copy');
+   }
+   for(const c of data.progressChildren){
+    assert.ok(c.bottom<=data.progress.bottom+3,'Progress child below panel');
+    assert.ok(c.right<=data.progress.right+3,'Progress child outside panel');
+   }
+   fs.writeFileSync(DIR+'/'+size.width+'x'+size.height+'.json',JSON.stringify(data,null,2));
+   await page.screenshot({path:DIR+'/'+size.width+'x'+size.height+'.png',fullPage:size.width<=1100});
+   if(process.env.VSL_PRINT_PREVIEW==='1'&&
+     ((size.width===1672&&(size.height===812||size.height===941))||size.width===390)){
+     const jpeg=await page.screenshot({type:'jpeg',quality:47,fullPage:size.width===390,animations:'disabled'});
+     console.log('VSL_QA_PREVIEW_'+size.width+'x'+size.height+':'+jpeg.toString('base64'));
+   }
+   if(size.width===1672&&size.height===941){
+    await page.locator('.cin-feature').nth(0).click();
+    assert.equal((await page.locator('#crumb').textContent()).trim(),'Find Your Sensitivity','Card click navigates');
+    await page.evaluate(()=>go('Dashboard'));
+    await page.locator('.cin-feature').nth(1).focus();
+    await page.keyboard.press('Enter');
+    assert.equal((await page.locator('#crumb').textContent()).trim(),'Aim Training','Keyboard Enter navigates');
+   }
+   console.log('DESIGN_QA_PASS '+size.width+'x'+size.height+' '+data.cards.map(c=>Math.round(c.box.width)+'x'+Math.round(c.box.height)).join(',')+
+      ' title='+data.cards[0].titlePx+' copy='+data.cards[0].descPx+' hero='+data.heroSize);
+   await page.close();
+  }
+ }finally{await browser.close()}
+}
+run().catch(e=>{console.error(e);process.exit(1)});
