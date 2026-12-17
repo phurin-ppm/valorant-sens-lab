@@ -84,7 +84,7 @@ test('Switching input only uses the hold mechanic while other drills retain clic
  assert.match(js,/if\(isHoldSwitching\(\)\)\{if\(run\.locked&&run\.phase==='playing'\)run\.holding=true;return\}/);
  assert.match(js,/document\.addEventListener\('mouseup'/);
  assert.match(js,/run\.holding=false/);
- assert.match(js,/if\(run\.mode==='Switching'\)t\.hp=1/);
+ assert.match(js,/if\(run\.mode==='Switching'\|\|run\.mode==='MovingSwitch'\)t\.hp=1/);
  assert.ok(js.includes("run.mode==='Gridshot'?'SCORE '+run.score"),'Gridshot scoring is unchanged');
  assert.match(js,/run\.mode==='Flick'/);
  assert.match(js,/run\.mode==='Tracking'/);
