@@ -20,3 +20,18 @@ jobs:
           node-version: '22'
       - name: Run dependency-free core checks
         run: node --test tests/*.test.js
+      - name: Validate original weapon SVG artwork
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          ns = '{http://www.w3.org/2000/svg}'
+          for file in ('assets/ghost-first-person.svg', 'assets/phantom-first-person.svg'):
+              data = Path(file).read_text(encoding='utf-8')
+              root = ET.fromstring(data)
+              assert root.tag == ns + 'svg', f'{file}: SVG root expected'
+              assert root.attrib.get('viewBox', '').startswith('0 0 '), f'{file}: invalid viewBox'
+              assert len(list(root.iter(ns + 'path'))) >= 18, f'{file}: artwork may be truncated'
+              assert not any(el.tag in (ns + 'image', ns + 'script') for el in root.iter())
+              print(f'{file}: OK ({len(list(root.iter(ns + "path")))} vector paths)')
+          PY
