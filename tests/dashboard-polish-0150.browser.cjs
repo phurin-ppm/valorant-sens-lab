@@ -130,6 +130,37 @@ async function run(){
     assert.ok(c.bottom<=data.progress.bottom+3,'Progress child below panel');
     assert.ok(c.right<=data.progress.right+3,'Progress child outside panel');
    }
+   if(size.width===1672&&size.height===941){
+    /* Image-level negative QA: a CSS gradient can exist while still
+       painting the near-black slab that was repeatedly reported.
+       Sample the actual screenshot below the artwork with live Thai text
+       masked out, and reject the old ~25-red-value black footer. */
+    const screenshot=await page.screenshot({type:'png',animations:'disabled'});
+    const medians=await page.evaluate(async ({base64,cards})=>{
+      const img=new Image();
+      img.src='data:image/png;base64,'+base64;
+      await img.decode();
+      const cvs=document.createElement('canvas');
+      cvs.width=img.naturalWidth;cvs.height=img.naturalHeight;
+      const ctx=cvs.getContext('2d',{willReadFrequently:true});
+      ctx.drawImage(img,0,0);
+      return cards.map(c=>{
+        const x=Math.round(c.box.x+20),width=Math.max(1,Math.round(c.box.width-40));
+        const y=Math.round(c.box.bottom-32),height=17;
+        const rgba=ctx.getImageData(x,y,width,height).data;
+        const red=[];
+        for(let i=0;i<rgba.length;i+=4){
+          const r=rgba[i],g=rgba[i+1],b=rgba[i+2];
+          if(Math.max(r,g,b)<115)red.push(r);
+        }
+        red.sort((a,b)=>a-b);
+        return red[Math.floor(red.length/2)]??0;
+      });
+    },{base64:screenshot.toString('base64'),cards:data.cards});
+    assert.ok(medians.every(red=>red>=36),
+      'The art-to-text area is still a nearly-black rectangular slab: '+JSON.stringify(medians));
+    console.log('DASHBOARD_CARD_AMBIENT_PAINT_PASS '+medians.join(','));
+   }
    fs.writeFileSync(DIR+'/'+size.width+'x'+size.height+'.json',JSON.stringify(data,null,2));
    await page.screenshot({path:DIR+'/'+size.width+'x'+size.height+'.png',fullPage:size.width<=1100});
    if(process.env.VSL_PRINT_PREVIEW==='1'&&
