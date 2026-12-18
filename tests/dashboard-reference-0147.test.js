@@ -9,7 +9,7 @@ test('Approved red dashboard visual correction is layered last, no Finder or are
  assert.ok(html.indexOf('dashboard-final-0148.css')>html.indexOf('dashboard-reference-0147.css'));
  assert.match(html,/dashboard-final-0148\.css\?v=01\.48/);
  assert.match(html,/assets\/cinematic-v2\.js\?v=01\.48/);
- assert.match(html,/brand-build">01\.56<\/span>/);
+ assert.match(html,/brand-build">01\.55<\/span>/);
  assert.match(css,/#page \.cin-dashboard \.cin-hero/);
  assert.doesNotMatch(css,/#arena|#cv|\.finder-layout|\.training-drills/);
 });

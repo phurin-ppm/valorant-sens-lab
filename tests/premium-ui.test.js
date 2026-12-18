@@ -173,7 +173,7 @@ test('Weapon overlay can be turned off without disabling scoring or other Aim mo
  assert.match(js,/function weaponKick\(\)/);
 });
 test('Build 01.43 retains the cinematic layer without breaking original game art',()=>{
- assert.match(html,/brand-build">01\.56</);
+ assert.match(html,/brand-build">01\.55</);
  assert.match(html,/assets\/premium-ui\.css\?v=01\.36/);
  assert.match(js,/assets\/ghost-first-person\.svg\?v=01\.36/);
  assert.match(js,/assets\/phantom-first-person\.svg\?v=01\.36/);
