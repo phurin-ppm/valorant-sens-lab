@@ -6,13 +6,13 @@ const css=fs.readFileSync('assets/dashboard-recovery-0152.css','utf8');
 const history=fs.readFileSync('docs/visual-qa-lessons.md','utf8');
 const spec=fs.readFileSync('spec.md','utf8');
 
-test('01.55 activates ONLY surgical fix after good 01.50 baseline',()=>{
+test('01.57 activates ONLY surgical fix after good 01.50 baseline',()=>{
  const anchor='assets/dashboard-polish-0150.css?v=01.50';
- const updated='assets/dashboard-recovery-0152.css?v=01.55';
+ const updated='assets/dashboard-recovery-0152.css?v=01.57';
  assert.ok(html.includes(anchor)&&html.includes(updated));
  assert.ok(html.indexOf(updated)>html.indexOf(anchor));
  assert.ok(!html.includes('assets/dashboard-unified-0151.css?v=01.51'),'Rejected visual layer MUST be detached');
- assert.match(html,/brand-build">01\.55<\/span>/);
+ assert.match(html,/brand-build">01\.57<\/span>/);
 });
 
 test('No duplicate cover photo beneath menu text; one original image per card',()=>{
@@ -51,15 +51,24 @@ test('Sidebar bottom photograph fades in once, without a hard horizontal border'
  assert.doesNotMatch(css,/url\(["']sidebar-ruins-red\.webp/);
 });
 
-test('01.55 removes all separate art veil and copy panel layers',()=>{
+test('01.57 removes all separate art veil and copy panel layers',()=>{
  assert.match(css,/Build 01\.55/);
  assert.match(css,/\.cin-feature-art::after\{[\s\S]*?content:none!important/);
  assert.match(css,/\.cin-feature-content\{[\s\S]*?background:transparent!important/);
  assert.match(css,/\.cin-feature:nth-child\(3\) \.cin-feature-art img\{[\s\S]*?mask-image:linear-gradient\(to right/);
  assert.doesNotMatch(css,/url\(["']card-(?:sens|aim|crosshair)-ref-0148\.webp/);
 });
-test('01.55 removes only the Dashboard Settings separator, not the nav buttons',()=>{
+test('01.57 removes only the Dashboard Settings separator, not the nav buttons',()=>{
  assert.match(css,/#site-header nav button:has\(\[data-cin-separator\]\)::before/);
  assert.match(css,/content:none!important/);
  assert.doesNotMatch(css,/#site-header nav\s*\{/);
+});
+
+test('01.57 only feathers source-art left edges of cards two and three',()=>{
+ assert.match(css,/Build 01\.57: optical inner-rim repair/);
+ assert.match(css,/\.cin-feature:nth-child\(2\) \.cin-feature-art,/);
+ assert.match(css,/\.cin-feature:nth-child\(3\) \.cin-feature-art\{/);
+ assert.match(css,/transparent 0px,rgba\(0,0,0,.25\) 3px/);
+ assert.doesNotMatch(css,/clip-path:inset/);
+ assert.doesNotMatch(css,/url\(["']card-(?:sens|aim|crosshair)-ref-0148\.webp/);
 });

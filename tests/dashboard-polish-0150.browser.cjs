@@ -49,6 +49,7 @@ async function run(){
        imageRatio:img.naturalWidth/img.naturalHeight,
        naturalWidth:img.naturalWidth,loaded:img.complete,
        fit:style(img).objectFit,mask:style(img).maskImage,
+       artMask:style(art).maskImage,
        cardImage:style(c).backgroundImage,
        artVeil:getComputedStyle(art,'::after').content,
        copyBackground:style(content).backgroundImage,
@@ -85,6 +86,10 @@ async function run(){
      assert.ok(data.progress.width>=1350,'Do not shrink full-width Progress & History like 01.51');
      assert.ok(data.cards[0].title.y>=data.cards[0].art.bottom-36,'Title too high over important photo');
     }
+   }
+   if(size.width>=1100){
+    assert.equal(data.cards[0].artMask,'none','Reference first-card artwork must remain unchanged');
+    for(let i=1;i<3;i++)assert.ok(data.cards[i].artMask.includes('linear-gradient'),'Only inner-rim photo side should feather '+i);
    }
    for(const [i,c] of data.cards.entries()){
     assert.equal(c.tag,'A','whole card should be link');

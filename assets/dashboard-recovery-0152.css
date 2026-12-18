@@ -249,3 +249,24 @@ body:has(#page .cin-dashboard) #site-header nav button:has([data-cin-separator])
   background:transparent!important;background-image:none!important;
  }
 }
+
+
+/* Build 01.57: optical inner-rim repair, CARDS 2 AND 3 ONLY.
+   Their painted source-art side edge can appear as a second vertical frame
+   next to the approved external neon border. Feather only the existing
+   art wrapper's first 14px into the original 01.55 parent color. Do not
+   clip a hard 8-12px stripe, move/stretch the photo, change card borders,
+   or add an extra image. Parent and child masks compose naturally, so the
+   existing image-to-text vertical fade stays intact. At zoom/tablet the
+   editorial Crosshair split has distinct rules and must remain untouched. */
+@media (min-width:1100px){
+ #page .cin-dashboard .cin-feature:nth-child(2) .cin-feature-art,
+ #page .cin-dashboard .cin-feature:nth-child(3) .cin-feature-art{
+  -webkit-mask-image:linear-gradient(to right,
+   transparent 0px,rgba(0,0,0,.25) 3px,
+   rgba(0,0,0,.65) 8px,#000 15px,#000 100%)!important;
+  mask-image:linear-gradient(to right,
+   transparent 0px,rgba(0,0,0,.25) 3px,
+   rgba(0,0,0,.65) 8px,#000 15px,#000 100%)!important;
+ }
+}
