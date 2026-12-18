@@ -32,6 +32,7 @@ async function run(){
      hero:rect(hero),heroSize:style(hero).backgroundSize,
      sidebarPhotoMask:getComputedStyle(document.querySelector('#site-header'),'::before').maskImage,
      sidebarPhotoBorder:getComputedStyle(document.querySelector('#site-header'),'::before').borderTopWidth,
+     settingsSeparator:getComputedStyle(document.querySelector('#site-header nav button:has([data-cin-separator])'),'::before').content,
      heroArtworkSize:style(hero).backgroundSize,
      heroFadeHeight:parseFloat(getComputedStyle(hero,'::after').height),
      heroBottomBorder:parseFloat(style(hero).borderBottomWidth),
@@ -49,6 +50,9 @@ async function run(){
        naturalWidth:img.naturalWidth,loaded:img.complete,
        fit:style(img).objectFit,mask:style(img).maskImage,
        cardImage:style(c).backgroundImage,
+       artVeil:getComputedStyle(art,'::after').content,
+       copyBackground:style(content).backgroundImage,
+       imageCount:art.querySelectorAll('img').length,
        tag:c.tagName,href:c.getAttribute('href'),tabIndex:c.tabIndex,
        pseudo:style(c,'::after').content};
      }),
@@ -57,6 +61,7 @@ async function run(){
    });
    assert.deepEqual(errors,[],size.width+'x'+size.height+' console errors');
    assert.equal(data.cards.length,3,'Three clickable feature cards');
+   assert.ok(['none','normal'].includes(data.settingsSeparator),'Settings separator line is still visible');
    assert.equal(data.heroBottomBorder,0,'No hard hero/card border');
    if(size.width>=801){
     assert.notEqual(data.sidebarPhotoMask,'none','Sidebar must fade its one original photo into the upper menu background');
@@ -86,6 +91,9 @@ async function run(){
     assert.equal(c.tabIndex,0,'whole card keyboard reachable');
     assert.ok(c.loaded&&c.naturalWidth>=430,'Art source unavailable '+i);
     assert.equal(c.fit,'contain','Do not crop art '+i);
+    assert.equal(c.imageCount,1,'Photo duplicated inside card '+i);
+    assert.equal(c.copyBackground,'none','Independent dark text strip remains in card '+i);
+    assert.ok(['none','normal'].includes(c.artVeil),'Extra dark photo veil remains in card '+i);
     if(size.width>=631)assert.ok(!c.cardImage.includes('url('),'No duplicate photograph as card background '+i);
     assert.ok(Math.abs(c.aspect-436/220)<.04,'Art image frame stretched '+i);
     assert.ok(Math.abs(c.imageRatio-436/220)<.04,'Unexpected image source '+i);

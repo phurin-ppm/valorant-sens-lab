@@ -6,13 +6,13 @@ const css=fs.readFileSync('assets/dashboard-recovery-0152.css','utf8');
 const history=fs.readFileSync('docs/visual-qa-lessons.md','utf8');
 const spec=fs.readFileSync('spec.md','utf8');
 
-test('01.54 activates ONLY surgical fix after good 01.50 baseline',()=>{
+test('01.55 activates ONLY surgical fix after good 01.50 baseline',()=>{
  const anchor='assets/dashboard-polish-0150.css?v=01.50';
- const updated='assets/dashboard-recovery-0152.css?v=01.54';
+ const updated='assets/dashboard-recovery-0152.css?v=01.55';
  assert.ok(html.includes(anchor)&&html.includes(updated));
  assert.ok(html.indexOf(updated)>html.indexOf(anchor));
  assert.ok(!html.includes('assets/dashboard-unified-0151.css?v=01.51'),'Rejected visual layer MUST be detached');
- assert.match(html,/brand-build">01\.54<\/span>/);
+ assert.match(html,/brand-build">01\.55<\/span>/);
 });
 
 test('No duplicate cover photo beneath menu text; one original image per card',()=>{
@@ -33,7 +33,7 @@ test('Local card/hero refinements and the sidebar photo mask only; no page/game 
  assert.match(css,/height:58px!important/);
  assert.doesNotMatch(css,/#page \.cin-dashboard \.cin-progress[\s{]/);
  assert.doesNotMatch(css,/#page \.cin-dashboard \.cin-sens-panel[\s{]/);
- assert.doesNotMatch(css,/#site-header(?:\s*\{|\s+nav\b)|#arena|#cv\b|\.finder-layout|\.training-drills/);
+ assert.doesNotMatch(css,/#site-header(?:\s*\{|\s+nav\s*\{)|#arena|#cv\b|\.finder-layout|\.training-drills/);
  assert.doesNotMatch(css,/background-size:100%\s+100%/);
 });
 
@@ -49,4 +49,17 @@ test('Sidebar bottom photograph fades in once, without a hard horizontal border'
  assert.match(css,/border-top:0!important/);
  assert.match(css,/mask-image:linear-gradient\(to bottom/);
  assert.doesNotMatch(css,/url\(["']sidebar-ruins-red\.webp/);
+});
+
+test('01.55 removes all separate art veil and copy panel layers',()=>{
+ assert.match(css,/Build 01\.55/);
+ assert.match(css,/\.cin-feature-art::after\{[\s\S]*?content:none!important/);
+ assert.match(css,/\.cin-feature-content\{[\s\S]*?background:transparent!important/);
+ assert.match(css,/\.cin-feature:nth-child\(3\) \.cin-feature-art img\{[\s\S]*?mask-image:linear-gradient\(to right/);
+ assert.doesNotMatch(css,/url\(["']card-(?:sens|aim|crosshair)-ref-0148\.webp/);
+});
+test('01.55 removes only the Dashboard Settings separator, not the nav buttons',()=>{
+ assert.match(css,/#site-header nav button:has\(\[data-cin-separator\]\)::before/);
+ assert.match(css,/content:none!important/);
+ assert.doesNotMatch(css,/#site-header nav\s*\{/);
 });
