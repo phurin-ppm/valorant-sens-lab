@@ -249,3 +249,44 @@ body:has(#page .cin-dashboard) #site-header nav button:has([data-cin-separator])
   background:transparent!important;background-image:none!important;
  }
 }
+
+
+/* Build 01.56 — fix the remaining *black footer slab*, not the layout.
+   Root cause: photo ends at its native aspect-ratio height, but the common
+   card underlay was still almost black (#190815), creating an apparent
+   straight-edge color drop even though copy background was transparent.
+   ONE atmospheric card surface continues the source image hues into text.
+   ONE native-ratio <img> dissolves completely BEFORE its bottom edge:
+   no duplicated photo, separate black overlay, reflow, or second blur image. */
+#page .cin-dashboard .cin-feature{
+ background-color:#301427!important;
+ background-image:
+   radial-gradient(ellipse 105% 82% at 50% 73%,
+     rgba(106,38,70,.22) 0%,rgba(106,38,70,.07) 53%,transparent 100%),
+   linear-gradient(180deg,#1d0b1b 0%,#2c1125 56%,#301427 100%)!important;
+}
+#page .cin-dashboard .cin-feature-art img{
+ -webkit-mask-image:linear-gradient(to bottom,
+   #000 0%,#000 55%,rgba(0,0,0,.91) 63%,
+   rgba(0,0,0,.68) 72%,rgba(0,0,0,.38) 80%,
+   rgba(0,0,0,.13) 88%,rgba(0,0,0,.025) 94%,
+   transparent 98%,transparent 100%)!important;
+ mask-image:linear-gradient(to bottom,
+   #000 0%,#000 55%,rgba(0,0,0,.91) 63%,
+   rgba(0,0,0,.68) 72%,rgba(0,0,0,.38) 80%,
+   rgba(0,0,0,.13) 88%,rgba(0,0,0,.025) 94%,
+   transparent 98%,transparent 100%)!important;
+}
+/* Preserve the 01.54/01.55 right-edge crosshair fade when Chrome zoom
+   triggers the two-column feature at 631..1099px: only the horizontal
+   image mask is overridden there, not position, sizing or text. */
+@media(min-width:631px) and (max-width:1099px){
+ #page .cin-dashboard .cin-feature:nth-child(3) .cin-feature-art img{
+  -webkit-mask-image:linear-gradient(to right,
+   #000 0%,#000 54%,rgba(0,0,0,.95) 64%,
+   rgba(0,0,0,.60) 77%,rgba(0,0,0,.22) 91%,transparent 100%)!important;
+  mask-image:linear-gradient(to right,
+   #000 0%,#000 54%,rgba(0,0,0,.95) 64%,
+   rgba(0,0,0,.60) 77%,rgba(0,0,0,.22) 91%,transparent 100%)!important;
+ }
+}

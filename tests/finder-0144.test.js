@@ -8,7 +8,7 @@ test('Finder 01.44 style loads after approved Dashboard visuals',()=>{
  assert.match(html,/assets\/dashboard-0143\.css\?v=01\.43/);
  assert.match(html,/assets\/finder-0144\.css\?v=01\.44/);
  assert.ok(html.indexOf('finder-0144.css')>html.indexOf('dashboard-0143.css'));
- assert.match(html,/brand-build">01\.55<\/span>/);
+ assert.match(html,/brand-build">01\.56<\/span>/);
 });
 test('Finder styling remains scoped, preserving Dashboard and gameplay',()=>{
  assert.match(css,/#page:has\(>\.finder-layout\)/);

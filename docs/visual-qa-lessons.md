@@ -32,6 +32,10 @@ The user supplied a close-up of a hard **horizontal** boundary on the left Sideb
 
 The visible line above Settings is a real navigation pseudo-element rule, independent of Sidebar photo. The card horizontal bands are created by independently tinted image mask, art ::after veil and copy-panel background. Remove the explicit nav separator only on Dashboard, remove extra art veil and opaque copy color, and use ONE existing photo with a gradual mask against ONE common card field. The tablet Crosshair horizontal fade stays a single photo with transparent copy. Verify actual rendered screenshots; keep the approved geometry. See design-acceptance-0155.md for future menu release rules.
 
+## Build 01.56 — last black card-footer band remained after transparent copy fix
+
+Evidence: user screenshot of 01.55 showed the same straight dark line under all three photo illustrations. Rendered geometry confirmed the original 436×220 image ended at y≈592 while the title/copy continued to y≈653; the parent card gradient finished nearly black. Removing `.cin-feature-content` background alone did not change this parent color, so the image still faded into a black-looking rectangle. Fix solely the parent card underlay to a continuous dark-crimson atmospheric field and gently fade the single original photo fully transparent before its own bottom edge. No extra image, no hard separate content panel, no geometry change. A real screenshot pixel-sampling negative test now checks the footer is not effectively black even when CSS computed tests pass. Compare the full-size screenshot against the user's 01.55 circled example before release.
+
 ## Non-negotiable change workflow (all modules)
 
 1. **Translate the requested delta** into a short written edit scope: (a) elements allowed to change; (b) elements explicitly frozen; (c) target visual behavior; (d) real-browser viewport sizes. No unsolicited redesign, re-layout, image replacement or altered metrics.
