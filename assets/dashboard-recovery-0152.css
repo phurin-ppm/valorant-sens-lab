@@ -207,3 +207,45 @@
     rgba(0,0,0,.38) 16%,rgba(0,0,0,.74) 30%,#000 45%)!important;
  }
 }
+
+/* Build 01.55: ONE original image per card, ONE shared color field.
+   Prevent opaque image-to-text slabs by removing two independent veil layers.
+   Do not change layout, fonts, border geometry, image source or native ratio. */
+body:has(#page .cin-dashboard) #site-header nav button:has([data-cin-separator]){
+ margin-top:0!important;
+}
+body:has(#page .cin-dashboard) #site-header nav button:has([data-cin-separator])::before{
+ content:none!important;display:none!important;background:none!important;
+}
+#page .cin-dashboard .cin-feature{
+ background:linear-gradient(180deg,#180815 0%,#220a1c 57%,#190815 100%)!important;
+ background-image:linear-gradient(180deg,#180815 0%,#220a1c 57%,#190815 100%)!important;
+}
+#page .cin-dashboard .cin-feature-art{background:transparent!important;}
+#page .cin-dashboard .cin-feature-art::after{
+ content:none!important;display:none!important;height:0!important;background:none!important;
+}
+#page .cin-dashboard .cin-feature-art img{
+ -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 57%,
+   rgba(0,0,0,.94) 68%,rgba(0,0,0,.67) 79%,rgba(0,0,0,.27) 91%,transparent 100%)!important;
+ mask-image:linear-gradient(to bottom,#000 0%,#000 57%,
+   rgba(0,0,0,.94) 68%,rgba(0,0,0,.67) 79%,rgba(0,0,0,.27) 91%,transparent 100%)!important;
+}
+#page .cin-dashboard .cin-feature-content{
+ background:transparent!important;background-image:none!important;
+}
+#page .cin-dashboard .cin-feature-content h2,
+#page .cin-dashboard .cin-feature-content p{
+ text-shadow:0 2px 4px rgba(5,2,8,.97),0 0 10px rgba(5,2,8,.72)!important;
+}
+@media(min-width:631px) and (max-width:1099px){
+ #page .cin-dashboard .cin-feature:nth-child(3) .cin-feature-art img{
+  -webkit-mask-image:linear-gradient(to right,#000 0%,#000 54%,
+    rgba(0,0,0,.95) 64%,rgba(0,0,0,.60) 77%,rgba(0,0,0,.22) 91%,transparent 100%)!important;
+  mask-image:linear-gradient(to right,#000 0%,#000 54%,
+    rgba(0,0,0,.95) 64%,rgba(0,0,0,.60) 77%,rgba(0,0,0,.22) 91%,transparent 100%)!important;
+ }
+ #page .cin-dashboard .cin-feature:nth-child(3) .cin-feature-content{
+  background:transparent!important;background-image:none!important;
+ }
+}

@@ -28,6 +28,10 @@ User screenshot at high Chrome zoom revealed a previously untested **vertical ha
 
 The user supplied a close-up of a hard **horizontal** boundary on the left Sidebar between the menu's dark upper panel and the fortress picture below. The source is the existing `#site-header::before` which starts at 50% height and inherits `border-top` from `dashboard-red-0145.css`; the early `#15080f` full-opacity backdrop makes that start visible. **Do not create a second sidebar photo or rebuild the nav.** Keep the same photo in the same pseudo-element, remove only the top border and apply a progressive opacity mask from transparent at the image layer top to opaque by 45% of that layer's height. QA checks computed mask and border on >=801px sidebars. Also the 960px tablet Crosshair photo should extend 36px into the translucent text blend (preserve native art ratio) instead of ending at the grid boundary.
 
+## Build 01.55 — root cause of remaining seams
+
+The visible line above Settings is a real navigation pseudo-element rule, independent of Sidebar photo. The card horizontal bands are created by independently tinted image mask, art ::after veil and copy-panel background. Remove the explicit nav separator only on Dashboard, remove extra art veil and opaque copy color, and use ONE existing photo with a gradual mask against ONE common card field. The tablet Crosshair horizontal fade stays a single photo with transparent copy. Verify actual rendered screenshots; keep the approved geometry. See design-acceptance-0155.md for future menu release rules.
+
 ## Non-negotiable change workflow (all modules)
 
 1. **Translate the requested delta** into a short written edit scope: (a) elements allowed to change; (b) elements explicitly frozen; (c) target visual behavior; (d) real-browser viewport sizes. No unsolicited redesign, re-layout, image replacement or altered metrics.

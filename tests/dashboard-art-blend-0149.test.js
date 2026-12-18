@@ -6,7 +6,7 @@ const js=fs.readFileSync('assets/cinematic-v2.js','utf8');
 const css=fs.readFileSync('assets/dashboard-art-blend-0149.css','utf8');
 test('01.49 correction loads last and does not modify Sens test engine',()=>{
  assert.ok(html.indexOf('dashboard-art-blend-0149.css?v=01.49')>html.indexOf('dashboard-final-0148.css?v=01.48'));
- assert.match(html,/brand-build">01\.54<\/span>/);
+ assert.match(html,/brand-build">01\.55<\/span>/);
  assert.doesNotMatch(css,/#arena|\.finder-layout|#cv\b|\.training-drills/);
  assert.match(js,/historyGraph\(history\)/);
  assert.match(js,/sens\.toFixed\(3\)/);
