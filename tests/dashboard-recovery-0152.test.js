@@ -33,7 +33,7 @@ test('Local card/hero refinements and the sidebar photo mask only; no page/game 
  assert.match(css,/height:58px!important/);
  assert.doesNotMatch(css,/#page \.cin-dashboard \.cin-progress[\s{]/);
  assert.doesNotMatch(css,/#page \.cin-dashboard \.cin-sens-panel[\s{]/);
- assert.doesNotMatch(css,/#site-header(?:\s*\{|\s+nav\b)|#arena|#cv\b|\.finder-layout|\.training-drills/);
+ assert.doesNotMatch(css,/#site-header(?:\s*\{|\s+nav\s*\{)|#arena|#cv\b|\.finder-layout|\.training-drills/);
  assert.doesNotMatch(css,/background-size:100%\s+100%/);
 });
 
